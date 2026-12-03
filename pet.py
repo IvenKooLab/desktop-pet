@@ -276,24 +276,6 @@ for _d in ("l", "r"):
     FRAMES += [f"av_walk_{_d}_{i:02d}" for i in range(8)]
     FRAMES += [f"fast_{_d}_{i}" for i in range(2)]
 
-LINES = [
-    "token 又免费了，快薅！",
-    "今天的格子，点亮了吗？",
-    "Agent & RAG，学着呢。",
-    "free tier 也要有梦想。",
-    "README 已经是英文的了哦。",
-    "三个仓库，都在双平台躺着。",
-    "慢慢做，比较快。",
-    "有 bug 去公众号看我调试。",
-    "Action！开拍啦！",
-    "我现在是 3D 手办了哦。",
-    "你的窗口，都是我的路。",
-]
-GRAB_LINES = ["哇！", "放手！", "别提我！"]
-LAND_LINES = ["着陆成功。", "一点不疼。", "再来。"]
-CHEER_LINES = ["Action——！", "咔，一条过！"]
-SLEEP_LINE = "Zzz……"
-
 
 def enum_window_platforms(exclude=()):
     """可见窗口的顶边 → [(x0, surface_y, x1)]，用 DWM 可视边界（去掉隐形边框）。
