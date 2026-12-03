@@ -1210,7 +1210,7 @@ final class PetController: NSObject, NSApplicationDelegate {
                 if asleep { perform("IDLE") }
                 reply = ["ok": true, "was_asleep": asleep]
             case "state":
-                reply = stateSnapshot()
+                reply = stateSnapshot().merging(["ok": true]) { current, _ in current }
             default:
                 reply = ["ok": false, "reason": "bad-request"]
             }
