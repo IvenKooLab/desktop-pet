@@ -392,7 +392,8 @@ class Pet:
                 seq = [f"walk_{d}_{i}" for i in range(4) if f"walk_{d}_{i}" in self.frames]
             self._walk_seq[d] = seq
             self._walk_period[d] = max(40, round(WALK_CYCLE_MS / max(1, len(seq))))
-        self.sprite = self.canvas.create_image(0, 0, image=self.frames["fall_0"],
+        init_frame = "fall_0" if "fall_0" in self.frames else self._fallback
+        self.sprite = self.canvas.create_image(0, 0, image=self.frames[init_frame],
                                                anchor="nw")
 
         # 自身窗口句柄（平台枚举时排除自己）
@@ -474,7 +475,7 @@ class Pet:
         # 双层主循环：逻辑固定步长 + 高频渲染插值，见 _loop/_render
         self._px, self._py = self.x, self.y     # 渲染插值锚点（上一步位置）
         self._logic_next = time.monotonic() + LOGIC_DT
-        self._anim_key = ("still", "fall_0")    # ("still",名)|("seq",帧表,周期ms)|("spin",)
+        self._anim_key = ("still", init_frame)  # ("still",名)|("seq",帧表,周期ms)|("spin",)
         self._anim_t0 = time.monotonic()
         self._shown = None                      # 当前已上屏帧名（去重 itemconfig）
         self._turn = 0                          # 转身过渡剩余 tick
