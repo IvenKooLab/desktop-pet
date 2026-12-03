@@ -16,6 +16,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 from host_bridge import write_event, default_dir  # noqa: E402
+import comi_home  # noqa: E402
 
 SUMMARY_ENV = "COMI_BRIDGE_SUMMARY"
 DEBUG_ENV = "COMI_BRIDGE_DEBUG"
@@ -28,11 +29,9 @@ def summary_enabled():
     GUI 应用派生的 Hook 进程继承不到 shell 环境变量，标记文件是
     Mac/Windows 上最可靠的开法：`touch ~/.comi-pet/summary` 即开。
     """
-    from pathlib import Path
-    import os
-    if os.environ.get(SUMMARY_ENV, "") not in ("", "0", "false"):
+    if (comi_home.env(SUMMARY_ENV) or "") not in ("", "0", "false"):
         return True
-    return (Path.home() / ".comi-pet" / "summary").is_file()
+    return comi_home.subdir("summary").is_file()
 
 
 def clean(value, limit):
