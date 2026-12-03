@@ -493,10 +493,14 @@ final class HostBridge {
     func poll() -> [BridgeNotice] {
         var notices: [BridgeNotice] = []
         let now = clock()
-        guard let names0 = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { return [] }
+        let names0 = (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? []
         var names = names0.filter { $0.hasSuffix(".json") && !$0.hasPrefix("tmp-") }.sorted()
         if names.count > HostBridge.maxBacklog {
-            names.removeFirst(names.count - HostBridge.maxBacklog)
+            let excess = names.count - HostBridge.maxBacklog
+            for stale in names.prefix(excess) {
+                try? FileManager.default.removeItem(at: dir.appendingPathComponent(stale))
+            }
+            names.removeFirst(excess)
         }
         var consumed: [(URL, [String: Any], TimeInterval)] = []
         for name in names.prefix(HostBridge.maxPerPoll) {
