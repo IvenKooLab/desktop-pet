@@ -1246,7 +1246,7 @@ final class PetController: NSObject, NSApplicationDelegate {
             try ChatClient.writeRequest(chatDir, text: text, id: id)
             chatPendingId = id
             chatDeadline = Date().timeIntervalSince1970 + 65
-            manualUntil = chatDeadline + 2      // 等回复期间宿主状态不抢
+            manualUntil = ProcessInfo.processInfo.systemUptime + 67  // 等回复期间宿主状态不抢
             if clips["THINKING"] != nil { play("THINKING", mode: "ACTION", seconds: 0) }
         } catch {
             showBubble(bridgeZh ? "消息没有发出去" : "Could not send the message", seconds: 3)
@@ -1254,6 +1254,7 @@ final class PetController: NSObject, NSApplicationDelegate {
     }
     private func handleChatReply(_ reply: ChatReply) {
         chatPendingId = nil
+        manualUntil = ProcessInfo.processInfo.systemUptime + (reply.ok ? 4 : 3)
         if reply.ok {
             if let mood = reply.mood, let clip = ChatClient.moodClips[mood], clips[clip] != nil {
                 play(clip, mode: "ACTION", seconds: Double(clips[clip]!.total)/1000)
@@ -1306,6 +1307,7 @@ final class PetController: NSObject, NSApplicationDelegate {
                     handleChatReply(reply)
                 } else if Date().timeIntervalSince1970 > chatDeadline {
                     chatPendingId = nil
+                    manualUntil = ProcessInfo.processInfo.systemUptime + 3
                     play("IDLE", mode: "IDLE", seconds: 3)
                     showBubble(bridgeZh ? "没有等到回复：需要 DSH 在线、装好适配器并配置模型"
                                         : "No reply: DSH must be running with its adapter and a model",
