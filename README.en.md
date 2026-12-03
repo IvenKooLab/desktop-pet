@@ -12,7 +12,7 @@ Runs independently — no Codex, account or model API required.
 
 [Download the latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest) · [Changelog](CHANGELOG.md)
 
-**v2.2.0** adds five Halloween performances and the Actions → Holidays menu, an editable DSH plugin config page, and Windows / release-pipeline fixes. [Release notes and upgrade steps](docs/releases/v2.2.0.md)
+**v2.3.0** adds four Christmas performances with transparent preview GIFs and resolves 20 reliability bugs across macOS, Windows/Tk, DSH, adapters and tools. [Release notes and upgrade steps](docs/releases/v2.3.0.md)
 
 ## A glimpse of her day
 
@@ -25,6 +25,12 @@ Runs independently — no Codex, account or model API required.
 A stretch, a sleepy nod, then a few turns of a Rubik's cube. All three join automatic playback and can be selected from the right-click menu.
 
 ![Stretching, dozing and playing with a Rubik's cube](docs/previews/little-breaks.gif)
+
+### Christmas
+
+Unwrap a Christmas gift box with a pop-up golden star, wear a plush Santa hat, top and light up a mini Christmas tree, and dress a little snowman with a red scarf and carrot nose in drifting snow. Four clapperboard-free continuous plush performances (~4.3–4.5s each at 75% playback speed).
+
+![Four Christmas performances](docs/previews/christmas.gif)
 
 ### Halloween
 

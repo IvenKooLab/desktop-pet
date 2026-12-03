@@ -23,7 +23,7 @@ body:
     attributes:
       label: 版本
       description: "`cat VERSION` 或安装包文件名 / VERSION or the package filename"
-      placeholder: "2.2.0"
+      placeholder: "2.3.0"
     validations:
       required: true
   - type: input

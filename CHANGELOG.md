@@ -1,11 +1,44 @@
 # 更新日志
 
-## [未发布]
+## [2.3.0] - 2026-12-03
+
+新增四组圣诞节动作与透明演示 GIF，并集中修复 macOS 原生端、Windows/Tk 端、DSH、编码助手适配器与构建工具中的 20 项存量缺陷。
+
+### 新增
+
+- **四组圣诞节动作**：拆圣诞礼物（`GIFT_BOX`）、戴圣诞帽（`SANTA_HAT`）、点亮圣诞树（`MINI_TREE`）、堆小雪人（`SNOWMAN`）。取消场记板拿放套路，全程围绕节日道具连续互动；采用全段固定相机坐标系与约 120–180ms 紧凑节奏（75% 实际播放约 4.3–4.5 秒），无头身左右抖动。
+- **三端同步与透明演示**：Mac、Windows 与 DSH「动作 → 节日」菜单及自动轮播同步接入四组圣诞动作；新增 `docs/previews/christmas.gif` 合辑及四张单动作透明预览 GIF 与 `tools/make_christmas_previews.py`。
+
+### 修复
+
+- **macOS 原生端**：
+  - 修复桌宠隐藏（`displayHidden`）时 `HostBridge.poll()` 丢弃事件导致 `auto` 模式系统通知永不触发的问题，并补齐 `bridgeEnabled` 检查。
+  - 修复 `chatInput()` 将 Unix 时间戳写入 `manualUntil` 而 `hostSuppressed()` 按 `systemUptime` 比较，导致对话一次后宿主桥接被永久压制的问题。
+  - 修复 `control_api` `state` 回复缺少 `"ok": true`；修复 `actionsSubmenu()` 只查 `clips["RUN"]` 导致「小跳快走」永不出现的问题；修复 `currentVersion` 英文菜单未本地化；修复桥接目录暂缺时跳过会话清理以及积压裁剪未删除磁盘文件的问题。
+- **Windows / Tk 端**：
+  - 删除第 279–295 行重复的简体中文台词赋值，修复启动气泡覆盖本地化文本的问题。
+  - 将 `_press()` 切入 `GRAB` 延后到实际超过拖拽阈值，修复点击唤醒 `SLEEP` 及补播 `_sleep_queue` 成为死代码的问题。
+  - 修复 macOS 下 Tk 气泡 `Toplevel` 缺少 `-transparent` 属性导致的四角不透明；修复缺失 `fall_0` 帧时的启动 `KeyError`；修复繁体中文菜单键名 `zh-TW` → `zh-Hant`。
+- **三端通用与物理/配置/更新**：
+  - 甩抛超过 `MAX_BOUNCES` 时改为在反弹落地当下进入 `LAND`，不再飞到半空触发落地（Tk / Swift / DSH 三端同步）。
+  - `control_api` 严格校验 `request.id` 字符集防路径穿越，并在回复写入失败时仍删除已消费请求文件避免 0.5s 无限重放。
+  - `config.json` 位置坐标统一为 `"bottomleft"`（Python 侧兼容迁移历史 `"cocoa"`），避免跨端读写互相抹掉保存位置。
+  - 缺失 `VERSION` 或 `CFBundleShortVersionString` 时跳过版本比较，不再回退 `"0.0.0"` 造成误报更新。
+- **桥接、适配器与工具**：
+  - `host_bridge.py` 临时文件改用 `.tmp` 扩展名，且两端忽略 `tmp-` 前缀文件，消除半写入文件被轮询删除的竞态。
+  - `comi_opencode.py` 对无唯一 `id` 的可重复会话事件（`session.status`/`session.idle`/`permission.asked`/`session.error`）改用 2 秒短窗口去重，不再永久丢弃后续轮次事件。
+  - `adapters/hook_common.py` 通过 `comi_home` 解析 `summary` 标记文件与环境变量，兼容 `~/.iven-pet` 与 `COMI_HOME`。
+  - `tools/preview_actions.py` 修正多行动作表基线计算不再错减 `y0`；清理测试中的未关管道与套接字 `ResourceWarning`。
 
 ### 文档
 
 - 中英文 README 澄清 Codex 桌面应用内置宠物与本项目独立桌宠的区别：内置宠物与下载包互不包含，也不改变独立 Codex 适配器「当前无法跟随活跃桌面会话」的限制。
 - DSH 接入说明补充 Electron 独占 `desktop` profile 丢失 `comi-bridge` 时的手工安装与排障步骤：三处补齐、重启宿主、`/comi-pet/api/state` 返回 200 验证；说明「未连上 DSH」通常是网页端未认领租约，而非桌宠应用故障。
+
+### 升级
+
+- 退出旧版后替换 `ComiPet.app` 或 `ComiPet.exe`，已有配置与数据继续沿用，无需迁移。
+- **DSH 用户请同步更新插件**：更新仓库及已安装的 `adapters/dsh/comi-bridge` 目录，再重启 DSH 并刷新页面（`0.2.2` 新增四组圣诞动作与甩抛落地修复）。桌宠安装包不包含适配器。
 
 ## [2.2.0] - 2026-11-10
 
