@@ -18,21 +18,21 @@ class CodexAdapterCase(unittest.TestCase):
         """握手 → turn/started → completed(本轮结束≠成功) → failed → approval。"""
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, COMI_BRIDGE_DIR=tmp)
-            proc = subprocess.Popen(
+            with subprocess.Popen(
                 [sys.executable, str(ADAPTER),
                  "--server-cmd", f"{sys.executable} {MOCK}", "--debug"],
                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                text=True, env=env)
-            deadline = time.time() + 10
-            events = []
-            while time.time() < deadline:
-                time.sleep(0.3)
-                events = [json.loads(f.read_text(encoding="utf-8"))
-                          for f in sorted(Path(tmp).glob("*.json"))]
-                if len(events) >= 4:
-                    break
-            proc.terminate()
-            proc.wait(timeout=5)
+                text=True, env=env) as proc:
+                deadline = time.time() + 10
+                events = []
+                while time.time() < deadline:
+                    time.sleep(0.3)
+                    events = [json.loads(f.read_text(encoding="utf-8"))
+                              for f in sorted(Path(tmp).glob("*.json"))]
+                    if len(events) >= 4:
+                        break
+                proc.terminate()
+                proc.wait(timeout=5)
             kinds = [e["kind"] for e in events]
             self.assertEqual(kinds, ["turn.started", "turn.ended",
                                      "turn.failed", "permission.required"])

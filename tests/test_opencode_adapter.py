@@ -65,6 +65,7 @@ class OpencodeAdapterCase(unittest.TestCase):
                 self.assertEqual(events[3]["session_id"], "s2")
         finally:
             server.shutdown()
+            server.server_close()
 
 
 if __name__ == "__main__":
