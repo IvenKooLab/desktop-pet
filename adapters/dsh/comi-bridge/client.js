@@ -274,8 +274,13 @@ window.__ModuleLoader__.load({
             flying.current.vx = outcome.vx; flying.current.vy = outcome.vy
             if (outcome.event === 'bounce') {
               flying.current.bounces++
-              squash()
-            } else if (outcome.event === 'land' || flying.current.bounces > PHYS.MAX_BOUNCES) {
+              if (flying.current.bounces > PHYS.MAX_BOUNCES) {
+                flying.current = null
+                choose('LAND')
+              } else {
+                squash()
+              }
+            } else if (outcome.event === 'land') {
               flying.current = null
               choose('LAND')
             }

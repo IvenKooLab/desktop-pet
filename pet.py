@@ -1479,9 +1479,13 @@ class Pet:
                 platforms=self._all_platforms())
             if event == "bounce":
                 self._throw_bounces += 1
-                if abs(self.vx) > 8:
+                if self._throw_bounces > throw_physics.MAX_BOUNCES:
+                    self.vx = self.vy = 0.0
+                    self._throw_bounces = 0
+                    self._set_state("LAND", 10)
+                elif abs(self.vx) > 8:
                     self.dir = -1 if self.vx < 0 else 1
-            elif event == "land" or self._throw_bounces > throw_physics.MAX_BOUNCES:
+            elif event == "land":
                 self.vx = self.vy = 0.0
                 self._throw_bounces = 0
                 self._set_state("LAND", 10)

@@ -1342,8 +1342,13 @@ final class PetController: NSObject, NSApplicationDelegate {
                 origin.x = r.x; origin.y = r.y; throwVX = r.vx; throwVY = r.vy
                 if r.event == "bounce" {
                     throwBounces += 1
-                    squash(0.86)
-                } else if r.event == "land" || throwBounces > ThrowPhysics.maxBounces {
+                    if throwBounces > ThrowPhysics.maxBounces {
+                        throwVX = 0; throwVY = 0; throwBounces = 0
+                        play("LAND",mode:"ACTION",seconds:0.35)
+                    } else {
+                        squash(0.86)
+                    }
+                } else if r.event == "land" {
                     throwVX = 0; throwVY = 0; throwBounces = 0
                     play("LAND",mode:"ACTION",seconds:0.35)
                 }
