@@ -32,7 +32,7 @@ def create_page(spec_paths, output):
                 native = Image.new('RGBA',(200,200))
                 sprite = cell.resize((round(cell.width*f),round(cell.height*f)),Image.Resampling.LANCZOS)
                 native.alpha_composite(sprite,(round(100-(spec['centers'][index]-x0)*f),
-                                               round(193-(spec['baselines'][row]-y0)*f)))
+                                               round(193-spec['baselines'][row]*f)))
                 frames.append(data_url(native))
             labels = {'TRICK_OR_TREAT':'不给糖就捣蛋', 'GHOST_SHEET':'白布幽灵', 'VAMPIRE_CAPE':'吸血鬼披风', 'WITCH_SPELL':'小女巫施法', 'BLACK_CAT':'黑猫', 'PILOT_YAWN':'哈欠样片', 'PILOT_STOMP':'跺脚样片', 'PILOT_THINK':'持板思考样片', 'PILOT_THINK_SCENE':'桌前思考样片'}
             cards.append({'name':action['name'],'label':labels.get(action['name'], action['name']),'frames':frames,'durations':action['durations'],
