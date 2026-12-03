@@ -1650,6 +1650,8 @@ class Pet:
         b.configure(bg=self.background)
         if sys.platform == "win32":
             b.attributes("-transparentcolor", self.background)
+        elif sys.platform == "darwin":
+            b.attributes("-transparent", True)
         canvas = tk.Canvas(b,width=286,height=110,bg=self.background,bd=0,highlightthickness=0)
         canvas.pack()
         font = ("Segoe UI", 10)
