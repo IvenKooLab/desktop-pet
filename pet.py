@@ -597,7 +597,7 @@ class Pet:
         if {"cheer_0", "cheer_1"} <= self.frames.keys():
             everyday.add_command(label=_T["menu_clap"], command=self._to_cheer)
         if {"spin_0", "spin_1", "spin_2", "spin_3"} <= self.frames.keys():
-            label = ({"zh": "四处看看 👀", "zh-TW": "四處看看 👀", "en": "Look around 👀",
+            label = ({"zh": "四处看看 👀", "zh-Hant": "四處看看 👀", "en": "Look around 👀",
                       "ja": "見回す 👀", "ko": "둘러보기 👀"}.get(LANG, "Look around 👀")
                      if "SPIN" in self.clips else _T["menu_spin"])
             everyday.add_command(label=label, command=self._to_spin)
