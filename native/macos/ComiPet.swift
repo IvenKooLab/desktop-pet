@@ -1612,7 +1612,8 @@ final class PetController: NSObject, NSApplicationDelegate {
     /// 关于与更新：版本 / 检查更新 / 下载 / GitHub。
     private func aboutSubmenu() -> NSMenu {
         let about = NSMenu()
-        let version = NSMenuItem(title: menuText("当前版本 v\(currentVersion ?? "dev")"), action: nil, keyEquivalent: "")
+        let verLabel = currentVersion.map { "v\($0)" } ?? "dev"
+        let version = NSMenuItem(title: bridgeZh ? "当前版本 \(verLabel)" : "Version \(verLabel)", action: nil, keyEquivalent: "")
         version.isEnabled = false
         about.addItem(version)
         about.addItem(.separator())
