@@ -75,7 +75,7 @@ def write_event(directory, source, kind, session_id="unknown", turn_id=None,
             "severity": severity if severity in ("info", "warn", "error")
             else "info",
         }
-        tmp = directory / f"tmp-{os.getpid()}-{os.urandom(4).hex()}.json"
+        tmp = directory / f"tmp-{os.getpid()}-{os.urandom(4).hex()}.tmp"
         final = directory / f"{time.time_ns():019d}-{event['event_id']}.json"
         tmp.write_text(json.dumps(event, ensure_ascii=False), encoding="utf-8")
         os.replace(tmp, final)
@@ -174,7 +174,7 @@ class HostBridge:
             names = sorted(os.listdir(self.dir))
         except OSError:
             return []
-        names = [n for n in names if n.endswith(".json")]
+        names = [n for n in names if n.endswith(".json") and not n.startswith("tmp-")]
         if len(names) > MAX_BACKLOG:                    # 丢弃最旧的积压
             for stale in names[:len(names) - MAX_BACKLOG]:
                 self._discard(stale)

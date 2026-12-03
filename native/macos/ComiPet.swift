@@ -492,7 +492,7 @@ final class HostBridge {
         var notices: [BridgeNotice] = []
         let now = clock()
         guard let names0 = try? FileManager.default.contentsOfDirectory(atPath: dir.path) else { return [] }
-        var names = names0.filter { $0.hasSuffix(".json") }.sorted()
+        var names = names0.filter { $0.hasSuffix(".json") && !$0.hasPrefix("tmp-") }.sorted()
         if names.count > HostBridge.maxBacklog {
             names.removeFirst(names.count - HostBridge.maxBacklog)
         }
