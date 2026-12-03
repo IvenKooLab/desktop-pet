@@ -759,10 +759,7 @@ class Pet:
         self._touch()
         self.drag_off = (e.x, e.y)
         self.press_pos = (e.x_root, e.y_root)
-        if self.state not in ("GRAB",):
-            self._set_state("GRAB")
-            if random.random() < 0.4:
-                self.say(random.choice(GRAB_LINES), 900)
+        self._dragging = False
 
     def _double(self, e):
         self._touch()
@@ -775,8 +772,16 @@ class Pet:
 
     def _drag(self, e):
         self._touch()
-        if self.drag_off is None:
+        if self.drag_off is None or self.press_pos is None:
             return
+        if not getattr(self, "_dragging", False):
+            if abs(e.x_root - self.press_pos[0]) + abs(e.y_root - self.press_pos[1]) < 6:
+                return
+            self._dragging = True
+            if self.state != "GRAB":
+                self._set_state("GRAB")
+                if random.random() < 0.4:
+                    self.say(random.choice(GRAB_LINES), 900)
         self.x = e.x_root - self.drag_off[0]
         self.y = e.y_root - self.drag_off[1]
         self._px, self._py = self.x, self.y     # 拖拽直通，不做步间插值
@@ -789,7 +794,8 @@ class Pet:
         if self.press_pos is None or self.drag_off is None:
             return
         moved = abs(e.x_root - self.press_pos[0]) + abs(e.y_root - self.press_pos[1])
-        if moved < 6:                                   # 点击（非拖拽）→ 弹跳
+        dragging = getattr(self, "_dragging", False)
+        if not dragging and moved < 6:                  # 点击（非拖拽）→ 弹跳 / 唤醒
             if self.state == "SLEEP":
                 self.say(_T["wake"], 1500)
                 self._set_state("IDLE", random.randint(60, 120))
@@ -818,6 +824,7 @@ class Pet:
             self._save_position()
         self.drag_off = None
         self.press_pos = None
+        self._dragging = False
         self._drag_samples = []
 
     # ---------- 状态切换 ----------
