@@ -50,8 +50,12 @@ def _normalize(raw):
         cfg["remember_position"] = raw["remember_position"]
     pos = raw.get("position")
     if (isinstance(pos, dict) and isinstance(pos.get("x"), int)
-            and isinstance(pos.get("y"), int) and pos.get("cs") in COORD_SYSTEMS):
-        cfg["position"] = {"x": pos["x"], "y": pos["y"], "cs": pos["cs"]}
+            and not isinstance(pos.get("x"), bool)
+            and isinstance(pos.get("y"), int)
+            and not isinstance(pos.get("y"), bool)):
+        cs = "bottomleft" if pos.get("cs") == "cocoa" else pos.get("cs")
+        if cs in COORD_SYSTEMS:
+            cfg["position"] = {"x": pos["x"], "y": pos["y"], "cs": cs}
     return cfg
 
 

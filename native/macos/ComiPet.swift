@@ -252,8 +252,10 @@ enum PetConfig {
         (obj["update_check"] as? String) != "off"
     }
     static func position(_ obj: [String: Any]) -> (x: CGFloat, y: CGFloat)? {
-        guard let pos = obj["position"] as? [String: Any], (pos["cs"] as? String) == "cocoa",
-              let x = pos["x"] as? Double, let y = pos["y"] as? Double else { return nil }
+        guard let pos = obj["position"] as? [String: Any],
+              let cs = pos["cs"] as? String, cs == "bottomleft" || cs == "cocoa",
+              let x = (pos["x"] as? NSNumber)?.doubleValue,
+              let y = (pos["y"] as? NSNumber)?.doubleValue else { return nil }
         return (CGFloat(x), CGFloat(y))
     }
 }
@@ -776,7 +778,7 @@ final class PetController: NSObject, NSApplicationDelegate {
     // ---------- 本地配置与系统通知 ----------
     func savePosition() {
         guard let panel else { return }
-        config["position"] = ["x": Double(panel.frame.minX), "y": Double(panel.frame.minY), "cs": "cocoa"] as [String: Any]
+        config["position"] = ["x": Int(panel.frame.minX.rounded()), "y": Int(panel.frame.minY.rounded()), "cs": "bottomleft"] as [String: Any]
         PetConfig.save(config)
     }
     private func maybeNotify(_ n: BridgeNotice) {
