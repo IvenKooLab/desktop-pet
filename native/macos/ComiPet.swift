@@ -1472,7 +1472,9 @@ final class PetController: NSObject, NSApplicationDelegate {
         for (title, action) in [("打板","CHEER"),("观察四周","SPIN"),("小跳快走","RUN"),
                                 ("害羞","SHY"),("弹跳","BOUNCE"),("开心","HAPPY"),
                                 ("挥手打招呼","GREET")] {
-            if clips[action] != nil { everyday.addItem(clipItem(title, action)) }
+            if clips[action] != nil || (action == "RUN" && (clips["RUN_l"] != nil || clips["RUN_r"] != nil)) {
+                everyday.addItem(clipItem(title, action))
+            }
         }
         everyday.addItem(.separator())
         everyday.addItem(clipItem("睡觉", "SLEEP"))
