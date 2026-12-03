@@ -123,13 +123,22 @@ def main():
     signal.signal(signal.SIGTERM, stop)
 
     def on_data(data):
-        key = (str(data.get("id") or "") or
-               f"{data.get('type')}|{_sid(data)}|"
-               f"{data.get('toolCallID') or data.get('toolCallId') or ''}|"
-               f"{data.get('status') or ''}")
-        if key in seen_keys:
+        now = time.time()
+        unique_id = str(data.get("id") or "")
+        tool_call_id = str(data.get("toolCallID") or data.get("toolCallId") or "")
+        if unique_id:
+            key = f"id|{unique_id}"
+            permanent = True
+        elif tool_call_id:
+            key = f"{data.get('type')}|{_sid(data)}|{tool_call_id}|{data.get('status') or ''}"
+            permanent = True
+        else:
+            key = f"{data.get('type')}|{_sid(data)}||{data.get('status') or ''}"
+            permanent = False
+        prev = seen_keys.get(key)
+        if prev is not None and (permanent or now - prev < 2.0):
             return False
-        seen_keys[key] = time.time()
+        seen_keys[key] = now
         if len(seen_keys) > 2048:
             horizon = sorted(seen_keys.values())[-1024:]
             floor = horizon[0]
