@@ -1,0 +1,87 @@
+{
+  "source": "santa_hat-sheet.png",
+  "sha256": "c0756c1d3ca8ddded1bec6b4b3ee3c64e8119d57207cc6292279a28c441561ee",
+  "columns": [
+    0,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400,
+    2600,
+    2800,
+    3000,
+    3200,
+    3400,
+    3600,
+    3800
+  ],
+  "rows": [
+    0,
+    200
+  ],
+  "centers": [
+    100,
+    300,
+    500,
+    700,
+    900,
+    1100,
+    1300,
+    1500,
+    1700,
+    1900,
+    2100,
+    2300,
+    2500,
+    2700,
+    2900,
+    3100,
+    3300,
+    3500,
+    3700
+  ],
+  "baselines": [
+    193
+  ],
+  "scale": 1,
+  "actions": [
+    {
+      "name": "SANTA_HAT",
+      "durations": [
+        240,
+        130,
+        130,
+        140,
+        150,
+        160,
+        140,
+        150,
+        130,
+        150,
+        220,
+        140,
+        150,
+        150,
+        220,
+        140,
+        220,
+        180,
+        420
+      ]
+    }
+  ],
+  "review": {
+    "approved": true,
+    "source_sha256": "c0756c1d3ca8ddded1bec6b4b3ee3c64e8119d57207cc6292279a28c441561ee",
+    "reviewer": "IvenKooLab / Antigravity",
+    "notes": "Reviewed on-model 3D plush Comi against views_clean.png; shared fixed camera anchor (zero horizontal jitter) and snappy ~130-180ms cadence with natural tilt/wave rhythm."
+  }
+}

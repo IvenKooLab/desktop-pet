@@ -34,6 +34,7 @@ struct BehaviorPolicy {
         actions["TRICK_OR_TREAT"] = 1...1
         actions["GHOST_SHEET"] = 1...1
         actions["VAMPIRE_CAPE"] = 1...1; actions["WITCH_SPELL"] = 1...1; actions["BLACK_CAT"] = 1...1
+        for name in ["GIFT_BOX","SANTA_HAT","MINI_TREE","SNOWMAN"] { actions[name] = 1...1 }
         struct Cycles: Decodable { let cycles: [Int] }
         struct Raw: Decodable {
             let version: Int
@@ -422,7 +423,7 @@ struct ActionDeck {
     private var remaining: [String] = []
     private var last = ""
     mutating func next(available: Set<String>, pinned: Bool) -> String {
-        let candidates = ["GREET", "BOUNCE", "CHEER", "SPIN", "WAITING", "WORK", "REVIEW", "FAILED", "HAPPY", "SHY", "STRETCH", "DOZE", "RUBIK", "THINKING", "IMPATIENT", "RELIEVED", "YAWN", "STOMP", "CELEBRATE", "SEARCH", "TRICK_OR_TREAT", "GHOST_SHEET", "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT"]
+        let candidates = ["GREET", "BOUNCE", "CHEER", "SPIN", "WAITING", "WORK", "REVIEW", "FAILED", "HAPPY", "SHY", "STRETCH", "DOZE", "RUBIK", "THINKING", "IMPATIENT", "RELIEVED", "YAWN", "STOMP", "CELEBRATE", "SEARCH", "TRICK_OR_TREAT", "GHOST_SHEET", "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT", "GIFT_BOX", "SANTA_HAT", "MINI_TREE", "SNOWMAN"]
             .filter { available.contains($0) } + (pinned ? [] : ["WALK_r", "WALK_l"].filter { available.contains($0) })
         remaining = remaining.filter { candidates.contains($0) }
         if remaining.isEmpty { remaining = candidates.shuffled() }
@@ -715,6 +716,7 @@ final class PetController: NSObject, NSApplicationDelegate {
             "伸懒腰":"Stretch", "打瞌睡":"Doze", "玩魔方":"Rubik’s cube", "等待":"Wait",
             "工作":"Work", "检查":"Review", "失落":"Sad", "挥手打招呼":"Wave hello",
             "困倦眨眼":"Sleepy blink", "委屈表情":"Feeling down", "挥手庆祝":"Celebrate", "左右观察":"Look around", "不给糖就捣蛋":"Trick or treat", "白布幽灵":"Ghost sheet", "吸血鬼披风亮相":"Vampire cape", "小女巫施法":"Witch spell", "黑猫":"Black cat",
+            "拆圣诞礼物":"Christmas gift", "戴圣诞帽":"Santa hat", "点亮圣诞树":"Mini Christmas tree", "堆小雪人":"Little snowman",
             "弹跳":"Bounce", "开心":"Happy", "打板":"Clapperboard", "观察四周":"Look around",
             "小跳快走":"Quick walk", "害羞":"Shy", "睡觉":"Sleep", "唤醒":"Wake up",
             "节日":"Holidays",
@@ -1530,7 +1532,9 @@ final class PetController: NSObject, NSApplicationDelegate {
         }
         let holidays = NSMenu()
         for (title, action) in [("不给糖就捣蛋","TRICK_OR_TREAT"),("白布幽灵","GHOST_SHEET"),
-                                ("吸血鬼披风亮相","VAMPIRE_CAPE"),("小女巫施法","WITCH_SPELL"),("黑猫","BLACK_CAT")] {
+                                ("吸血鬼披风亮相","VAMPIRE_CAPE"),("小女巫施法","WITCH_SPELL"),("黑猫","BLACK_CAT"),
+                                ("拆圣诞礼物","GIFT_BOX"),("戴圣诞帽","SANTA_HAT"),
+                                ("点亮圣诞树","MINI_TREE"),("堆小雪人","SNOWMAN")] {
             if clips[action] != nil { holidays.addItem(clipItem(title, action)) }
         }
         if holidays.numberOfItems > 0 {
@@ -1719,7 +1723,7 @@ if CommandLine.arguments.contains("--self-test") {
     let tiny = Clip(frames:["a"],durations:[1000])
     precondition((4...6).contains(behavior.seconds("GREET",clip:tiny)))
     precondition(behavior.seconds("THINKING",clip:tiny) == 1)
-    for name in ["YAWN", "STOMP", "CELEBRATE", "SEARCH", "TRICK_OR_TREAT", "GHOST_SHEET", "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT"] {
+    for name in ["YAWN", "STOMP", "CELEBRATE", "SEARCH", "TRICK_OR_TREAT", "GHOST_SHEET", "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT", "GIFT_BOX", "SANTA_HAT", "MINI_TREE", "SNOWMAN"] {
         precondition(behavior.seconds(name,clip:tiny) == 1)
     }
     let display = NSRect(x:-800,y:32,width:1440,height:868)

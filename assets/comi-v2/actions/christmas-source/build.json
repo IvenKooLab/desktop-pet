@@ -1,0 +1,844 @@
+{
+  "version": 1,
+  "actions": [
+    {
+      "name": "GIFT_BOX",
+      "source": "gift_box.png",
+      "source_sha256": "fe9a800fa8c8a728f34d7d05c9e03a108a12085838c7fb868229de417c27c0e7",
+      "scale": 0.6425,
+      "expected_frames": 18,
+      "cells": [
+        {
+          "box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 260
+        },
+        {
+          "box": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            512,
+            0,
+            768,
+            256
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 120
+        },
+        {
+          "box": [
+            0,
+            256,
+            256,
+            512
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            256,
+            512,
+            512
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            512,
+            256,
+            768,
+            512
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 260
+        },
+        {
+          "box": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            768,
+            512,
+            1024,
+            768
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            512,
+            768,
+            768,
+            1024
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            768,
+            1024,
+            1024
+          ],
+          "anchor_x": 143.0,
+          "ground_y": 247.0,
+          "duration_ms": 420
+        }
+      ]
+    },
+    {
+      "name": "SANTA_HAT",
+      "source": "santa_hat.png",
+      "source_sha256": "7a76ef98b560e663d57022781323f782aa764ccf5e3a2edf91900bccdcddc96b",
+      "scale": 0.6335,
+      "expected_frames": 19,
+      "cells": [
+        {
+          "box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 240
+        },
+        {
+          "box": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            512,
+            0,
+            768,
+            256
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            768,
+            0,
+            1024,
+            256
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            0,
+            256,
+            256,
+            512
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            256,
+            512,
+            512
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            768,
+            512,
+            1024,
+            768
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            512,
+            768,
+            768,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            768,
+            1024,
+            1024
+          ],
+          "anchor_x": 130.5,
+          "ground_y": 249.0,
+          "duration_ms": 420
+        }
+      ]
+    },
+    {
+      "name": "MINI_TREE",
+      "source": "mini_tree.png",
+      "source_sha256": "209d2a524ad828eff0818495df144a0c0b842e9452ec299d705b121c177901bf",
+      "scale": 0.6256,
+      "expected_frames": 18,
+      "cells": [
+        {
+          "box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 240
+        },
+        {
+          "box": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            512,
+            0,
+            768,
+            256
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            768,
+            0,
+            1024,
+            256
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            0,
+            256,
+            256,
+            512
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            256,
+            256,
+            512,
+            512
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 200
+        },
+        {
+          "box": [
+            512,
+            256,
+            768,
+            512
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            768,
+            512,
+            1024,
+            768
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 200
+        },
+        {
+          "box": [
+            512,
+            768,
+            768,
+            1024
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            768,
+            1024,
+            1024
+          ],
+          "anchor_x": 129.0,
+          "ground_y": 248.0,
+          "duration_ms": 420
+        }
+      ]
+    },
+    {
+      "name": "SNOWMAN",
+      "source": "snowman.png",
+      "source_sha256": "d51c3e47f7baf050bfad447286d987147741bacfe9dac30db82ab0fd9e3451cc",
+      "scale": 0.6368,
+      "expected_frames": 18,
+      "cells": [
+        {
+          "box": [
+            0,
+            0,
+            256,
+            256
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 240
+        },
+        {
+          "box": [
+            256,
+            0,
+            512,
+            256
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            512,
+            0,
+            768,
+            256
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            768,
+            0,
+            1024,
+            256
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            0,
+            256,
+            256,
+            512
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            256,
+            512,
+            512
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 160
+        },
+        {
+          "box": [
+            512,
+            256,
+            768,
+            512
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            256,
+            1024,
+            512
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 220
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 140
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            0,
+            512,
+            256,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 130
+        },
+        {
+          "box": [
+            256,
+            512,
+            512,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            512,
+            512,
+            768,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            512,
+            1024,
+            768
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 200
+        },
+        {
+          "box": [
+            0,
+            768,
+            256,
+            1024
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 150
+        },
+        {
+          "box": [
+            256,
+            768,
+            512,
+            1024
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 200
+        },
+        {
+          "box": [
+            512,
+            768,
+            768,
+            1024
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 180
+        },
+        {
+          "box": [
+            768,
+            768,
+            1024,
+            1024
+          ],
+          "anchor_x": 140.5,
+          "ground_y": 251.0,
+          "duration_ms": 420
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "source": "mini_tree-sheet.png",
+  "sha256": "10c198148166e9c06930a6604f2a939f47af8b27bb72e5c8cf49ac87487bfd69",
+  "columns": [
+    0,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400,
+    2600,
+    2800,
+    3000,
+    3200,
+    3400,
+    3600
+  ],
+  "rows": [
+    0,
+    200
+  ],
+  "centers": [
+    100,
+    300,
+    500,
+    700,
+    900,
+    1100,
+    1300,
+    1500,
+    1700,
+    1900,
+    2100,
+    2300,
+    2500,
+    2700,
+    2900,
+    3100,
+    3300,
+    3500
+  ],
+  "baselines": [
+    193
+  ],
+  "scale": 1,
+  "actions": [
+    {
+      "name": "MINI_TREE",
+      "durations": [
+        240,
+        130,
+        130,
+        140,
+        160,
+        200,
+        180,
+        220,
+        140,
+        160,
+        130,
+        160,
+        140,
+        140,
+        180,
+        200,
+        180,
+        420
+      ]
+    }
+  ],
+  "review": {
+    "approved": true,
+    "source_sha256": "10c198148166e9c06930a6604f2a939f47af8b27bb72e5c8cf49ac87487bfd69",
+    "reviewer": "IvenKooLab / Antigravity",
+    "notes": "Reviewed on-model 3D plush Comi against views_clean.png; edge-connected blue-screen chroma key, shared fixed camera anchor, snappy cadence with clap/twinkle rhythm."
+  }
+}

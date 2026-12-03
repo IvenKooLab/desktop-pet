@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "approved": false,
+  "status": "needs_visual_review",
+  "source_sha256": "fe9a800fa8c8a728f34d7d05c9e03a108a12085838c7fb868229de417c27c0e7",
+  "scale": 0.6425,
+  "frame_count": 18,
+  "expected_frames": 18,
+  "frames": [
+    {
+      "frame": "gift_box_0",
+      "source_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        42,
+        51,
+        142,
+        194
+      ]
+    },
+    {
+      "frame": "gift_box_1",
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        42,
+        52,
+        146,
+        195
+      ]
+    },
+    {
+      "frame": "gift_box_2",
+      "source_box": [
+        512,
+        0,
+        768,
+        256
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        41,
+        53,
+        148,
+        195
+      ]
+    },
+    {
+      "frame": "gift_box_3",
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        42,
+        52,
+        146,
+        195
+      ]
+    },
+    {
+      "frame": "gift_box_4",
+      "source_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        47,
+        50,
+        152,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_5",
+      "source_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        47,
+        50,
+        156,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_6",
+      "source_box": [
+        512,
+        256,
+        768,
+        512
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        47,
+        48,
+        155,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_7",
+      "source_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        40,
+        48,
+        155,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_8",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        46,
+        46,
+        164,
+        192
+      ]
+    },
+    {
+      "frame": "gift_box_9",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        43,
+        48,
+        141,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_10",
+      "source_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        43,
+        48,
+        142,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_11",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        43,
+        48,
+        141,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_12",
+      "source_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        43,
+        48,
+        142,
+        193
+      ]
+    },
+    {
+      "frame": "gift_box_13",
+      "source_box": [
+        768,
+        512,
+        1024,
+        768
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        34,
+        43,
+        146,
+        187
+      ]
+    },
+    {
+      "frame": "gift_box_14",
+      "source_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        50,
+        48,
+        151,
+        185
+      ]
+    },
+    {
+      "frame": "gift_box_15",
+      "source_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        35,
+        43,
+        148,
+        187
+      ]
+    },
+    {
+      "frame": "gift_box_16",
+      "source_box": [
+        512,
+        768,
+        768,
+        1024
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        46,
+        41,
+        149,
+        186
+      ]
+    },
+    {
+      "frame": "gift_box_17",
+      "source_box": [
+        768,
+        768,
+        1024,
+        1024
+      ],
+      "offset": [
+        8,
+        34
+      ],
+      "scale": 0.6425,
+      "runtime_bbox": [
+        40,
+        41,
+        141,
+        186
+      ]
+    }
+  ],
+  "transition_deltas": [
+    0.06643,
+    0.02072,
+    0.02072,
+    0.06957,
+    0.04074,
+    0.04612,
+    0.06157,
+    0.064,
+    0.06008,
+    0.01764,
+    0.01764,
+    0.01764,
+    0.06408,
+    0.05485,
+    0.07725,
+    0.06835,
+    0.06288
+  ],
+  "seam_delta": 0.07117,
+  "findings": [
+    "loop seam differs >3.5%; inspect return pose"
+  ],
+  "automatic_checks_pass": false,
+  "limitations": "Alpha and pixel checks cannot verify character identity, material, anatomy or true continuous motion."
+}

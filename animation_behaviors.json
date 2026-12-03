@@ -27,6 +27,10 @@
     "GHOST_SHEET": {"cycles": [1, 1]},
     "VAMPIRE_CAPE": {"cycles": [1, 1]},
     "WITCH_SPELL": {"cycles": [1, 1]},
-    "BLACK_CAT": {"cycles": [1, 1]}
+    "BLACK_CAT": {"cycles": [1, 1]},
+    "GIFT_BOX": {"cycles": [1, 1]},
+    "SANTA_HAT": {"cycles": [1, 1]},
+    "MINI_TREE": {"cycles": [1, 1]},
+    "SNOWMAN": {"cycles": [1, 1]}
   }
 }

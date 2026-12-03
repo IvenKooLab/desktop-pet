@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "approved": false,
+  "status": "needs_visual_review",
+  "source_sha256": "d51c3e47f7baf050bfad447286d987147741bacfe9dac30db82ab0fd9e3451cc",
+  "scale": 0.6368,
+  "frame_count": 18,
+  "expected_frames": 18,
+  "frames": [
+    {
+      "frame": "snowman_0",
+      "source_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        41,
+        50,
+        161,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_1",
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        47,
+        55,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_2",
+      "source_box": [
+        512,
+        0,
+        768,
+        256
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        45,
+        56,
+        156,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_3",
+      "source_box": [
+        768,
+        0,
+        1024,
+        256
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        46,
+        57,
+        156,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_4",
+      "source_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        44,
+        51,
+        163,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_5",
+      "source_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        48,
+        52,
+        160,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_6",
+      "source_box": [
+        512,
+        256,
+        768,
+        512
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        44,
+        47,
+        164,
+        194
+      ]
+    },
+    {
+      "frame": "snowman_7",
+      "source_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        44,
+        49,
+        159,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_8",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        53,
+        52,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_9",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        46,
+        50,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_10",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        53,
+        52,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_11",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        46,
+        50,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_12",
+      "source_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        44,
+        51,
+        164,
+        193
+      ]
+    },
+    {
+      "frame": "snowman_13",
+      "source_box": [
+        768,
+        512,
+        1024,
+        768
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        36,
+        52,
+        162,
+        192
+      ]
+    },
+    {
+      "frame": "snowman_14",
+      "source_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        46,
+        47,
+        165,
+        188
+      ]
+    },
+    {
+      "frame": "snowman_15",
+      "source_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        47,
+        46,
+        164,
+        188
+      ]
+    },
+    {
+      "frame": "snowman_16",
+      "source_box": [
+        512,
+        768,
+        768,
+        1024
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        44,
+        47,
+        165,
+        188
+      ]
+    },
+    {
+      "frame": "snowman_17",
+      "source_box": [
+        768,
+        768,
+        1024,
+        1024
+      ],
+      "offset": [
+        11,
+        33
+      ],
+      "scale": 0.6368,
+      "runtime_bbox": [
+        45,
+        47,
+        160,
+        188
+      ]
+    }
+  ],
+  "transition_deltas": [
+    0.06724,
+    0.04943,
+    0.0154,
+    0.06854,
+    0.05809,
+    0.06791,
+    0.04587,
+    0.06838,
+    0.06037,
+    0.06037,
+    0.06037,
+    0.04184,
+    0.0967,
+    0.09665,
+    0.03167,
+    0.04802,
+    0.05307
+  ],
+  "seam_delta": 0.0802,
+  "findings": [
+    "transition 12->13: large pixel delta; inspect pose/prop continuity",
+    "transition 13->14: large pixel delta; inspect pose/prop continuity",
+    "loop seam differs >3.5%; inspect return pose"
+  ],
+  "automatic_checks_pass": false,
+  "limitations": "Alpha and pixel checks cannot verify character identity, material, anatomy or true continuous motion."
+}

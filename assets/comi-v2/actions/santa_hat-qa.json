@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "approved": false,
+  "status": "needs_visual_review",
+  "source_sha256": "7a76ef98b560e663d57022781323f782aa764ccf5e3a2edf91900bccdcddc96b",
+  "scale": 0.6335,
+  "frame_count": 19,
+  "expected_frames": 19,
+  "frames": [
+    {
+      "frame": "santa_hat_0",
+      "source_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        50,
+        53,
+        148,
+        194
+      ]
+    },
+    {
+      "frame": "santa_hat_1",
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        50,
+        53,
+        153,
+        194
+      ]
+    },
+    {
+      "frame": "santa_hat_2",
+      "source_box": [
+        512,
+        0,
+        768,
+        256
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        51,
+        55,
+        161,
+        194
+      ]
+    },
+    {
+      "frame": "santa_hat_3",
+      "source_box": [
+        768,
+        0,
+        1024,
+        256
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        53,
+        41,
+        148,
+        194
+      ]
+    },
+    {
+      "frame": "santa_hat_4",
+      "source_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        57,
+        40,
+        156,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_5",
+      "source_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        43,
+        47,
+        151,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_6",
+      "source_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        42,
+        47,
+        153,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_7",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        42,
+        47,
+        152,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_8",
+      "source_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        42,
+        47,
+        153,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_9",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        42,
+        47,
+        152,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_10",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        43,
+        45,
+        155,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_11",
+      "source_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        43,
+        42,
+        154,
+        190
+      ]
+    },
+    {
+      "frame": "santa_hat_12",
+      "source_box": [
+        768,
+        512,
+        1024,
+        768
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        41,
+        45,
+        152,
+        193
+      ]
+    },
+    {
+      "frame": "santa_hat_13",
+      "source_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        41,
+        43,
+        154,
+        192
+      ]
+    },
+    {
+      "frame": "santa_hat_14",
+      "source_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        40,
+        44,
+        159,
+        192
+      ]
+    },
+    {
+      "frame": "santa_hat_15",
+      "source_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        41,
+        43,
+        154,
+        192
+      ]
+    },
+    {
+      "frame": "santa_hat_16",
+      "source_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        40,
+        44,
+        159,
+        192
+      ]
+    },
+    {
+      "frame": "santa_hat_17",
+      "source_box": [
+        512,
+        768,
+        768,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        40,
+        43,
+        152,
+        192
+      ]
+    },
+    {
+      "frame": "santa_hat_18",
+      "source_box": [
+        768,
+        768,
+        1024,
+        1024
+      ],
+      "offset": [
+        17,
+        35
+      ],
+      "scale": 0.6335,
+      "runtime_bbox": [
+        39,
+        43,
+        150,
+        192
+      ]
+    }
+  ],
+  "transition_deltas": [
+    0.05625,
+    0.06064,
+    0.05261,
+    0.04173,
+    0.06033,
+    0.05743,
+    0.01362,
+    0.01362,
+    0.01362,
+    0.03936,
+    0.04448,
+    0.05956,
+    0.05326,
+    0.01997,
+    0.01997,
+    0.01997,
+    0.03346,
+    0.03705
+  ],
+  "seam_delta": 0.06409,
+  "findings": [
+    "loop seam differs >3.5%; inspect return pose"
+  ],
+  "automatic_checks_pass": false,
+  "limitations": "Alpha and pixel checks cannot verify character identity, material, anatomy or true continuous motion."
+}

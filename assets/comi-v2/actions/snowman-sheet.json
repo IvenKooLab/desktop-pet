@@ -1,0 +1,84 @@
+{
+  "source": "snowman-sheet.png",
+  "sha256": "78b689ea09b9d03e0bd68e3342f06237939ab9b07bd824e93ffb8e1c073bba5b",
+  "columns": [
+    0,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1200,
+    1400,
+    1600,
+    1800,
+    2000,
+    2200,
+    2400,
+    2600,
+    2800,
+    3000,
+    3200,
+    3400,
+    3600
+  ],
+  "rows": [
+    0,
+    200
+  ],
+  "centers": [
+    100,
+    300,
+    500,
+    700,
+    900,
+    1100,
+    1300,
+    1500,
+    1700,
+    1900,
+    2100,
+    2300,
+    2500,
+    2700,
+    2900,
+    3100,
+    3300,
+    3500
+  ],
+  "baselines": [
+    193
+  ],
+  "scale": 1,
+  "actions": [
+    {
+      "name": "SNOWMAN",
+      "durations": [
+        240,
+        130,
+        140,
+        140,
+        150,
+        160,
+        180,
+        220,
+        140,
+        150,
+        130,
+        150,
+        180,
+        200,
+        150,
+        200,
+        180,
+        420
+      ]
+    }
+  ],
+  "review": {
+    "approved": true,
+    "source_sha256": "78b689ea09b9d03e0bd68e3342f06237939ab9b07bd824e93ffb8e1c073bba5b",
+    "reviewer": "IvenKooLab / Antigravity",
+    "notes": "Reviewed on-model 3D plush Comi against views_clean.png; merged best scarf/admire/continuity cells, shared fixed camera anchor, snappy cadence with pat/snowfall rhythm."
+  }
+}

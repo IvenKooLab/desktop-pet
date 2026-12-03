@@ -34,7 +34,7 @@ def create_page(spec_paths, output):
                 native.alpha_composite(sprite,(round(100-(spec['centers'][index]-x0)*f),
                                                round(193-spec['baselines'][row]*f)))
                 frames.append(data_url(native))
-            labels = {'TRICK_OR_TREAT':'不给糖就捣蛋', 'GHOST_SHEET':'白布幽灵', 'VAMPIRE_CAPE':'吸血鬼披风', 'WITCH_SPELL':'小女巫施法', 'BLACK_CAT':'黑猫', 'PILOT_YAWN':'哈欠样片', 'PILOT_STOMP':'跺脚样片', 'PILOT_THINK':'持板思考样片', 'PILOT_THINK_SCENE':'桌前思考样片'}
+            labels = {'TRICK_OR_TREAT':'不给糖就捣蛋', 'GHOST_SHEET':'白布幽灵', 'VAMPIRE_CAPE':'吸血鬼披风', 'WITCH_SPELL':'小女巫施法', 'BLACK_CAT':'黑猫', 'GIFT_BOX':'拆圣诞礼物', 'SANTA_HAT':'戴圣诞帽', 'MINI_TREE':'点亮圣诞树', 'SNOWMAN':'堆小雪人', 'PILOT_YAWN':'哈欠样片', 'PILOT_STOMP':'跺脚样片', 'PILOT_THINK':'持板思考样片', 'PILOT_THINK_SCENE':'桌前思考样片'}
             cards.append({'name':action['name'],'label':labels.get(action['name'], action['name']),'frames':frames,'durations':action['durations'],
                           'findings':qa.get('findings',[]),'approved':spec.get('review',{}).get('approved',False)})
     payload = json.dumps(cards,ensure_ascii=False).replace('</','<\\/')

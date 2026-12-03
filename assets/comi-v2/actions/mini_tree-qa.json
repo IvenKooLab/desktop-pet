@@ -1,0 +1,396 @@
+{
+  "version": 1,
+  "approved": false,
+  "status": "needs_visual_review",
+  "source_sha256": "209d2a524ad828eff0818495df144a0c0b842e9452ec299d705b121c177901bf",
+  "scale": 0.6256,
+  "frame_count": 18,
+  "expected_frames": 18,
+  "frames": [
+    {
+      "frame": "mini_tree_0",
+      "source_box": [
+        0,
+        0,
+        256,
+        256
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        51,
+        172,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_1",
+      "source_box": [
+        256,
+        0,
+        512,
+        256
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        51,
+        172,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_2",
+      "source_box": [
+        512,
+        0,
+        768,
+        256
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        172,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_3",
+      "source_box": [
+        768,
+        0,
+        1024,
+        256
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        166,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_4",
+      "source_box": [
+        0,
+        256,
+        256,
+        512
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        167,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_5",
+      "source_box": [
+        256,
+        256,
+        512,
+        512
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        170,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_6",
+      "source_box": [
+        512,
+        256,
+        768,
+        512
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        169,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_7",
+      "source_box": [
+        768,
+        256,
+        1024,
+        512
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        169,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_8",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        171,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_9",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        169,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_10",
+      "source_box": [
+        0,
+        512,
+        256,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        171,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_11",
+      "source_box": [
+        256,
+        512,
+        512,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        50,
+        169,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_12",
+      "source_box": [
+        512,
+        512,
+        768,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        170,
+        194
+      ]
+    },
+    {
+      "frame": "mini_tree_13",
+      "source_box": [
+        768,
+        512,
+        1024,
+        768
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        167,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_14",
+      "source_box": [
+        0,
+        768,
+        256,
+        1024
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        28,
+        48,
+        172,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_15",
+      "source_box": [
+        256,
+        768,
+        512,
+        1024
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        170,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_16",
+      "source_box": [
+        512,
+        768,
+        768,
+        1024
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        169,
+        193
+      ]
+    },
+    {
+      "frame": "mini_tree_17",
+      "source_box": [
+        768,
+        768,
+        1024,
+        1024
+      ],
+      "offset": [
+        19,
+        38
+      ],
+      "scale": 0.6256,
+      "runtime_bbox": [
+        27,
+        48,
+        170,
+        193
+      ]
+    }
+  ],
+  "transition_deltas": [
+    0.0504,
+    0.04023,
+    0.05699,
+    0.02696,
+    0.04787,
+    0.03071,
+    0.02662,
+    0.03864,
+    0.02694,
+    0.02694,
+    0.02694,
+    0.03631,
+    0.02399,
+    0.04784,
+    0.03686,
+    0.0327,
+    0.03064
+  ],
+  "seam_delta": 0.07106,
+  "findings": [
+    "loop seam differs >3.5%; inspect return pose"
+  ],
+  "automatic_checks_pass": false,
+  "limitations": "Alpha and pixel checks cannot verify character identity, material, anatomy or true continuous motion."
+}

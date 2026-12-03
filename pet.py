@@ -644,7 +644,11 @@ class Pet:
             ("GHOST_SHEET", "白布幽灵", "Ghost sheet"),
             ("VAMPIRE_CAPE", "吸血鬼披风亮相", "Vampire cape"),
             ("WITCH_SPELL", "小女巫施法", "Witch spell"),
-            ("BLACK_CAT", "黑猫", "Black cat")))
+            ("BLACK_CAT", "黑猫", "Black cat"),
+            ("GIFT_BOX", "拆圣诞礼物", "Christmas gift"),
+            ("SANTA_HAT", "戴圣诞帽", "Santa hat"),
+            ("MINI_TREE", "点亮圣诞树", "Mini Christmas tree"),
+            ("SNOWMAN", "堆小雪人", "Little snowman")))
         if holiday_count:
             actions.add_cascade(label=self._menu_text("节日", "Holidays"), menu=holidays)
         menu.add_cascade(label=self._menu_text("动作", "Actions"), menu=actions)
@@ -1530,7 +1534,8 @@ class Pet:
                             "THINKING", "IMPATIENT", "TOKEN_LOW", "RELIEVED",
                             "YAWN", "STOMP", "CELEBRATE", "SEARCH",
                             "TRICK_OR_TREAT", "GHOST_SHEET",
-                            "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT"):
+                            "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT",
+                            "GIFT_BOX", "SANTA_HAT", "MINI_TREE", "SNOWMAN"):
             self._play_clip(self.state, [], 1)
             if self._clip_finished():
                 if self._host_action and self.state == "WORK" and self.host and self._bridge_on \

@@ -21,6 +21,8 @@ window.__ModuleLoader__.load({
       TRICK_OR_TREAT: ['不给糖就捣蛋', 'Trick or treat'], GHOST_SHEET: ['白布幽灵', 'Ghost sheet'],
       VAMPIRE_CAPE: ['吸血鬼披风亮相', 'Vampire cape'], WITCH_SPELL: ['小女巫施法', 'Witch spell'],
       BLACK_CAT: ['黑猫', 'Black cat'],
+      GIFT_BOX: ['拆圣诞礼物', 'Christmas gift'], SANTA_HAT: ['戴圣诞帽', 'Santa hat'],
+      MINI_TREE: ['点亮圣诞树', 'Mini Christmas tree'], SNOWMAN: ['堆小雪人', 'Little snowman'],
       SLEEP: ['睡觉', 'Sleep'], WAKE: ['唤醒', 'Wake up'],
       MOVE_DESKTOP: ['移到独立桌面 ↗', 'Move to desktop ↗'],
       DISPLAY_MODE: ['显示模式', 'Display mode'], DESKTOP: ['独立桌面', 'Desktop'],
@@ -40,7 +42,7 @@ window.__ModuleLoader__.load({
       { key: 'WORK_THEMES', items: ['THINKING', 'WORK', 'REVIEW', 'WAITING', 'IMPATIENT', 'TOKEN_LOW', 'RELIEVED', 'FAILED'] },
       { key: 'LITTLE_BREAKS', items: ['STRETCH', 'DOZE', 'RUBIK', 'YAWN', 'STOMP', 'CELEBRATE', 'SEARCH'] },
     ]
-    const halloweenActions = ['TRICK_OR_TREAT', 'GHOST_SHEET', 'VAMPIRE_CAPE', 'WITCH_SPELL', 'BLACK_CAT']
+    const halloweenActions = ['TRICK_OR_TREAT', 'GHOST_SHEET', 'VAMPIRE_CAPE', 'WITCH_SPELL', 'BLACK_CAT', 'GIFT_BOX', 'SANTA_HAT', 'MINI_TREE', 'SNOWMAN']
     const clientId = (() => {
       try {
         let value = sessionStorage.getItem('comi-pet-client')
