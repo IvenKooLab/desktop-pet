@@ -21,7 +21,8 @@ def main():
     if args.platform == 'macos-universal':
         app = ROOT / 'build/ComiPet.app'
         binary = app / 'Contents/MacOS/ComiPet'
-        subprocess.run(['lipo', str(binary), '-verify_arch', 'arm64', 'x86_64'], check=True)
+        for arch in ('arm64', 'x86_64'):
+            subprocess.run(['lipo', str(binary), '-verify_arch', arch], check=True)
         subprocess.run(['codesign', '--verify', '--deep', '--strict', str(app)], check=True)
         subprocess.run(['ditto', '-c', '-k', '--sequesterRsrc', '--keepParent', str(app), str(archive)], check=True)
     else:
