@@ -1079,15 +1079,22 @@ final class PetController: NSObject, NSApplicationDelegate {
     }
 
     // ---------- 更新检查 ----------
-    private var currentVersion: String {
-        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.0.0"
+    private var currentVersion: String? {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
     }
     private func autoUpdateCheck() {
-        guard PetConfig.updateCheckEnabled(config), !updateChecked else { return }
+        guard currentVersion != nil, PetConfig.updateCheckEnabled(config), !updateChecked else { return }
         updateChecked = true
         checkForUpdate(manual: false)
     }
     private func checkForUpdate(manual: Bool) {
+        guard currentVersion != nil else {
+            if manual {
+                showBubble(bridgeZh ? "当前版本未知，跳过更新比较"
+                                    : "Current version unknown; skipping update check", seconds: 4)
+            }
+            return
+        }
         if manual {
             showBubble(bridgeZh ? "正在检查更新…" : "Checking for updates…", seconds: 1.6)
         }
@@ -1096,9 +1103,10 @@ final class PetController: NSObject, NSApplicationDelegate {
         }
     }
     private func handleUpdate(latest: String?, manual: Bool) {
-        guard let latest,
+        guard let current = currentVersion,
+              let latest,
               let latestParsed = UpdateCheck.parseVersion(latest),
-              let currentParsed = UpdateCheck.parseVersion(currentVersion) else {
+              let currentParsed = UpdateCheck.parseVersion(current) else {
             if manual {
                 showBubble(bridgeZh ? "检查更新失败：网络不可用或被拦截"
                                     : "Update check failed: network unavailable", seconds: 4)
@@ -1108,8 +1116,8 @@ final class PetController: NSObject, NSApplicationDelegate {
         if UpdateCheck.isNewer(latestParsed, currentParsed) {
             updateVersion = latest
             let text = bridgeZh
-                ? "发现新版本 v\(latest)（当前 v\(currentVersion)）：右键 → 下载新版本"
-                : "Update v\(latest) available (current v\(currentVersion)): right-click → Download"
+                ? "发现新版本 v\(latest)（当前 v\(current)）：右键 → 下载新版本"
+                : "Update v\(latest) available (current v\(current)): right-click → Download"
             if displayHidden {
                 SystemNotify.send(title: "Comi · " + (bridgeZh ? "发现新版本" : "Update available"),
                                   body: text)
@@ -1117,8 +1125,8 @@ final class PetController: NSObject, NSApplicationDelegate {
             showBubble(text, seconds: 9,
                        title: bridgeZh ? "发现新版本" : "Update available", tone: "done")
         } else if manual {
-            showBubble(bridgeZh ? "已是最新版本 v\(currentVersion)"
-                                : "You are up to date (v\(currentVersion))", seconds: 4)
+            showBubble(bridgeZh ? "已是最新版本 v\(current)"
+                                : "You are up to date (v\(current))", seconds: 4)
         }
     }
 
@@ -1600,7 +1608,7 @@ final class PetController: NSObject, NSApplicationDelegate {
     /// 关于与更新：版本 / 检查更新 / 下载 / GitHub。
     private func aboutSubmenu() -> NSMenu {
         let about = NSMenu()
-        let version = NSMenuItem(title: menuText("当前版本 v\(currentVersion)"), action: nil, keyEquivalent: "")
+        let version = NSMenuItem(title: menuText("当前版本 v\(currentVersion ?? "dev")"), action: nil, keyEquivalent: "")
         version.isEnabled = false
         about.addItem(version)
         about.addItem(.separator())

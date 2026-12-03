@@ -486,10 +486,11 @@ class Pet:
 
     # ---------- 更新检查 ----------
     def _current_version(self):
-        return update_check.current_version(BASE) or "0.0.0"
+        return update_check.current_version(BASE)
 
     def _auto_update_check(self):
-        if self.config.get("update_check", "auto") == "off" or self._update_checked:
+        if (self.config.get("update_check", "auto") == "off"
+                or self._update_checked or not self._current_version()):
             return
         self._update_checked = True
         self._check_update(manual=False)
@@ -507,6 +508,11 @@ class Pet:
 
     def _update_result(self, result, manual):
         current = self._current_version()
+        if not current:
+            if manual:
+                self.say(self._menu_text("当前版本未知，跳过更新比较",
+                                         "Current version unknown; skipping update check"), 4000)
+            return
         if result is None:
             if manual:
                 self.say(self._menu_text("检查更新失败：网络不可用或被拦截",
@@ -720,7 +726,7 @@ class Pet:
 
         # ---------- 关于与更新 ----------
         about = tk.Menu(menu, tearoff=0)
-        version = self._current_version()
+        version = self._current_version() or "dev"
         about.add_command(label=self._menu_text(f"当前版本 v{version}", f"Version v{version}"),
                           state="disabled")
         about.add_separator()
