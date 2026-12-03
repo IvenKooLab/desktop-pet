@@ -1289,8 +1289,13 @@ final class PetController: NSObject, NSApplicationDelegate {
             writeStateSnapshot()
         }
         if displayHidden {
-            bridgeFrame += 1
-            if bridgeFrame >= 60 { bridgeFrame = 0; _ = bridge.poll() }
+            if bridgeEnabled {
+                bridgeFrame += 1
+                if bridgeFrame >= 60 {
+                    bridgeFrame = 0
+                    for notice in bridge.poll() { maybeNotify(notice) }
+                }
+            }
             return
         }
         if chatPendingId != nil {
