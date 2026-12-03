@@ -1252,9 +1252,13 @@ class Pet:
             try:
                 if spec:
                     control_api.write_reply(self._api_dir, spec["id"], reply)
-                path.unlink()               # 处理即取走；回复落盘供调用方读取
             except OSError:
                 pass
+            finally:
+                try:
+                    path.unlink()           # 处理即取走；回复落盘供调用方读取
+                except OSError:
+                    pass
         control_api.cleanup(self._api_dir)
 
     def _api_execute(self, spec):

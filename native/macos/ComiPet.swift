@@ -1179,7 +1179,9 @@ final class PetController: NSObject, NSApplicationDelegate {
             guard let data = try? Data(contentsOf: url),
                   let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
                   (obj["version"] as? Int) == 1,
-                  let id = obj["id"] as? String, !id.isEmpty, id.count <= 64 else {
+                  let id = obj["id"] as? String, !id.isEmpty, id.count <= 64,
+                  id != ".", id != "..",
+                  id.range(of: "^[A-Za-z0-9._-]+$", options: .regularExpression) != nil else {
                 try? FileManager.default.removeItem(at: url); continue
             }
             let action = obj["action"] as? String ?? ""

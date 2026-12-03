@@ -53,7 +53,9 @@ def parse_request(obj, allowed_states=()):
         return None
     req_id = obj.get("id")
     action = obj.get("action")
-    if not (isinstance(req_id, str) and 0 < len(req_id) <= 64):
+    if not (isinstance(req_id, str) and 0 < len(req_id) <= 64
+            and req_id not in (".", "..")
+            and re.fullmatch(r"[A-Za-z0-9._-]+", req_id)):
         return None
     if action not in ACTIONS:
         return None
