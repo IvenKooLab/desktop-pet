@@ -1,0 +1,1201 @@
+{
+  "version": 1,
+  "source_sha256": "24bb6cd882e94c478ba38c7c0193ff7a8d12184a4f7c2cb7cf79527ba4889887",
+  "canvas": [
+    200,
+    200
+  ],
+  "scale": 0.9615384615384616,
+  "foot_baseline": 193,
+  "style": "original-3d-plush",
+  "motion": "directional hopping",
+  "clips": {
+    "IDLE": {
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5"
+      ],
+      "durations": [
+        280,
+        110,
+        110,
+        140,
+        140,
+        320
+      ]
+    },
+    "WALK_r": {
+      "frames": [
+        "right_0",
+        "right_1",
+        "right_2",
+        "right_3",
+        "right_4",
+        "right_5",
+        "right_6",
+        "right_7"
+      ],
+      "durations": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    "WALK_l": {
+      "frames": [
+        "left_0",
+        "left_1",
+        "left_2",
+        "left_3",
+        "left_4",
+        "left_5",
+        "left_6",
+        "left_7"
+      ],
+      "durations": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    "RUN_r": {
+      "frames": [
+        "right_0",
+        "right_1",
+        "right_2",
+        "right_3",
+        "right_4",
+        "right_5",
+        "right_6",
+        "right_7"
+      ],
+      "durations": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        143
+      ]
+    },
+    "RUN_l": {
+      "frames": [
+        "left_0",
+        "left_1",
+        "left_2",
+        "left_3",
+        "left_4",
+        "left_5",
+        "left_6",
+        "left_7"
+      ],
+      "durations": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        78,
+        143
+      ]
+    },
+    "GREET": {
+      "frames": [
+        "wave_0",
+        "wave_1",
+        "wave_2",
+        "wave_3"
+      ],
+      "durations": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    "BOUNCE": {
+      "frames": [
+        "jump_0",
+        "jump_1",
+        "jump_2",
+        "jump_3",
+        "jump_4"
+      ],
+      "durations": [
+        140,
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    "HAPPY": {
+      "frames": [
+        "wave_0",
+        "wave_1",
+        "wave_2",
+        "wave_3"
+      ],
+      "durations": [
+        140,
+        140,
+        140,
+        280
+      ]
+    },
+    "SHY": {
+      "frames": [
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5"
+      ],
+      "durations": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ]
+    },
+    "CHEER": {
+      "frames": [
+        "work_0",
+        "work_1",
+        "work_2",
+        "work_3",
+        "work_4",
+        "work_5"
+      ],
+      "durations": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    "GRAB": {
+      "frames": [
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5"
+      ],
+      "durations": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ]
+    },
+    "WAITING": {
+      "frames": [
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5"
+      ],
+      "durations": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        260
+      ]
+    },
+    "WORK": {
+      "frames": [
+        "work_0",
+        "work_1",
+        "work_2",
+        "work_3",
+        "work_4",
+        "work_5"
+      ],
+      "durations": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        220
+      ]
+    },
+    "REVIEW": {
+      "frames": [
+        "review_0",
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "durations": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        280
+      ]
+    },
+    "FAILED": {
+      "frames": [
+        "failed_0",
+        "failed_1",
+        "failed_2",
+        "failed_3",
+        "failed_4",
+        "failed_5",
+        "failed_6",
+        "failed_7"
+      ],
+      "durations": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        140,
+        240
+      ]
+    },
+    "SLEEP": {
+      "frames": [
+        "sleep_0"
+      ],
+      "durations": [
+        2000
+      ]
+    },
+    "SPIN": {
+      "frames": [
+        "look_0",
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4",
+        "look_5",
+        "look_6",
+        "look_7",
+        "look_8",
+        "look_9",
+        "look_10",
+        "look_11",
+        "look_12",
+        "look_13",
+        "look_14",
+        "look_15"
+      ],
+      "durations": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    "BLACK_CAT": {
+      "frames": [
+        "black_cat_0",
+        "black_cat_1",
+        "black_cat_2",
+        "black_cat_3",
+        "black_cat_4",
+        "black_cat_5",
+        "black_cat_6",
+        "black_cat_7",
+        "black_cat_8",
+        "black_cat_9",
+        "black_cat_10",
+        "black_cat_11",
+        "black_cat_12",
+        "black_cat_13",
+        "black_cat_14"
+      ],
+      "durations": [
+        900,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        630,
+        630,
+        270,
+        270,
+        270,
+        270,
+        900
+      ]
+    },
+    "GHOST_SHEET": {
+      "frames": [
+        "ghost_sheet_0",
+        "ghost_sheet_1",
+        "ghost_sheet_2",
+        "ghost_sheet_3",
+        "ghost_sheet_4",
+        "ghost_sheet_5",
+        "ghost_sheet_6",
+        "ghost_sheet_7",
+        "ghost_sheet_8",
+        "ghost_sheet_9",
+        "ghost_sheet_10",
+        "ghost_sheet_11",
+        "ghost_sheet_12",
+        "ghost_sheet_13",
+        "ghost_sheet_14",
+        "ghost_sheet_15"
+      ],
+      "durations": [
+        900,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        630,
+        630,
+        630,
+        270,
+        270,
+        270,
+        270,
+        900
+      ]
+    },
+    "GIFT_BOX": {
+      "frames": [
+        "gift_box_0",
+        "gift_box_1",
+        "gift_box_2",
+        "gift_box_3",
+        "gift_box_4",
+        "gift_box_5",
+        "gift_box_6",
+        "gift_box_7",
+        "gift_box_8",
+        "gift_box_9",
+        "gift_box_10",
+        "gift_box_11",
+        "gift_box_12",
+        "gift_box_13",
+        "gift_box_14",
+        "gift_box_15",
+        "gift_box_16",
+        "gift_box_17"
+      ],
+      "durations": [
+        260,
+        130,
+        130,
+        120,
+        150,
+        180,
+        260,
+        160,
+        180,
+        140,
+        140,
+        130,
+        140,
+        160,
+        180,
+        220,
+        180,
+        420
+      ]
+    },
+    "STRETCH": {
+      "frames": [
+        "idle_0",
+        "stretch_1",
+        "stretch_2",
+        "stretch_3",
+        "stretch_4",
+        "idle_0"
+      ],
+      "durations": [
+        300,
+        180,
+        220,
+        700,
+        220,
+        400
+      ]
+    },
+    "DOZE": {
+      "frames": [
+        "idle_0",
+        "doze_1",
+        "doze_2",
+        "doze_3",
+        "doze_4",
+        "idle_0"
+      ],
+      "durations": [
+        300,
+        350,
+        500,
+        850,
+        250,
+        400
+      ]
+    },
+    "RUBIK": {
+      "frames": [
+        "rubik_0",
+        "rubik_1",
+        "rubik_2",
+        "rubik_3",
+        "rubik_4",
+        "rubik_5"
+      ],
+      "durations": [
+        300,
+        300,
+        350,
+        350,
+        650,
+        400
+      ]
+    },
+    "MINI_TREE": {
+      "frames": [
+        "mini_tree_0",
+        "mini_tree_1",
+        "mini_tree_2",
+        "mini_tree_3",
+        "mini_tree_4",
+        "mini_tree_5",
+        "mini_tree_6",
+        "mini_tree_7",
+        "mini_tree_8",
+        "mini_tree_9",
+        "mini_tree_10",
+        "mini_tree_11",
+        "mini_tree_12",
+        "mini_tree_13",
+        "mini_tree_14",
+        "mini_tree_15",
+        "mini_tree_16",
+        "mini_tree_17"
+      ],
+      "durations": [
+        240,
+        130,
+        130,
+        140,
+        160,
+        200,
+        180,
+        220,
+        140,
+        160,
+        130,
+        160,
+        140,
+        140,
+        180,
+        200,
+        180,
+        420
+      ]
+    },
+    "SANTA_HAT": {
+      "frames": [
+        "santa_hat_0",
+        "santa_hat_1",
+        "santa_hat_2",
+        "santa_hat_3",
+        "santa_hat_4",
+        "santa_hat_5",
+        "santa_hat_6",
+        "santa_hat_7",
+        "santa_hat_8",
+        "santa_hat_9",
+        "santa_hat_10",
+        "santa_hat_11",
+        "santa_hat_12",
+        "santa_hat_13",
+        "santa_hat_14",
+        "santa_hat_15",
+        "santa_hat_16",
+        "santa_hat_17",
+        "santa_hat_18"
+      ],
+      "durations": [
+        240,
+        130,
+        130,
+        140,
+        150,
+        160,
+        140,
+        150,
+        130,
+        150,
+        220,
+        140,
+        150,
+        150,
+        220,
+        140,
+        220,
+        180,
+        420
+      ]
+    },
+    "SNOWMAN": {
+      "frames": [
+        "snowman_0",
+        "snowman_1",
+        "snowman_2",
+        "snowman_3",
+        "snowman_4",
+        "snowman_5",
+        "snowman_6",
+        "snowman_7",
+        "snowman_8",
+        "snowman_9",
+        "snowman_10",
+        "snowman_11",
+        "snowman_12",
+        "snowman_13",
+        "snowman_14",
+        "snowman_15",
+        "snowman_16",
+        "snowman_17"
+      ],
+      "durations": [
+        240,
+        130,
+        140,
+        140,
+        150,
+        160,
+        180,
+        220,
+        140,
+        150,
+        130,
+        150,
+        180,
+        200,
+        150,
+        200,
+        180,
+        420
+      ]
+    },
+    "TRICK_OR_TREAT": {
+      "frames": [
+        "trick_or_treat_0",
+        "trick_or_treat_1",
+        "trick_or_treat_2",
+        "trick_or_treat_3",
+        "trick_or_treat_4",
+        "trick_or_treat_5",
+        "trick_or_treat_6",
+        "trick_or_treat_7",
+        "trick_or_treat_8",
+        "trick_or_treat_9",
+        "trick_or_treat_10",
+        "trick_or_treat_11",
+        "trick_or_treat_12",
+        "trick_or_treat_13",
+        "trick_or_treat_14",
+        "trick_or_treat_15"
+      ],
+      "durations": [
+        900,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        630,
+        630,
+        630,
+        270,
+        270,
+        270,
+        270,
+        900
+      ]
+    },
+    "VAMPIRE_CAPE": {
+      "frames": [
+        "vampire_cape_0",
+        "vampire_cape_1",
+        "vampire_cape_2",
+        "vampire_cape_3",
+        "vampire_cape_4",
+        "vampire_cape_5",
+        "vampire_cape_6",
+        "vampire_cape_7",
+        "vampire_cape_8",
+        "vampire_cape_9",
+        "vampire_cape_10",
+        "vampire_cape_11",
+        "vampire_cape_12",
+        "vampire_cape_13",
+        "vampire_cape_14",
+        "vampire_cape_15"
+      ],
+      "durations": [
+        900,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        630,
+        630,
+        630,
+        270,
+        270,
+        270,
+        270,
+        900
+      ]
+    },
+    "WITCH_SPELL": {
+      "frames": [
+        "witch_spell_0",
+        "witch_spell_1",
+        "witch_spell_2",
+        "witch_spell_3",
+        "witch_spell_4",
+        "witch_spell_5",
+        "witch_spell_6",
+        "witch_spell_7",
+        "witch_spell_8",
+        "witch_spell_9",
+        "witch_spell_10",
+        "witch_spell_11",
+        "witch_spell_12",
+        "witch_spell_13",
+        "witch_spell_14",
+        "witch_spell_15"
+      ],
+      "durations": [
+        900,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        270,
+        630,
+        630,
+        630,
+        270,
+        270,
+        270,
+        270,
+        900
+      ]
+    },
+    "THINKING": {
+      "frames": [
+        "idle_0",
+        "review_0",
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "idle_3",
+        "look_0",
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4",
+        "look_5",
+        "look_6",
+        "look_7",
+        "look_8",
+        "look_9",
+        "look_10",
+        "look_11",
+        "look_12",
+        "look_13",
+        "look_14",
+        "look_15",
+        "review_0",
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "idle_0"
+      ],
+      "durations": [
+        700,
+        300,
+        300,
+        300,
+        300,
+        300,
+        560,
+        900,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        220,
+        300,
+        300,
+        300,
+        300,
+        300,
+        560,
+        900
+      ],
+      "reused_frames": true,
+      "theme": "苦思冥想",
+      "source_clips": [
+        "IDLE",
+        "REVIEW",
+        "SPIN"
+      ]
+    },
+    "IMPATIENT": {
+      "frames": [
+        "idle_0",
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5",
+        "jump_0",
+        "jump_1",
+        "jump_2",
+        "jump_3",
+        "jump_4",
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5",
+        "jump_0",
+        "jump_1",
+        "jump_2",
+        "jump_3",
+        "jump_4",
+        "waiting_0",
+        "waiting_1",
+        "waiting_2",
+        "waiting_3",
+        "waiting_4",
+        "waiting_5",
+        "idle_0"
+      ],
+      "durations": [
+        700,
+        240,
+        240,
+        240,
+        240,
+        240,
+        416,
+        140,
+        140,
+        140,
+        140,
+        280,
+        240,
+        240,
+        240,
+        240,
+        240,
+        416,
+        140,
+        140,
+        140,
+        140,
+        280,
+        240,
+        240,
+        240,
+        240,
+        240,
+        416,
+        900
+      ],
+      "reused_frames": true,
+      "theme": "等待不耐烦",
+      "source_clips": [
+        "IDLE",
+        "WAITING",
+        "BOUNCE"
+      ]
+    },
+    "TOKEN_LOW": {
+      "frames": [
+        "idle_0",
+        "failed_0",
+        "failed_1",
+        "failed_2",
+        "failed_3",
+        "failed_4",
+        "failed_5",
+        "failed_6",
+        "failed_7",
+        "failed_0",
+        "failed_1",
+        "failed_2",
+        "failed_3",
+        "failed_4",
+        "failed_5",
+        "failed_6",
+        "failed_7",
+        "idle_3",
+        "failed_0",
+        "failed_1",
+        "failed_2",
+        "failed_3",
+        "failed_4",
+        "failed_5",
+        "failed_6",
+        "failed_7",
+        "idle_0"
+      ],
+      "durations": [
+        900,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        360,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        360,
+        1500,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        210,
+        360,
+        1200
+      ],
+      "reused_frames": true,
+      "theme": "额度不足（手动表演）",
+      "source_clips": [
+        "IDLE",
+        "FAILED"
+      ]
+    },
+    "RELIEVED": {
+      "frames": [
+        "idle_0",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_0",
+        "wave_0",
+        "wave_1",
+        "wave_2",
+        "wave_3",
+        "wave_0",
+        "wave_1",
+        "wave_2",
+        "wave_3",
+        "idle_3",
+        "idle_0"
+      ],
+      "durations": [
+        700,
+        400,
+        900,
+        400,
+        500,
+        210,
+        210,
+        210,
+        420,
+        210,
+        210,
+        210,
+        420,
+        800,
+        1000
+      ],
+      "reused_frames": true,
+      "theme": "松口气",
+      "source_clips": [
+        "IDLE",
+        "GREET"
+      ]
+    },
+    "YAWN": {
+      "frames": [
+        "idle_0",
+        "idle_1",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5",
+        "idle_2",
+        "idle_3",
+        "idle_4",
+        "idle_5",
+        "idle_0"
+      ],
+      "durations": [
+        600,
+        180,
+        300,
+        650,
+        250,
+        450,
+        280,
+        800,
+        250,
+        300,
+        650
+      ],
+      "reused_frames": true,
+      "theme": "困倦眨眼",
+      "source_clips": [
+        "IDLE"
+      ]
+    },
+    "STOMP": {
+      "frames": [
+        "idle_0",
+        "failed_0",
+        "failed_1",
+        "failed_2",
+        "failed_3",
+        "failed_4",
+        "failed_5",
+        "failed_6",
+        "failed_7",
+        "failed_7",
+        "failed_6",
+        "failed_5",
+        "failed_4",
+        "failed_3",
+        "failed_2",
+        "failed_1",
+        "failed_0",
+        "idle_0"
+      ],
+      "durations": [
+        600,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        336,
+        500,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        650
+      ],
+      "reused_frames": true,
+      "theme": "委屈表情",
+      "source_clips": [
+        "IDLE",
+        "FAILED"
+      ]
+    },
+    "CELEBRATE": {
+      "frames": [
+        "idle_0",
+        "wave_0",
+        "wave_1",
+        "wave_2",
+        "wave_3",
+        "wave_2",
+        "wave_1",
+        "wave_0",
+        "idle_0",
+        "jump_0",
+        "jump_1",
+        "jump_2",
+        "jump_3",
+        "jump_4",
+        "idle_0"
+      ],
+      "durations": [
+        500,
+        168,
+        168,
+        168,
+        336,
+        140,
+        140,
+        140,
+        300,
+        168,
+        168,
+        168,
+        168,
+        336,
+        700
+      ],
+      "reused_frames": true,
+      "theme": "挥手庆祝",
+      "source_clips": [
+        "IDLE",
+        "GREET",
+        "BOUNCE"
+      ]
+    },
+    "SEARCH": {
+      "frames": [
+        "idle_0",
+        "look_12",
+        "look_13",
+        "look_14",
+        "look_15",
+        "look_0",
+        "look_0",
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4",
+        "look_4",
+        "look_3",
+        "look_2",
+        "look_1",
+        "look_0",
+        "look_15",
+        "look_14",
+        "look_13",
+        "look_12",
+        "look_12",
+        "idle_0"
+      ],
+      "durations": [
+        550,
+        180,
+        180,
+        180,
+        180,
+        180,
+        450,
+        180,
+        180,
+        180,
+        180,
+        650,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        450,
+        650
+      ],
+      "reused_frames": true,
+      "theme": "左右观察",
+      "source_clips": [
+        "IDLE",
+        "SPIN"
+      ]
+    }
+  },
+  "additional_source_sha256": "da7df0a3cc5f31e8afa3066f81b30a427d23bbfa3dc69ee2c66959f014f501e5",
+  "extra_sheets": {
+    "black_cat-sheet": "7a80ce78e0897325b65ec5af13a4d7a488346bc4632a1c437c6f7c2324fe35a4",
+    "ghost_sheet-sheet": "515b497d709b3ec5b0594adcb762cf0182977513b559adfb5af8bdfcc939f5f1",
+    "gift_box-sheet": "e00e0e11660dcfdd8f9c9b32bef3e4bf37cdeccc6d4fa021814b82a5d2aab455",
+    "little-breaks": "da7df0a3cc5f31e8afa3066f81b30a427d23bbfa3dc69ee2c66959f014f501e5",
+    "mini_tree-sheet": "10c198148166e9c06930a6604f2a939f47af8b27bb72e5c8cf49ac87487bfd69",
+    "santa_hat-sheet": "c0756c1d3ca8ddded1bec6b4b3ee3c64e8119d57207cc6292279a28c441561ee",
+    "snowman-sheet": "78b689ea09b9d03e0bd68e3342f06237939ab9b07bd824e93ffb8e1c073bba5b",
+    "trick_or_treat-sheet": "e213560b1e3d46c5979bf009960486fa7a01eac3e95698cfc742a703db9540c4",
+    "vampire_cape-sheet": "354d3c66d170505a591d77b653c01e921f022474716f812fda064ae9d30915d7",
+    "witch_spell-sheet": "ae43a91cf70f3c81d32bc3e17283f7ce51ca2666fc5f35cacdcc9e0bd144a8a0"
+  }
+}

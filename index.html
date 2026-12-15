@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comi Pet · 可米桌宠</title>
+<meta name="description" content="和可米一起拆礼物、堆雪人，试试把她甩向星空。A tiny plush companion for macOS and Windows.">
+<meta property="og:title" content="Comi Pet · 可米桌宠">
+<meta property="og:image" content="https://ivenkoolab.github.io/desktop-pet/cover.png">
+<link rel="icon" href="frames3d/idle_0.png">
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<section id="scene">
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav>
+  <strong><svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true"><g transform="rotate(-12 18 18)" fill="currentColor"><rect x="3" y="13" width="30" height="18" rx="4"/><path d="M3 5h30v6H3z"/></g><path d="M9 10l3-6m5 4 3-6m4 5 3-6" stroke="#352c63" stroke-width="3"/><path d="M13 21q5 6 10-2" stroke="#352c63" stroke-width="2.2" stroke-linecap="round"/></svg>Comi Pet</strong>
+  <a href="https://github.com/IvenKooLab/desktop-pet">GitHub ↗</a>
+  <button id="lang"></button>
+</nav>
+<div id="intro">
+<h1 data-zh="把可米带回桌面" data-en="Meet Comi"></h1>
+<p data-zh="点一下打招呼，拖起来，试试甩向星空。" data-en="Tap to say hi. Drag and toss her into the stars."></p>
+</div>
+<div id="ground"></div>
+<button id="pet"><img src="frames3d/idle_0.png" alt="Comi" draggable="false"></button>
+<div id="bubble" role="status" hidden></div>
+<div class="downloads">
+<a id="mac">↓ &nbsp; macOS <small>13+</small></a>
+<a id="windows">↓ &nbsp; Windows <small>x64</small></a>
+</div>
+</section>
+<section id="library">
+<div id="tools">
+<div id="groups"></div>
+<button id="share"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span></span></button>
+</div>
+<div id="choices"></div>
+<footer><span data-zh="使用桌宠原版动作帧 · 工作情景为模拟，网页不读取本机任务。" data-en="Original desktop sprites. Work scenes are simulated. No access to local tasks."></span>
+<a href="https://github.com/IvenKooLab/desktop-pet/issues/new?template=action.yml" data-zh="许愿下一个动作 ↗" data-en="Suggest a move ↗"></a></footer>
+</section>
+</main>
+<script src="sky.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
