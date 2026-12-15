@@ -164,6 +164,8 @@ class HostBridge:
             event_notices = []
             self._apply(ev, event_notices)
             if self.selected_source is None or ev.get("source") == self.selected_source:
+                for notice in event_notices:
+                    notice.source = _clean_text(ev.get("source"), 32)
                 notices.extend(event_notices)
         self._gc(now)
         self._recompute_mode()

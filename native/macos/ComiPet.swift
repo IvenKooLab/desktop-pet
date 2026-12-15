@@ -435,7 +435,7 @@ struct ActionDeck {
 
 // MARK: - 宿主桥接（收件箱消费者，语义与 host_bridge.py 一致）
 // Stop/turn.ended 只是"本轮结束"，绝不当作任务成功；事件文本只作数据展示。
-struct BridgeNotice { let kind: String; let label: String? }
+struct BridgeNotice { let kind: String; let label: String?; var source: String? = nil }
 
 final class HostBridge {
     static let kinds: Set<String> = ["session.started","turn.started","tool.started",
@@ -520,7 +520,13 @@ final class HostBridge {
         for (url, obj, ts) in consumed {
             var eventNotices: [BridgeNotice] = []
             apply(obj, ts: ts, notices: &eventNotices)
-            if selectedSource == nil || obj["source"] as? String == selectedSource { notices += eventNotices }
+            let source = HostBridge.cleanText(obj["source"], limit: 32)
+            if selectedSource == nil || source == selectedSource {
+                for var notice in eventNotices {
+                    notice.source = source
+                    notices.append(notice)
+                }
+            }
             lastEventTs = max(lastEventTs ?? 0, ts)
             try? FileManager.default.removeItem(at: url)
         }
@@ -790,7 +796,7 @@ final class PetController: NSObject, NSApplicationDelegate {
     private func maybeNotify(_ n: BridgeNotice) {
         guard SystemNotify.gate(n.kind, petHidden: displayHidden,
                                 mode: PetConfig.notifyMode(config)) else { return }
-        SystemNotify.send(title: "Comi · " + hostName(),
+        SystemNotify.send(title: "Comi · " + hostName(n.source),
                           body: SystemNotify.text(n.kind, label: n.label, zh: bridgeZh))
     }
     func applicationWillTerminate(_ notification: Notification) { savePosition() }
@@ -854,18 +860,18 @@ final class PetController: NSObject, NSApplicationDelegate {
         case "turn.failed":
             if let clip = clips["FAILED"] { play("FAILED", mode: "ACTION", seconds: Double(clip.total)/1000) }
             showBubble(n.label.map { bridgeZh ? "出问题了：\($0)" : "Failed: \($0)" }
-                       ?? (bridgeZh ? "出问题了…" : "Something failed…"), seconds: 6, title: hostName()+" · "+(bridgeZh ? "遇到问题" : "Needs attention"), tone: "error")
+                       ?? (bridgeZh ? "出问题了…" : "Something failed…"), seconds: 6, title: hostName(n.source)+" · "+(bridgeZh ? "遇到问题" : "Needs attention"), tone: "error")
         case "task.completed":
             let pick = clips["RELIEVED"] != nil ? "RELIEVED" : (clips["CHEER"] != nil ? "CHEER" : (clips["HAPPY"] != nil ? "HAPPY" : nil))
             if let pick {
                 manualUntil = ProcessInfo.processInfo.systemUptime + (Double(clips[pick]!.total)/1000 + 1.0)/playbackSpeed + 0.5
                 play(pick, mode: "ACTION", seconds: Double(clips[pick]!.total)/1000 + 1.0)
             }
-            showBubble(n.label ?? (bridgeZh ? "任务已完成" : "Task completed"), seconds: 7, title: hostName()+" · "+(bridgeZh ? "任务完成" : "Completed"), tone: "done")
+            showBubble(n.label ?? (bridgeZh ? "任务已完成" : "Task completed"), seconds: 7, title: hostName(n.source)+" · "+(bridgeZh ? "任务完成" : "Completed"), tone: "done")
         case "turn.ended":
             if mode == "HOST" { play("IDLE", mode: "IDLE", seconds: 3) }
             showBubble(n.label ?? (bridgeZh ? "已回复，随时继续" : "Ready when you are"), seconds: 7,
-                       title: hostName()+" · "+(bridgeZh ? "本轮回复结束" : "Reply finished"), tone: "done")
+                       title: hostName(n.source)+" · "+(bridgeZh ? "本轮回复结束" : "Reply finished"), tone: "done")
         default: break
         }
     }
@@ -901,7 +907,7 @@ final class PetController: NSObject, NSApplicationDelegate {
         var text = bridgeZh ? "独立模式" : "Standalone"
         var color = NSColor.systemGray
         if bridge.source == nil, let selected = bridge.selectedSource {
-            let names = ["dsh":"DSH","zcode":"ZCode","codex":"Codex","claude-code":"Claude Code","cursor":"Cursor","opencode":"OpenCode"]
+            let names = ["dsh":"DSH","zcode":"ZCode","codex":"Codex","claude-code":"Claude Code","cursor":"Cursor","opencode":"OpenCode","terminal":"Terminal"]
             text = (names[selected] ?? selected)+(bridgeZh ? " · 未收到事件" : " · No events")
         }
         if let source = bridge.source {
@@ -909,7 +915,7 @@ final class PetController: NSObject, NSApplicationDelegate {
             let others = max(0,bridge.activeSources.count-1)
             if bridge.mode != nil && bridge.selectedSource == nil && others > 0 { text += "  +\(others)" }
             let colors: [String:NSColor] = ["zcode":.systemPurple,"dsh":.systemBlue,"codex":.systemTeal,
-                                           "claude-code":.systemOrange,"cursor":.darkGray,"opencode":.systemIndigo]
+                                           "claude-code":.systemOrange,"cursor":.darkGray,"opencode":.systemIndigo,"terminal":.systemTeal]
             color = colors[source] ?? .systemGray
         }
         if followKey != text {
@@ -928,10 +934,11 @@ final class PetController: NSObject, NSApplicationDelegate {
                                            y:max(screen.minY+5,min(screen.maxY-30,panel.frame.minY+16))))
         if followPanel?.isVisible != true { followPanel?.orderFrontRegardless() }
     }
-    private func hostName() -> String {
+    private func hostName(_ eventSource: String? = nil) -> String {
         let names = ["zcode":"ZCode", "dsh":"DSH", "claude-code":"Claude Code",
-                     "codex":"Codex", "cursor":"Cursor", "opencode":"OpenCode"]
-        return names[bridge.source ?? ""] ?? bridge.source ?? (bridgeZh ? "编码助手" : "Coding agent")
+                     "codex":"Codex", "cursor":"Cursor", "opencode":"OpenCode","terminal":"Terminal"]
+        let source = eventSource ?? bridge.source
+        return names[source ?? ""] ?? source ?? (bridgeZh ? "编码助手" : "Coding agent")
     }
     private func updateHostBubble() {
         guard let state = bridge.mode else { return }
@@ -1563,7 +1570,7 @@ final class PetController: NSObject, NSApplicationDelegate {
         let tracking = NSMenuItem(title:menuText("跟踪 Harness"),action:nil,keyEquivalent:"")
         let sources = NSMenu()
         sources.minimumWidth = 320
-        for (source,name) in [("","自动 · 全部已接入"),("dsh","DSH"),("zcode","ZCode"),("codex","Codex"),("claude-code","Claude Code"),("cursor","Cursor"),("opencode","OpenCode")] {
+        for (source,name) in [("","自动 · 全部已接入"),("dsh","DSH"),("zcode","ZCode"),("codex","Codex"),("claude-code","Claude Code"),("cursor","Cursor"),("opencode","OpenCode"),("terminal","Terminal")] {
             let title = source.isEmpty ? menuText(name) : name+" · "+menuText(bridge.sourceStatus(source))
             let item = NSMenuItem(title:title,action:#selector(menuAction),keyEquivalent:"")
             item.target = self
@@ -1813,6 +1820,11 @@ if CommandLine.arguments.contains("--self-test") {
         try emit("session.ended",session:"same",source:"zcode")
         _ = bridge.poll()
         precondition(bridge.source == "dsh", "Closing one harness does not clear another")
+        try emit("turn.started",session:"build",source:"terminal")
+        try emit("task.completed",session:"build",source:"terminal")
+        let finished = bridge.poll().last
+        precondition(finished?.source == "terminal" && finished?.kind == "task.completed"
+                     && bridge.source == "dsh", "Completion must identify its own source")
         let leftovers = (try? FileManager.default.contentsOfDirectory(atPath: tmp.path)) ?? ["<unreadable>"]
         precondition(leftovers.isEmpty, "inbox consumed cleanly")
     } catch {

@@ -1,0 +1,21 @@
+name: 给可米许个动作 / Suggest a move
+description: 一句话就能提想法，不用准备素材。 / No artwork required.
+title: "[Action] "
+body:
+  - type: textarea
+    id: action
+    attributes:
+      label: 想看可米做什么？ / What should Comi do?
+      placeholder: 例：测试全绿时，举起场记板，啪地打一下，再向我比个耶。
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 什么时候触发？ / When should it happen?
+      placeholder: 例：等我确认超过一分钟 / After a minute waiting for approval
+  - type: input
+    id: reference
+    attributes:
+      label: 类似的试玩动作链接（选填） / Similar playground move (optional)
+      description: 试玩页点击「分享动作」后粘贴到这里。 / Paste a link from Share in the playground.

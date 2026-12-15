@@ -31,7 +31,7 @@ from animation_behaviors import load_behaviors, performance_ticks
 from display_mode import read_display_mode, display_claimed, write_display_mode
 from desktop_platform import configure_transparency, frame_path, clear_legacy_color_key
 from host_bridge import HostBridge, default_dir
-from bridge_display import status_card, following_badge
+from bridge_display import SOURCES, status_card, following_badge
 import host_chat
 import pet_config
 import system_notify
@@ -675,7 +675,6 @@ class Pet:
                 self._hide_bubble()
 
             def refresh_sources():
-                from bridge_display import SOURCES
                 tracking.delete(0, "end")
                 tracking.add_radiobutton(label=self._menu_text("自动 · 全部已接入", "Automatic · All connected"), variable=choice,
                                          value="", command=select_source)
@@ -1044,8 +1043,8 @@ class Pet:
         if not self._notify_limiter.allow(time.monotonic()):
             return
         zh = LANG.startswith("zh")
-        source = (getattr(self.host, "source", None) or "coding agent")
-        title = f"Comi · {source}"
+        source = n.source or getattr(self.host, "source", None) or "coding agent"
+        title = "Comi · " + SOURCES.get(source, source)
         system_notify.send(title, system_notify.notify_text(n.kind, n.label, zh),
                            hwnd=self.hwnd)
 
@@ -1059,6 +1058,7 @@ class Pet:
             return
         if self._host_busy():
             return
+        prefix = SOURCES[n.source] + " · " if n.source in SOURCES else ""
         if n.kind == "permission.required":
             if "WAITING" in self.clips:
                 self._set_state("WAITING", 10 ** 9)
@@ -1073,19 +1073,19 @@ class Pet:
             if "FAILED" in self.clips:
                 self._set_state("FAILED", (sum(self.clips["FAILED"][1]) + 49) // 50)
             self.say(_BT["failed"].format(label=n.label) if n.label
-                     else _BT["failed_plain"], 6000, title=_BT["failed_plain"], tone="error")
+                     else _BT["failed_plain"], 6000, title=prefix + _BT["failed_plain"], tone="error")
         elif n.kind == "task.completed":
             pick = next((state for state in ("RELIEVED", "CHEER", "HAPPY") if state in self.clips), None)
             if pick:
                 self._start_clip(pick)
                 self._manual(self.state_left + 30)
-            self.say(n.label or _BT["done"], 7000, title=_BT["done"], tone="done")
+            self.say(n.label or _BT["done"], 7000, title=prefix + _BT["done"], tone="done")
         elif n.kind == "turn.ended":
             # Stop 语义：只是"本轮回复结束"，绝不宣称任务成功
             if self._host_action or self._host_dwell:
                 self._host_dwell = False
                 self._set_state("IDLE", random.randint(40, 80))
-            self.say(n.label or _BT["turn_end"], 7000, title=_BT["turn_end"], tone="done")
+            self.say(n.label or _BT["turn_end"], 7000, title=prefix + _BT["turn_end"], tone="done")
 
     def _host_assert(self):
         """边界断言：等待确认 > 宿主工作 > 普通轮播。

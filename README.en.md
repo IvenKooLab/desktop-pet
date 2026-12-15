@@ -1,94 +1,53 @@
-# Comi Pet 🐾
+# Comi Pet
 
-[简体中文](README.md) | English
+[简体中文](README.md) · English · [Changelog](CHANGELOG.md) · [Suggest a move](https://github.com/IvenKooLab/desktop-pet/issues/new?template=action.yml)
 
-[![Release](https://img.shields.io/github/v/release/IvenKooLab/desktop-pet)](https://github.com/IvenKooLab/desktop-pet/releases/latest)
-![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-487dc5)
-![Runtime](https://img.shields.io/badge/runtime-zero%20dependency%20·%20local%20only-398c79)
+**Comi keeps an eye on coding tasks that need your approval. When you close your editor, she sticks around to play.**
 
-A tiny 3D plush companion for work and little breaks. With lavender-white hair, cyan headphones and a clapperboard, Comi hops around your desktop, waves, claps her board and looks around—then reacts when you click or drag her.
+[![Play with Comi as she unwraps a gift, wears a Santa hat, lights a tree and builds a snowman](docs/previews/christmas.gif)](https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX)
 
-Runs independently — no Codex, account or model API required.
+<p align="center">
+  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX">Try in your browser</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/ComiPet-v2.3.0-macos-universal.zip">Download for macOS</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/ComiPet-v2.3.0-windows-x64.zip">Download for Windows</a></strong>
+</p>
 
-[Download the latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest) · [Changelog](CHANGELOG.md)
+Toss Comi into the stars, [meet her black cat](https://ivenkoolab.github.io/desktop-pet/?lang=en#BLACK_CAT), [try a puzzle](https://ivenkoolab.github.io/desktop-pet/?lang=en#RUBIK) or [preview an approval request](https://ivenkoolab.github.io/desktop-pet/?lang=en#WAITING). Tap **Share** to send a link that plays the same move. The playground simulates task events. Real alerts require the desktop app.
 
-**v2.3.0** adds four Christmas performances with transparent preview GIFs and resolves 20 reliability bugs across macOS, Windows/Tk, DSH, adapters and tools. [Release notes and upgrade steps](docs/releases/v2.3.0.md)
+## Bring Comi to your desktop
 
-## A glimpse of her day
+Unzip and launch. The standalone app needs no account, Python installation or model API.
 
-| Blink & look around | Wave, bounce & clapperboard | Wait, work & review |
-| :---: | :---: | :---: |
-| ![Idle and look around](docs/previews/idle-look.gif) | ![Interactive actions](docs/previews/reactions.gif) | ![Everyday actions](docs/previews/action-cycle.gif) |
+| System | Getting started |
+| --- | --- |
+| macOS 13+, Apple Silicon or Intel | Open `ComiPet.app`. The app is ad-hoc signed and not notarized. If macOS blocks it, verify the source and check System Settings → Privacy & Security for opening options. |
+| Windows x64 | Double-click `ComiPet.exe`. Drop Comi above a window and watch her land on its top edge. |
 
-### Little breaks
+Direct downloads above are for [v2.3.0](docs/releases/v2.3.0.md) · [Checksums](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/SHA256SUMS.txt) · [Latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest)
 
-A stretch, a sleepy nod, then a few turns of a Rubik's cube. All three join automatic playback and can be selected from the right-click menu.
+Click to hop, double-click for a happy reaction, or flick and release to send her flying. Right-click → **Actions → Holidays** to pick a performance, or let her choose.
 
-![Stretching, dozing and playing with a Rubik's cube](docs/previews/little-breaks.gif)
+## Let Comi watch a task
 
-### Christmas
+If DSH and ZCode are both busy, Comi prioritizes approval requests, then the most recent active session. Choose **Companion → Track Harness** to follow just one source. [Install an adapter](adapters/README.md)
 
-Unwrap a Christmas gift box with a pop-up golden star, wear a plush Santa hat, top and light up a mini Christmas tree, and dress a little snowman with a red scarf and carrot nose in drifting snow. Four clapperboard-free continuous plush performances (~4.3–4.5s each at 75% playback speed).
+### Try it from a terminal
 
-![Four Christmas performances](docs/previews/christmas.gif)
-
-### Halloween
-
-Collect candy in a pumpkin bucket, peek out from a ghost sheet, bow in a vampire cape, sweep with a witch hat, and play with a black cat and yarn. Five plush sprite performances, about 8–9 seconds each at the shared 75% playback speed.
-
-![Five Halloween performances](docs/previews/halloween.gif)
-
-Right-click → **Actions → Holidays** to play one, or let autoplay choose. macOS, Windows and the DSH overlay share the same timelines. After updating the DSH plugin, restart DSH and refresh its page.
-
-## Quick start
-
-**Download a packaged build (recommended):** grab the zip for your platform from the [releases page](https://github.com/IvenKooLab/desktop-pet/releases/latest) and unpack —
-
-- **macOS 13+:** open `ComiPet.app`. The Mac build is ad-hoc signed and not notarized; if macOS says it cannot verify the developer, right-click the app and choose Open, or run `xattr -d com.apple.quarantine ComiPet.app` first.
-- **Windows:** run `ComiPet.exe`. No Python installation needed.
-
-**Run from source** (for the latest actions):
+Download and unpack the [source](https://github.com/IvenKooLab/desktop-pet/archive/refs/heads/main.zip). Start Comi with Host bridge enabled and tracking set to Automatic. Run this from the repository root with Python 3.8+. On Windows, replace both occurrences of `python3` with `python`.
 
 ```bash
-# macOS: double-click start-mac.command, or
-zsh tools/build_macos.sh   # first build needs Apple's command-line tools (xcode-select --install)
-open build/ComiPet.app
-
-# Windows: Python 3.8+ (tkinter included)
-python pet.py
+python3 tools/comi_run.py --label "First hello" -- python3 -c "import time; time.sleep(6)"
 ```
 
-## What she does
+Replace everything after `--` with your build or test command. Comi works alongside you, sighs with relief on success and flags failures. Output stays in the terminal. Only status and your optional label go to Comi. [Usage notes](docs/TERMINAL.md)
 
-- **Desktop roaming:** eight-frame hopping and faster movement; on Windows she also walks along the taskbar and visible app-window tops, turns or falls at edges, and drops when a supporting window closes or moves.
-- **Entrance and chatter:** arrives with a fall, a landing and a wave; random speech bubbles on Windows.
-- **Expressions and actions:** six-frame blinking idle, waving, five-frame bouncing, happiness, shyness, clapperboard, sixteen gaze directions, closed-eye sleep, waiting, working, reviewing, sadness — plus stretching, dozing and playing with a Rubik's cube; newly added sleepy blinking, feeling down, waving in celebration and looking around (all choreographed from approved frames, no new pixels). Want brand-new actions? See the [asset recipe](docs/ASSET_RECIPE.md).
-- **Automatic performances:** longer complete animation segments with short rests, with the four new sequences lasting about 5–8 seconds at 75% playback speed. Pause or choose an action from the right-click menu.
-- **Work companion themes:** thinking hard, getting impatient, low token budget and relief. These sequences reuse approved original frames, preserving the character and palette. Work alternates with thinking; approval waits longer than 30 seconds use the impatient theme, and explicit completion triggers relief. Low token budget is a manual performance, not a detected account balance.
-- **Mouse interactions:** click to bounce, double-click for a happy reaction, drag for a grab reaction, then release to fall and land.
-- **Fling physics:** flick the pet and she flies on a parabola — bouncing off screen edges and losing energy on each ground bounce until settling; a gentle release just drops in place. The Mac build adds a squash animation on impact, with identical physics semantics on both platforms.
-- **Smooth and transparent:** approximately 60fps rendering, consistent proportions and per-frame timing, with native transparent windows on Mac.
-- **Position memory & system notifications:** the pet returns to where you left her after a restart (`~/.comi-pet/config.json`); task completed, failed and approval-needed events can raise native notifications — by default only while the pet is hidden inside DSH, with always/off options.
-- **Scriptable:** a local file control API ([docs/API.md](docs/API.md)) lets other plugins or the command line make her speak, play an action or read live state: `python tools/comi_cli.py say "take a break"`. Zero network, zero ports.
-- **Update notices:** quietly checks the GitHub release feed on launch (only the redirect URL is read; nothing is uploaded, and it can be disabled from the menu); a newer version raises a bubble with a download entry, plus a manual “Check for updates…” item.
-- **Grouped right-click menu:** the top level keeps only talk plus a few sections — Actions (everyday / work themes / little breaks), Companion (display mode, tracked source, autoplay, bridge, notifications), Language, About & updates — instead of one long list.
+> The script ships with the source. Automatic tracking works with v2.3.0. Selecting Terminal separately and the fix for concurrent notification labels are in the latest source.
 
-## Two display modes
-
-- **Desktop:** the native macOS / Windows pet runs independently of any coding agent.
-- **Inside DSH:** install the [DSH adapter](adapters/dsh/README.md), then use the Comi entry in DSH to bring the pet into its interface, with dragging, action selection and status bubbles. The desktop app’s Display mode menu can also request the switch.
-
-Both views coordinate to avoid showing two copies. The pet hides only after the DSH web page claims the display; if nothing claims it within about 6 seconds, the desktop pet stays and a hint appears, and if the DSH page closes or disconnects later, desktop display returns when the lease expires (about 60 seconds). Reload DSH when first enabling the frontend plugin. Embedded mode currently targets DSH only; other agents continue to drive the independent desktop pet through their adapters.
-
-## Company while you work
-
-Comi runs as an independent desktop pet. Optional adapters let her follow a local coding agent: a status card stays visible while it works, approval requests remain visible, and turn endings or failures receive a reaction. With summaries enabled, the card can also show task labels or reply summaries provided by the adapter. Available text varies by source; this is not full conversation access for every agent.
+### Coding agents
 
 ![Comi following ZCode at work: the status bubble shows the source, task label and current step, with a "Following · ZCode" badge](docs/images/bridge-zcode-working.png)
 
 ### Choose a source
 
-Right-click → **跟踪 Harness** (Track Harness):
+Right-click → **Companion → Track Harness**
 
 - **Automatic · all connected sources:** receive events from every configured adapter, prioritizing approval requests and then the most recently active session.
 - **One source:** show only that source’s status and notices, without interruptions from other agents.
@@ -124,7 +83,34 @@ configured in your DSH — a speech bubble, sometimes with a matching expression
 animation, and the last 8 turns are remembered locally (delete
 `~/.comi-pet/chat/memory.json` to reset). DSH must be running with its adapter
 installed; when it is unreachable she says so instead of pretending to chat.
-Chat also stays on your machine, and the pet itself still needs no model API.
+Your configured DSH model processes the chat, which may involve a remote provider.
+
+## Two display modes
+
+- **Desktop:** the native macOS / Windows pet runs independently of any coding agent.
+- **Inside DSH:** install the [DSH adapter](adapters/dsh/README.md), then use the Comi entry in DSH to bring the pet into its interface, with dragging, action selection and status bubbles. The desktop app’s Display mode menu can also request the switch.
+
+Both views coordinate to avoid showing two copies. The pet hides only after the DSH web page claims the display; if nothing claims it within about 6 seconds, the desktop pet stays and a hint appears, and if the DSH page closes or disconnects later, desktop display returns when the lease expires (about 60 seconds). Reload DSH when first enabling the frontend plugin. Embedded mode currently targets DSH only; other agents continue to drive the independent desktop pet through their adapters.
+
+## A glimpse of her day
+
+| Blink & look around | Wave, bounce & clapperboard | Wait, work & review |
+| :---: | :---: | :---: |
+| ![Idle and look around](docs/previews/idle-look.gif) | ![Interactive actions](docs/previews/reactions.gif) | ![Everyday actions](docs/previews/action-cycle.gif) |
+
+### Little breaks
+
+A stretch, a sleepy nod, then a few turns of a Rubik's cube. All three join automatic playback and can be selected from the right-click menu.
+
+![Stretching, dozing and playing with a Rubik's cube](docs/previews/little-breaks.gif)
+
+### Halloween
+
+Collect candy in a pumpkin bucket, peek out from a ghost sheet, bow in a vampire cape, sweep with a witch hat, and play with a black cat and yarn. Five plush sprite performances, about 8–9 seconds each at the shared 75% playback speed.
+
+![Five Halloween performances](docs/previews/halloween.gif)
+
+Right-click → **Actions → Holidays** to play one, or let autoplay choose. macOS, Windows and the DSH overlay share the same timelines. After updating the DSH plugin, restart DSH and refresh its page.
 
 ## Interactions
 
@@ -142,7 +128,26 @@ The right-click menu also switches the interface language (system default / 简�
 
 Manual sleep lasts until you click to wake her. Mac roaming follows the desktop floor; walking on application window tops and random dialogue bubbles currently require Windows. Mac supports coding-agent status bubbles. Linux is not supported yet.
 
+## More ways to play
+
+- Choose when to receive notifications or pause autoplay under **Companion**. Comi alternates between work and thought. After 30 seconds waiting for approval, she gets impatient. The low budget move is a manual performance only.
+- Use the [local control API](docs/API.md) to show a message, play a move or read Comi’s state without opening a network port.
+- Comi remembers her position locally. Turn off the GitHub release check at startup in **About & updates**.
+
+Comi began as the icon for [comfy-agent](https://github.com/IvenKooLab/comfy-agent), which gave her the “Com” in her name. She was called Iven in 1.x and became Comi in 2.0. [Migration notes](docs/releases/v2.0.0.md)
+
 ## Build a packaged release
+
+**Run from source** (for the latest actions):
+
+```bash
+# macOS: double-click start-mac.command, or
+zsh tools/build_macos.sh   # first build needs Apple's command-line tools (xcode-select --install)
+open build/ComiPet.app
+
+# Windows: Python 3.8+ (tkinter included)
+python pet.py
+```
 
 The archives published on the releases page:
 

@@ -13,6 +13,8 @@ from animation_assets import load_clips, timed_frame
 from animation_behaviors import load_behaviors, performance_ticks
 from display_mode import read_display_mode, display_claimed, write_display_mode
 import system_notify
+from host_bridge import Notice
+from bridge_display import SOURCES
 
 
 class AnimationTests(unittest.TestCase):
@@ -46,7 +48,7 @@ class AnimationTests(unittest.TestCase):
         cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == "Pet")
         namespace = {"time": clock, "random": __import__("random"), "PLAYBACK_SPEED": 0.75,
                      "performance_ticks": performance_ticks, "timed_frame": timed_frame,
-                     "LANG": "en", "status_card": lambda *args: None,
+                     "LANG": "en", "SOURCES": SOURCES, "status_card": lambda *args: None,
                      "control_api": __import__("control_api"),
                      "throw_physics": __import__("throw_physics"),
                      "pet_config": __import__("pet_config"),
@@ -221,8 +223,10 @@ class AnimationTests(unittest.TestCase):
         pet._start_clip("THINKING")
         pet._host_dwell = True
         pet.host.mode = None
-        pet.say = lambda *args, **kwargs: None
-        pet._host_notice(SimpleNamespace(kind="task.completed", label=None))
+        messages = []
+        pet.say = lambda *args, **kwargs: messages.append(kwargs["title"])
+        pet._host_notice(Notice("task.completed", source="terminal"))
+        self.assertEqual(messages, ["Terminal · Task completed"])
         pet._host_assert()
         self.assertEqual(pet.state, "RELIEVED")
         self.assertFalse(pet._host_dwell)
