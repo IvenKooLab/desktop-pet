@@ -617,7 +617,7 @@ class CompanionPanel:
             if not zh:
                 status = {"工作中": "Working", "等你确认": "Needs approval",
                           "未收到事件": "No events", "空闲（已收到事件）": "Idle"}.get(status, status)
-            row = tk.Frame(card, bg=p["card_alt"], padx=10, pady=6)
+            row = tk.Frame(card, bg=p["card_alt"], padx=10, pady=3)
             row.pack(fill="x", pady=2)
             dot_color = p["warn"] if "确认" in status or "approval" in status else (
                 p["ok"] if "工作" in status or "Working" in status else p["muted"])

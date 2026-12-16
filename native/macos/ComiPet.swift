@@ -963,7 +963,7 @@ final class PetController: NSObject, NSApplicationDelegate {
         var text = bridgeZh ? "独立模式" : "Standalone"
         var color = NSColor.systemGray
         if bridge.source == nil, let selected = bridge.selectedSource {
-            let names = ["dsh":"DSH","zcode":"ZCode","codex":"Codex","claude-code":"Claude Code","cursor":"Cursor","opencode":"OpenCode","terminal":"Terminal"]
+            let names = ["dsh":"DSH","zcode":"ZCode","codex":"Codex","claude-code":"Claude Code","cursor":"Cursor","opencode":"OpenCode","antigravity":"Antigravity","trae":"TRAE","doubao-work":"豆包工作 · Beta","terminal":"Terminal"]
             text = (names[selected] ?? selected)+(bridgeZh ? " · 未收到事件" : " · No events")
         }
         if let source = bridge.source {
@@ -971,7 +971,7 @@ final class PetController: NSObject, NSApplicationDelegate {
             let others = max(0,bridge.activeSources.count-1)
             if bridge.mode != nil && bridge.selectedSource == nil && others > 0 { text += "  +\(others)" }
             let colors: [String:NSColor] = ["zcode":.systemPurple,"dsh":.systemBlue,"codex":.systemTeal,
-                                           "claude-code":.systemOrange,"cursor":.darkGray,"opencode":.systemIndigo,"terminal":.systemTeal]
+                                           "claude-code":.systemOrange,"cursor":.darkGray,"opencode":.systemIndigo,"antigravity":.systemBlue,"trae":.systemGreen,"doubao-work":.systemPurple,"terminal":.systemTeal]
             color = colors[source] ?? .systemGray
         }
         if followKey != text {
@@ -992,7 +992,7 @@ final class PetController: NSObject, NSApplicationDelegate {
     }
     private func hostName(_ eventSource: String? = nil) -> String {
         let names = ["zcode":"ZCode", "dsh":"DSH", "claude-code":"Claude Code",
-                     "codex":"Codex", "cursor":"Cursor", "opencode":"OpenCode","terminal":"Terminal"]
+                     "codex":"Codex", "cursor":"Cursor", "opencode":"OpenCode","antigravity":"Antigravity","trae":"TRAE","doubao-work":"豆包工作 · Beta","terminal":"Terminal"]
         let source = eventSource ?? bridge.source
         return names[source ?? ""] ?? source ?? (bridgeZh ? "编码助手" : "Coding agent")
     }
@@ -1770,7 +1770,7 @@ final class PetController: NSObject, NSApplicationDelegate {
                 getBridgeInfo: { [weak self] in
                     guard let self else { return (true, nil, [:]) }
                     var statuses: [String: String] = [:]
-                    for s in ["dsh", "zcode", "codex", "claude-code", "cursor", "opencode", "terminal"] {
+                    for s in ["dsh", "zcode", "codex", "claude-code", "cursor", "opencode", "antigravity", "trae", "doubao-work", "terminal"] {
                         statuses[s] = self.menuText(self.bridge.sourceStatus(s))
                     }
                     return (self.bridgeEnabled, self.bridge.selectedSource, statuses)
@@ -1994,7 +1994,7 @@ final class PetController: NSObject, NSApplicationDelegate {
         let tracking = NSMenuItem(title:menuText("跟踪 Harness"),action:nil,keyEquivalent:"")
         let sources = NSMenu()
         sources.minimumWidth = 320
-        for (source,name) in [("","自动 · 全部已接入"),("dsh","DSH"),("zcode","ZCode"),("codex","Codex"),("claude-code","Claude Code"),("cursor","Cursor"),("opencode","OpenCode"),("terminal","Terminal")] {
+        for (source,name) in [("","自动 · 全部已接入"),("dsh","DSH"),("zcode","ZCode"),("codex","Codex"),("claude-code","Claude Code"),("cursor","Cursor"),("opencode","OpenCode"),("antigravity","Antigravity"),("trae","TRAE"),("doubao-work","豆包工作 · Beta"),("terminal","Terminal")] {
             let title = source.isEmpty ? menuText(name) : name+" · "+menuText(bridge.sourceStatus(source))
             let item = NSMenuItem(title:title,action:#selector(menuAction),keyEquivalent:"")
             item.target = self

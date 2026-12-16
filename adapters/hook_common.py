@@ -51,10 +51,10 @@ def first_key(payload, *names):
     return None
 
 
-def run(build_event, source):
+def run(build_event, source, stdin_cap=STDIN_CAP):
     """宿主脚本入口：读 stdin → 映射 → 写收件箱 → exit 0（任何失败静默）。"""
     try:
-        raw = sys.stdin.read(STDIN_CAP)
+        raw = sys.stdin.read(stdin_cap)
         payload = json.loads(raw) if raw.strip() else {}
         if not isinstance(payload, dict):
             raise ValueError("hook payload is not an object")

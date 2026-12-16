@@ -1438,7 +1438,7 @@ final class CompanionPanelController: NSWindowController {
         ])
         var prev = summary.bottomAnchor
         for (src, label) in [("dsh","DSH"),("zcode","ZCode"),("codex","Codex"),("claude-code","Claude Code"),
-                             ("cursor","Cursor"),("opencode","OpenCode"),("terminal","Terminal")] {
+                             ("cursor","Cursor"),("opencode","OpenCode"),("antigravity","Antigravity"),("trae","TRAE"),("doubao-work","豆包工作 · Beta"),("terminal","Terminal")] {
             let st = b.statuses[src] ?? "未收到事件"
             let stShow = cb.isZh() ? st : (["工作中":"Working","等你确认":"Needs approval","空闲（已收到事件）":"Idle","未收到事件":"No events"][st] ?? st)
             let row = NSTextField(labelWithString: "●  \(label)   —   \(stShow)")
@@ -1448,7 +1448,7 @@ final class CompanionPanelController: NSWindowController {
             card.addSubview(row)
             NSLayoutConstraint.activate([
                 row.leadingAnchor.constraint(equalTo: head.leadingAnchor, constant: 4),
-                row.topAnchor.constraint(equalTo: prev, constant: 14),
+                row.topAnchor.constraint(equalTo: prev, constant: 9),
             ])
             prev = row.bottomAnchor
         }

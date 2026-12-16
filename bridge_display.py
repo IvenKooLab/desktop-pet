@@ -1,6 +1,7 @@
 """Persistent host status card text; never executes or fetches event content."""
 SOURCES = {"zcode": "ZCode", "dsh": "DSH", "claude-code": "Claude Code",
-           "codex": "Codex", "cursor": "Cursor", "opencode": "OpenCode", "terminal": "Terminal"}
+           "codex": "Codex", "cursor": "Cursor", "opencode": "OpenCode",
+           "antigravity": "Antigravity", "trae": "TRAE", "doubao-work": "豆包工作 · Beta", "terminal": "Terminal"}
 
 
 def activity_label(tool):
@@ -37,7 +38,8 @@ def following_badge(bridge, zh=True):
         return ("独立模式" if zh else "Standalone", "#8b8792")
     name = SOURCES.get(bridge.source, bridge.source)
     colors = {"zcode":"#8b5cc6", "dsh":"#487dc5", "codex":"#398c79",
-              "claude-code":"#be7657", "cursor":"#555766", "opencode":"#6578ab", "terminal":"#168578"}
+              "claude-code":"#be7657", "cursor":"#555766", "opencode":"#6578ab",
+              "antigravity":"#4285f4", "trae":"#168578", "doubao-work":"#9765cd", "terminal":"#168578"}
     if bridge.mode:
         others = max(0,len(bridge.active_sources)-1)
         text = ("跟随 · " if zh else "Following · ")+name
