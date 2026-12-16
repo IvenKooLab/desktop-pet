@@ -1,6 +1,6 @@
 # 让 Comi 等一条命令跑完 · Terminal companion
 
-在独立桌面版打开「陪伴 → 宿主桥接」，跟踪来源保持「自动」或选择 Terminal。脚本使用 Python 3.8+ 标准库，放在源码的 `tools/` 目录。可以从任意工作目录调用，只要把脚本路径换成绝对路径。下载版 v2.3.0 使用自动跟踪。
+在独立桌面版打开「陪伴 → 宿主桥接」，跟踪来源保持「自动」或选择 Terminal（v2.4.0 起下载版可直接选择）。脚本使用 Python 3.8+ 标准库，放在源码的 `tools/` 目录。可以从任意工作目录调用，只要把脚本路径换成绝对路径。
 
 ```bash
 # macOS，在仓库根目录试跑一次
@@ -18,7 +18,7 @@ python tools/comi_run.py --label "Tests" -- python -m unittest discover -s tests
 
 ## English
 
-Enable **Companion → Host bridge** in the standalone app and select Automatic or Terminal. Use Automatic on v2.3.0. Run the examples above with Python 3.8+ from the source directory or use the absolute path to the script from any project.
+Enable **Companion → Host bridge** in the standalone app and select Automatic or Terminal (Terminal is available in downloads from v2.4.0). Run the examples above with Python 3.8+ from the source directory or use the absolute path from any project.
 
 The program after `--` inherits your terminal streams. Comi tracks that process only. A zero exit code means success, a nonzero code means failure, and interruption ends tracking. A missing executable returns 127 and other launch errors return 126. Your command runs even if Comi is closed.
 

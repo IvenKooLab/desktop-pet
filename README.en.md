@@ -7,7 +7,7 @@
 [![Play with Comi as she unwraps a gift, wears a Santa hat, lights a tree and builds a snowman](docs/previews/christmas.gif)](https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX)
 
 <p align="center">
-  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX">Try in your browser</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/ComiPet-v2.3.0-macos-universal.zip">Download for macOS</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/ComiPet-v2.3.0-windows-x64.zip">Download for Windows</a></strong>
+  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX">Try in your browser</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-macos-universal.zip">Download for macOS</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-windows-x64.zip">Download for Windows</a></strong>
 </p>
 
 Toss Comi into the stars, [meet her black cat](https://ivenkoolab.github.io/desktop-pet/?lang=en#BLACK_CAT), [try a puzzle](https://ivenkoolab.github.io/desktop-pet/?lang=en#RUBIK) or [preview an approval request](https://ivenkoolab.github.io/desktop-pet/?lang=en#WAITING). Tap **Share** to send a link that plays the same move. The playground simulates task events. Real alerts require the desktop app.
@@ -21,18 +21,18 @@ Unzip and launch. The standalone app needs no account, Python installation or mo
 | macOS 13+, Apple Silicon or Intel | Open `ComiPet.app`. The app is ad-hoc signed and not notarized. If macOS blocks it, verify the source and check System Settings → Privacy & Security for opening options. |
 | Windows x64 | Double-click `ComiPet.exe`. Drop Comi above a window and watch her land on its top edge. |
 
-Direct downloads above are for [v2.3.0](docs/releases/v2.3.0.md) · [Checksums](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.3.0/SHA256SUMS.txt) · [Latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest)
+Direct downloads above are for [v2.4.0](docs/releases/v2.4.0.md) · [Checksums](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/SHA256SUMS.txt) · [Latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest)
 
 Click to hop, double-click for a happy reaction, or flick and release to send her flying. Right-click → **Actions → Holidays** to pick a performance, or let her choose.
 
-## My Comi · Source preview
+## My Comi · Companion panel
 
 Right-click and open **My Comi · Companion panel**. Preview moves, save favorites, play them on the desktop or copy a link for moves available in the playground. Progress and favorites stay in your local `companion.json`.
 
 - Choose a 25-minute, 50-minute or custom session under Focus & Health. Pause or stop it, set breaks and choose quiet hours.
 - Track 20 achievements. Interactions, time together and completed focus sessions earn affection. All existing moves remain available.
 
-Run the latest source to try these features. The v2.3.0 downloads do not include them yet.
+These features are included in the v2.4.0 downloads. Update to try them.
 
 ## Let Comi watch a task
 
@@ -48,7 +48,7 @@ python3 tools/comi_run.py --label "First hello" -- python3 -c "import time; time
 
 Replace everything after `--` with your build or test command. Comi works alongside you, sighs with relief on success and flags failures. Output stays in the terminal. Only status and your optional label go to Comi. [Usage notes](docs/TERMINAL.md)
 
-> The script ships with the source. Automatic tracking works with v2.3.0. Selecting Terminal separately and the fix for concurrent notification labels are in the latest source.
+> The script ships with the source. The v2.4.0 downloads also let you select Terminal directly under Track Harness; the fix for concurrent notification labels is included in this release.
 
 ### Coding agents
 
