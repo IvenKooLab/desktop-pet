@@ -70,7 +70,7 @@ A badge identifies the source currently followed. In automatic mode, `+1` indica
 | :--- | :--- | :--- |
 | [Google Antigravity](adapters/agent-hooks.md) | Hooks | Model activity, tools, tool errors and turn end |
 | [TRAE CN](adapters/agent-hooks.md) | Hooks | Activity, tools, approval requests and turn end |
-| [Doubao Work](adapters/agent-hooks.md) | Beta | Explicit personal plugin commands, automatic triggering unverified |
+| [Doubao Work](adapters/agent-hooks.md) | Beta | Personal plugin installs, no live events observed on macOS client 2.38.20 |
 | [ZCode](adapters/zcode/README.md) | Hooks | Work, tool activity, approvals and turn endings; optional task labels and reply summaries |
 | [DSH / DeepSeek Harness](adapters/dsh/README.md) | Host plugin | Session and tool events, approvals and goal results; optional task labels |
 | [Claude Code](adapters/claude-code/README.md) | Hooks | Adapter and event replay tests provided; validation in the actual client is still needed |

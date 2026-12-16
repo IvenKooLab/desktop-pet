@@ -70,7 +70,7 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 | :--- | :--- | :--- |
 | [Google Antigravity](adapters/agent-hooks.md) | Hooks | 工作、工具活动与报错、本轮结束 |
 | [TRAE CN](adapters/agent-hooks.md) | Hooks | 工作、工具活动、等待确认、本轮结束 |
-| [豆包工作](adapters/agent-hooks.md) | Beta | 个人插件显式上报，自动触发待验证 |
+| [豆包工作](adapters/agent-hooks.md) | Beta | 个人插件可安装，macOS 2.38.20 实测未收到自动事件 |
 | [ZCode](adapters/zcode/README.md) | Hooks | 工作、工具活动、等待确认与本轮结束；可选任务标签与回复摘要 |
 | [DSH / DeepSeek Harness](adapters/dsh/README.md) | 宿主插件 | 会话和工具事件、等待确认、目标结果；可选任务标签 |
 | [Claude Code](adapters/claude-code/README.md) | Hooks | 已提供适配器及事件重放测试，仍需在实际客户端验证 |
