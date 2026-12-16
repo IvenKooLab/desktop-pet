@@ -300,6 +300,7 @@ def default_state(now=None):
             "dnd_start": "23:00",
             "dnd_end": "08:00",
             "panel_theme": "system",
+            "favorites": [],
         },
     }
 

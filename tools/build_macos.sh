@@ -28,7 +28,7 @@ for pet_target in $pet_arches; do
   pet_binary="build/ComiPet-$pet_target"
   xcrun swiftc -O -sdk "$pet_sdk" -target "$pet_target-apple-macosx13.0" \
     -module-cache-path "${TMPDIR:-/private/tmp}/comi-pet-swift-cache" \
-    native/macos/ComiPet.swift -o "$pet_binary"
+    native/macos/ComiPet.swift native/macos/CompanionManager.swift -o "$pet_binary"
   pet_binaries+=("$pet_binary")
 done
 if (( ${#pet_binaries} > 1 )); then
@@ -38,6 +38,7 @@ else
 fi
 cp frames3d/*.png frames3d/animation.json "$pet_app/Contents/Resources/frames3d/"
 cp animation_behaviors.json "$pet_app/Contents/Resources/"
+cp companion_tuning.json "$pet_app/Contents/Resources/"
 cat > "$pet_app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

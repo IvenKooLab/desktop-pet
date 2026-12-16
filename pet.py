@@ -1177,6 +1177,9 @@ class Pet:
                     "paused": self._focus_paused,
                 },
                 "preview_frames": _preview_frames,
+                "moves": lambda: sorted(k for k in self.clips if k not in ("GRAB", "SLEEP", "IDLE") and not k.endswith(("_l", "_r"))),
+                "move_frame": lambda k, ms: self.frames[timed_frame(*self.clips[k], ms * PLAYBACK_SPEED)],
+                "play_move": self._menu_clip,
                 "start_focus": self._start_focus,
                 "toggle_pause_focus": self._toggle_pause_focus,
                 "stop_focus": self._stop_focus,
@@ -1265,7 +1268,7 @@ class Pet:
                 "打板！这一轮拍摄结束啦，起来活动一下吧！",
                 "Action! Cut—that's a wrap on this focus take. Time to stretch!")
             self.say(msg, 6000, title=self._menu_text("专注完成", "Focus Complete"), tone="done")
-            if self._embedded_display and not companion_state.is_dnd_active(self._companion["preferences"]):
+            if self._companion_notify_enabled() and not companion_state.is_dnd_active(self._companion["preferences"]):
                 system_notify.send("Comi · " + self._menu_text("专注完成", "Focus Complete"), msg, hwnd=self.hwnd)
             self._handle_companion_awards(res)
             self._focus_phase = "break"
@@ -1347,9 +1350,9 @@ class Pet:
                     self._health_last_sent[kind] = time.time()
                     title = t_zh if LANG.startswith("zh") else t_en
                     body = b_zh if LANG.startswith("zh") else b_en
-                    if self._embedded_display:
+                    if self._companion_notify_enabled():
                         system_notify.send("Comi · " + title, body, hwnd=self.hwnd)
-                    else:
+                    if not self._embedded_display:
                         if kind in ("sedentary", "eye_rest") and "STRETCH" in self.clips and self._support() is not None and not self._host_busy():
                             self._start_clip("STRETCH", 1)
                             self._manual(self.state_left + 20)
@@ -1406,6 +1409,10 @@ class Pet:
             self._welcome_scheduled = False
 
         self.root.after(2200, show)
+
+    def _companion_notify_enabled(self):
+        mode = self.config.get("notifications", "auto")
+        return mode == "always" or (mode == "auto" and self._embedded_display)
 
     def _maybe_notify(self, n):
         """任务事件系统通知：默认 auto——桌宠隐藏/内嵌时才弹，绝不打扰常驻桌面。

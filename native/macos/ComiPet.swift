@@ -268,9 +268,10 @@ enum SystemNotify {
 
     static func gate(_ kind: String, petHidden: Bool, mode: String) -> Bool {
         guard notifyKindAllowed(kind) else { return false }
-        if mode == "off" { return false }
-        if mode == "always" { return true }
-        return petHidden                        // auto
+        return allowsDelivery(petHidden: petHidden, mode: mode)
+    }
+    static func allowsDelivery(petHidden: Bool, mode: String) -> Bool {
+        mode == "always" || (mode == "auto" && petHidden)
     }
     static func notifyKindAllowed(_ kind: String) -> Bool { PetConfig.notifyKinds.contains(kind) }
 
@@ -398,13 +399,14 @@ final class PetView: NSView {
             let v = ThrowPhysics.estimateVelocity(samples: dragSamples, now: ProcessInfo.processInfo.systemUptime)
             if let v, hypot(v.vx, v.vy) >= ThrowPhysics.throwMin, !owner.pinned {
                 owner.beginThrow(vx: v.vx, vy: v.vy)
+                owner.recordPetInteraction("fling")
             } else {
                 owner.play(owner.pinned ? "IDLE" : "FALL", mode: owner.pinned ? "IDLE" : "FALL", seconds: owner.pinned ? 6 : 0)
             }
             owner.savePosition()
             dragSamples.removeAll()
         }
-        else { owner.perform(doubleClick ? "HAPPY" : "BOUNCE") }
+        else { owner.perform(doubleClick ? "HAPPY" : "BOUNCE", interactionKind: doubleClick ? "double_click" : "click") }
     }
     override func rightMouseDown(with event: NSEvent) {
         guard let owner else { return }
@@ -422,11 +424,19 @@ final class PetView: NSView {
 struct ActionDeck {
     private var remaining: [String] = []
     private var last = ""
-    mutating func next(available: Set<String>, pinned: Bool) -> String {
+    mutating func next(available: Set<String>, pinned: Bool, suppressWalk: Bool = false,
+                       emotion: String = "calm", picker: (([String], String) -> String?)? = nil) -> String {
         let candidates = ["GREET", "BOUNCE", "CHEER", "SPIN", "WAITING", "WORK", "REVIEW", "FAILED", "HAPPY", "SHY", "STRETCH", "DOZE", "RUBIK", "THINKING", "IMPATIENT", "RELIEVED", "YAWN", "STOMP", "CELEBRATE", "SEARCH", "TRICK_OR_TREAT", "GHOST_SHEET", "VAMPIRE_CAPE", "WITCH_SPELL", "BLACK_CAT", "GIFT_BOX", "SANTA_HAT", "MINI_TREE", "SNOWMAN"]
-            .filter { available.contains($0) } + (pinned ? [] : ["WALK_r", "WALK_l"].filter { available.contains($0) })
+            .filter { available.contains($0) } + ((pinned || suppressWalk) ? [] : ["WALK_r", "WALK_l"].filter { available.contains($0) })
         remaining = remaining.filter { candidates.contains($0) }
         if remaining.isEmpty { remaining = candidates.shuffled() }
+        let choicePool = (remaining.count > 1) ? remaining.filter { $0 != last } : remaining
+        if let picked = picker?(choicePool.isEmpty ? remaining : choicePool, emotion),
+           let idx = remaining.firstIndex(of: picked) {
+            remaining.remove(at: idx)
+            last = picked
+            return last
+        }
         if remaining.count > 1 && remaining.last == last { remaining.swapAt(0, remaining.count-1) }
         last = remaining.popLast() ?? "IDLE"
         return last
@@ -669,7 +679,7 @@ final class PetController: NSObject, NSApplicationDelegate {
             print("[display-mode] \(hidden ? "embedded" : "desktop")"); fflush(stdout)
             if !hidden { panel.orderFrontRegardless(); play("IDLE",mode:"IDLE",seconds:3) }
         }
-        if hidden { panel.orderOut(nil); followPanel?.orderOut(nil); bubblePanel?.orderOut(nil) }
+        if hidden { panel.orderOut(nil); followPanel?.orderOut(nil); bubblePanel?.orderOut(nil); focusPanel?.orderOut(nil) }
     }
     private func requestDisplay(_ mode: String) {
         // 内嵌请求只给 6 秒确认窗口；网页客户端 claim 后会写 client_id 并续满租期
@@ -706,6 +716,26 @@ final class PetController: NSObject, NSApplicationDelegate {
     private var bubbleKey = ""
     private var bubbleIsHost = false
     private var bubbleHideAt: TimeInterval = 0
+    private var companion: CompanionManager!
+    private var panelController: CompanionPanelController?
+    private var focusPhase = "idle"
+    private var focusWorkMin = 25
+    private var focusBreakMin = 5
+    private var focusTotalSec = 0
+    private var focusRemaining: Double = 0
+    private var focusPaused = false
+    private var focusLastTick: TimeInterval = ProcessInfo.processInfo.systemUptime
+    private var focusLastShownSec = -1
+    private var focusPanel: NSPanel?
+    private var focusLabel: NSTextField?
+    private var focusBarBg: CALayer?
+    private var focusBarFill: CALayer?
+    private var companionSessionStart = ProcessInfo.processInfo.systemUptime
+    private var lastActivityUptime = ProcessInfo.processInfo.systemUptime
+    private var companionTickAt = ProcessInfo.processInfo.systemUptime
+    private var healthCheckAt = ProcessInfo.processInfo.systemUptime
+    private var healthLastSent: [String: TimeInterval] = [:]
+    private var lastWorkingSource: String?
     private var uiLanguage = UserDefaults.standard.string(forKey:"UILanguage") ?? "system"
     private var bridgeZh: Bool {
         uiLanguage == "zh" || (uiLanguage == "system" && Locale.current.language.languageCode?.identifier == "zh")
@@ -713,6 +743,11 @@ final class PetController: NSObject, NSApplicationDelegate {
     private func menuText(_ title: String) -> String {
         if bridgeZh { return title }
         let english = ["Comi Pet · 独立桌宠":"Comi Pet · Desktop companion",
+            "我的可米 · 管理面板…":"My Comi · Companion panel…",
+            "专注陪伴":"Focus & Pomodoro", "开始 25 分钟专注":"Start 25 min focus",
+            "开始 50 分钟专注":"Start 50 min focus", "自定义时长…":"Custom duration…",
+            "暂停专注":"Pause focus", "继续专注":"Resume focus", "结束专注":"Stop focus",
+            "打开专注与健康面板…":"Open Focus & Health panel…",
             "跟踪 Harness":"Track Harness", "自动 · 全部已接入":"Automatic · All connected",
             "工作中":"Working", "等你确认":"Needs approval", "未收到事件":"No events received",
             "空闲（已收到事件）":"Idle (events received)", "自动：确认优先 → 最近活动":"Auto: approvals → recent activity",
@@ -751,7 +786,11 @@ final class PetController: NSObject, NSApplicationDelegate {
             play("IDLE",mode:"IDLE",seconds:Double.random(in:behaviors.idle))
             return
         }
-        let action = deck.next(available:Set(clips.keys),pinned:pinned)
+        let emo = liveEmotionName()
+        let action = deck.next(available:Set(clips.keys), pinned:pinned, suppressWalk: focusPhase == "focus",
+                               emotion: emo, picker: { [weak self] pool, e in
+            self?.companion.pickWeightedAction(from: pool, emotion: e)
+        })
         if action.hasPrefix("WALK_") {
             direction = action == "WALK_r" ? 1 : -1
             speed = 50
@@ -799,13 +838,27 @@ final class PetController: NSObject, NSApplicationDelegate {
         SystemNotify.send(title: "Comi · " + hostName(n.source),
                           body: SystemNotify.text(n.kind, label: n.label, zh: bridgeZh))
     }
-    func applicationWillTerminate(_ notification: Notification) { savePosition() }
+    func applicationWillTerminate(_ notification: Notification) {
+        let now = ProcessInfo.processInfo.systemUptime
+        let delta = max(0, now - companionTickAt)
+        if delta >= 1 { _ = companion.tickCompanionTime(delta) }
+        companion.save()
+        savePosition()
+    }
     private func hostTick() {
         guard bridgeEnabled else { return }
         bridgeFrame += 1
         if bridgeFrame >= 60 {                       // 每秒轮询一次收件箱
             bridgeFrame = 0
             for notice in bridge.poll() { handleNotice(notice) }
+            if bridge.mode == "working", let src = bridge.source, src != lastWorkingSource {
+                lastWorkingSource = src
+                companion.recordTaskEvent("turn.started", source: src, activeSources: bridge.activeSources)
+                companion.save()
+                panelController?.refreshIfVisible()
+            } else if bridge.mode != "working" {
+                lastWorkingSource = nil
+            }
         }
         hostAssert()
     }
@@ -839,6 +892,9 @@ final class PetController: NSObject, NSApplicationDelegate {
         }
     }
     private func handleNotice(_ n: BridgeNotice) {
+        let eventRes = companion.recordTaskEvent(n.kind, source: n.source, activeSources: bridge.activeSources)
+        companion.save()
+        handleCompanionOutcome(eventRes)
         maybeNotify(n)
         if mode == "SLEEP" {
             if ["permission.required","turn.failed","task.completed"].contains(n.kind),
@@ -1026,6 +1082,7 @@ final class PetController: NSObject, NSApplicationDelegate {
 
     init(directory: URL) throws {
         behaviors = BehaviorPolicy(directory:directory.deletingLastPathComponent())
+        companion = CompanionManager(tuning: CompanionTuning.load(directory: directory.deletingLastPathComponent()))
         let manifest = try JSONDecoder().decode(Manifest.self, from: Data(contentsOf: directory.appendingPathComponent("animation.json")))
         guard manifest.version == 1 else { throw NSError(domain:"ComiPet",code:1,userInfo:[NSLocalizedDescriptionKey:"Unsupported animation manifest"]) }
         clips = manifest.clips
@@ -1080,7 +1137,16 @@ final class PetController: NSObject, NSApplicationDelegate {
         }
         // A pinned pet must start idle; FALL has no deadline and suppresses host UI.
         play(pinned ? "IDLE" : "FALL",mode:pinned ? "IDLE" : "FALL",seconds:pinned ? 4 : 0)
+        let launchRes = companion.recordLaunch()
+        companion.save()
         scheduleWelcome()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { [weak self] in
+            guard let self else { return }
+            self.handleCompanionOutcome(launchRes)
+            if launchRes.returningDays >= 3 && !self.welcomePending && !self.displayHidden {
+                self.showBubble(self.companion.contextualLine(zh: self.bridgeZh, returningDays: launchRes.returningDays), seconds: 6)
+            }
+        }
         previous = ProcessInfo.processInfo.systemUptime
         timer = Timer(timeInterval:1.0/60.0,target:self,selector:#selector(tick),userInfo:nil,repeats:true)
         RunLoop.main.add(timer!, forMode:.common)
@@ -1314,12 +1380,14 @@ final class PetController: NSObject, NSApplicationDelegate {
             pollControlApi()
             writeStateSnapshot()
         }
+        stepFocusTimer(now: now)
+        stepCompanionPeriodic(now: now)
         if displayHidden {
             if bridgeEnabled {
                 bridgeFrame += 1
                 if bridgeFrame >= 60 {
                     bridgeFrame = 0
-                    for notice in bridge.poll() { maybeNotify(notice) }
+                    for notice in bridge.poll() { handleNotice(notice) }
                 }
             }
             return
@@ -1399,14 +1467,368 @@ final class PetController: NSObject, NSApplicationDelegate {
             panel.setFrameOrigin(origin)
         }
         updateFollowingBadge()
+        updateFocusPillPosition()
         let frame = clips[clipName]!.frame(at:Int((now-clipStart)*1000*playbackSpeed))
         if frame != shown {
             shown = frame
             view.show(images[frame]!)
         }
     }
-    func perform(_ action: String) {
+    func recordPetInteraction(_ kind: String, actionName: String? = nil) {
+        lastActivityUptime = ProcessInfo.processInfo.systemUptime
+        let res = companion.recordInteraction(kind, actionName: actionName)
+        companion.save()
+        handleCompanionOutcome(res)
+    }
+
+    private func liveEmotionName(now: TimeInterval = ProcessInfo.processInfo.systemUptime) -> String {
+        companion.resolvedEmotion(
+            now: Date().timeIntervalSince1970,
+            idleSec: max(0, now - lastActivityUptime),
+            sessionSec: max(0, now - companionSessionStart),
+            bridgeMode: bridgeEnabled ? bridge.mode : nil,
+            waitingSec: (bridgeEnabled && bridge.mode == "waiting") ? max(0, now - waitingSince) : 0
+        ).name
+    }
+
+    private func handleCompanionOutcome(_ res: AwardResult, notifyAchievement: Bool = true) {
+        if res.leveledUp {
+            let info = companion.levelInfo()
+            let title = bridgeZh ? info.zh : info.en
+            if !displayHidden {
+                let celeb = clips["CELEBRATE"] != nil ? "CELEBRATE" : (clips["HAPPY"] != nil ? "HAPPY" : nil)
+                if let celeb, !["DRAG", "FALL", "THROW", "SLEEP"].contains(mode) {
+                    let sec = Double(clips[celeb]!.total) / 1000.0
+                    manualUntil = ProcessInfo.processInfo.systemUptime + sec / playbackSpeed + 1.0
+                    play(celeb, mode: "ACTION", seconds: sec)
+                }
+                showBubble(
+                    bridgeZh ? "好感度升级啦！Lv.\(info.level)「\(title)」" : "Leveled up to Lv.\(info.level) · \(title)!",
+                    seconds: 7, title: bridgeZh ? "成长升级" : "Level Up", tone: "done"
+                )
+            }
+        } else if notifyAchievement, let first = res.newAchievements.first {
+            let name = bridgeZh ? first.zh : first.en
+            let suffix = res.newAchievements.count > 1 ? (bridgeZh ? "（等 \(res.newAchievements.count) 项）" : " (+\(res.newAchievements.count - 1) more)") : ""
+            if !displayHidden {
+                showBubble(
+                    (bridgeZh ? "解锁成就：\(name)\(suffix)" : "Achievement unlocked: \(name)\(suffix)"),
+                    seconds: 6.5, title: bridgeZh ? "新成就达成" : "Achievement", tone: "done"
+                )
+            } else {
+                SystemNotify.send(title: "Comi · " + (bridgeZh ? "成就解锁" : "Achievement"), body: name + suffix)
+            }
+        }
+        if res.pointsAdded > 0 || res.leveledUp || !res.newAchievements.isEmpty {
+            panelController?.refreshIfVisible()
+        }
+    }
+
+    private func stepCompanionPeriodic(now: TimeInterval) {
+        if now - companionTickAt >= 60 {
+            let elapsed = now - companionTickAt
+            companionTickAt = now
+            let res = companion.tickCompanionTime(elapsed)
+            companion.save()
+            handleCompanionOutcome(res)
+        }
+        if now - healthCheckAt >= 60 {
+            healthCheckAt = now
+            if let rem = companion.dueHealthReminder(lastSent: healthLastSent) {
+                healthLastSent[rem.key] = Date().timeIntervalSince1970
+                let title = bridgeZh ? rem.titleZh : rem.titleEn
+                let body = bridgeZh ? rem.bodyZh : rem.bodyEn
+                if !displayHidden && focusPhase != "focus" {
+                    showBubble(body, seconds: 7, title: "Comi · \(title)", tone: "info")
+                }
+                if SystemNotify.allowsDelivery(petHidden: displayHidden, mode: PetConfig.notifyMode(config)) {
+                    SystemNotify.send(title: "Comi · \(title)", body: body)
+                }
+            }
+        }
+    }
+
+    private func startFocus(workMin: Int, breakMin: Int) {
+        focusWorkMin = max(1, min(180, workMin))
+        focusBreakMin = max(0, min(60, breakMin))
+        focusPhase = "focus"
+        focusTotalSec = focusWorkMin * 60
+        focusRemaining = Double(focusTotalSec)
+        focusPaused = false
+        focusLastTick = ProcessInfo.processInfo.systemUptime
+        focusLastShownSec = -1
+        markActivityFocusStart()
+        companion.triggerEmotion("focused", intensity: 0.85)
+        companion.save()
+        if !displayHidden {
+            let clip = clips["WORK"] != nil ? "WORK" : (clips["THINKING"] != nil ? "THINKING" : nil)
+            if let clip, !["DRAG", "FALL", "THROW", "SLEEP"].contains(mode) {
+                let sec = Double(clips[clip]!.total) / 1000.0
+                manualUntil = ProcessInfo.processInfo.systemUptime + sec / playbackSpeed + 0.5
+                play(clip, mode: "ACTION", seconds: sec)
+            }
+            showBubble(
+                bridgeZh ? "打板！开始 \(focusWorkMin) 分钟专注拍摄 🎬" : "Action! Starting \(focusWorkMin) min focus session 🎬",
+                seconds: 4.5, title: bridgeZh ? "专注开始" : "Focus Started", tone: "info"
+            )
+        }
+        updateFocusPillVisual()
+        panelController?.refreshIfVisible()
+    }
+
+    private func markActivityFocusStart() {
+        lastActivityUptime = ProcessInfo.processInfo.systemUptime
+    }
+
+    private func togglePauseFocus() {
+        guard focusPhase != "idle" else { return }
+        focusPaused.toggle()
+        focusLastTick = ProcessInfo.processInfo.systemUptime
+        focusLastShownSec = -1
+        updateFocusPillVisual()
+        panelController?.refreshIfVisible()
+    }
+
+    private func stopFocus(silent: Bool = false) {
+        guard focusPhase != "idle" else { return }
+        focusPhase = "idle"
+        focusTotalSec = 0
+        focusRemaining = 0
+        focusPaused = false
+        focusLastShownSec = -1
+        focusPanel?.orderOut(nil)
+        if !silent && !displayHidden {
+            showBubble(bridgeZh ? "已结束当前番茄钟" : "Focus session stopped", seconds: 3.5)
+        }
+        panelController?.refreshIfVisible()
+    }
+
+    private func startCustomFocusDialog() {
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = bridgeZh ? "自定义番茄钟时长" : "Custom Pomodoro Timer"
+        alert.informativeText = bridgeZh ? "设置专注与休息分钟数：" : "Set focus and break minutes:"
+        let container = NSView(frame: NSRect(x: 0, y: 0, width: 250, height: 54))
+        let wLbl = NSTextField(labelWithString: bridgeZh ? "专注 (分钟):" : "Focus (min):")
+        wLbl.frame = NSRect(x: 0, y: 30, width: 110, height: 18)
+        let wField = NSTextField(string: "\(focusWorkMin)")
+        wField.frame = NSRect(x: 116, y: 28, width: 70, height: 22)
+        let bLbl = NSTextField(labelWithString: bridgeZh ? "休息 (分钟):" : "Break (min):")
+        bLbl.frame = NSRect(x: 0, y: 4, width: 110, height: 18)
+        let bField = NSTextField(string: "\(focusBreakMin)")
+        bField.frame = NSRect(x: 116, y: 2, width: 70, height: 22)
+        container.addSubview(wLbl); container.addSubview(wField)
+        container.addSubview(bLbl); container.addSubview(bField)
+        alert.accessoryView = container
+        alert.addButton(withTitle: bridgeZh ? "开始专注" : "Start")
+        alert.addButton(withTitle: bridgeZh ? "取消" : "Cancel")
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let wm = max(1, min(180, Int(wField.stringValue.trimmingCharacters(in: .whitespaces)) ?? 25))
+        let bm = max(0, min(60, Int(bField.stringValue.trimmingCharacters(in: .whitespaces)) ?? 5))
+        startFocus(workMin: wm, breakMin: bm)
+    }
+
+    private func stepFocusTimer(now: TimeInterval) {
+        let dt = max(0, now - focusLastTick)
+        focusLastTick = now
+        guard focusPhase != "idle" else {
+            if focusPanel?.isVisible == true { focusPanel?.orderOut(nil) }
+            return
+        }
+        if !focusPaused {
+            focusRemaining -= dt
+            if focusRemaining <= 0 {
+                if focusPhase == "focus" {
+                    let res = companion.recordPomodoroComplete(focusSeconds: focusTotalSec)
+                    companion.save()
+                    let doneText = bridgeZh ? "打板！这一轮拍摄结束啦，起来活动一下吧！"
+                                            : "Cut! That’s a wrap on this focus take—stand up and stretch!"
+                    if !displayHidden {
+                        let celeb = clips["CELEBRATE"] != nil ? "CELEBRATE" : (clips["RELIEVED"] != nil ? "RELIEVED" : nil)
+                        if let celeb, !["DRAG", "FALL", "THROW", "SLEEP"].contains(mode) {
+                            let sec = Double(clips[celeb]!.total) / 1000.0
+                            manualUntil = now + sec / playbackSpeed + 1.0
+                            play(celeb, mode: "ACTION", seconds: sec)
+                        }
+                        showBubble(doneText, seconds: 7.5, title: bridgeZh ? "番茄钟完成 🎬" : "Focus Complete 🎬", tone: "done")
+                    }
+                    if !CompanionManager.isDndActive(companion.state.preferences),
+                       SystemNotify.allowsDelivery(petHidden: displayHidden, mode: PetConfig.notifyMode(config)) {
+                        SystemNotify.send(title: "Comi · " + (bridgeZh ? "专注完成" : "Focus complete"), body: doneText)
+                    }
+                    handleCompanionOutcome(res)
+                    if focusBreakMin > 0 {
+                        focusPhase = "break"
+                        focusTotalSec = focusBreakMin * 60
+                        focusRemaining = Double(focusTotalSec)
+                        focusLastShownSec = -1
+                    } else {
+                        stopFocus(silent: true)
+                    }
+                } else {
+                    let res = companion.recordBreakComplete()
+                    companion.save()
+                    handleCompanionOutcome(res)
+                    if companion.state.preferences.auto_next_round {
+                        startFocus(workMin: focusWorkMin, breakMin: focusBreakMin)
+                    } else {
+                        focusPhase = "idle"
+                        focusTotalSec = 0
+                        focusRemaining = 0
+                        focusLastShownSec = -1
+                        focusPanel?.orderOut(nil)
+                        if !displayHidden {
+                            showBubble(bridgeZh ? "休息结束！准备好就可以开始下一轮啦～"
+                                                : "Break is over! Ready for the next take whenever you are~",
+                                       seconds: 5.5, title: bridgeZh ? "休息结束" : "Break Over", tone: "done")
+                        }
+                        panelController?.refreshIfVisible()
+                    }
+                }
+            }
+        }
+        if focusPhase != "idle" && !displayHidden {
+            let sec = max(0, Int(ceil(focusRemaining)))
+            if sec != focusLastShownSec {
+                focusLastShownSec = sec
+                updateFocusPillVisual()
+            }
+        } else if displayHidden {
+            focusPanel?.orderOut(nil)
+        }
+    }
+
+    private func updateFocusPillVisual() {
+        guard focusPhase != "idle", !displayHidden else { focusPanel?.orderOut(nil); return }
+        if focusPanel == nil {
+            let p = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 136, height: 28),
+                            styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
+            p.isOpaque = false; p.backgroundColor = .clear; p.hasShadow = true
+            p.level = .floating; p.hidesOnDeactivate = false; p.ignoresMouseEvents = true
+            p.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+            let root = NSView(frame: NSRect(x: 0, y: 0, width: 136, height: 28))
+            root.wantsLayer = true
+            root.layer = CALayer()
+            root.layer?.backgroundColor = NSColor(calibratedRed: 0.14, green: 0.13, blue: 0.22, alpha: 0.90).cgColor
+            root.layer?.cornerRadius = 11
+            root.layer?.borderWidth = 1
+            root.layer?.borderColor = NSColor(calibratedRed: 0.72, green: 0.68, blue: 0.95, alpha: 0.45).cgColor
+            let lbl = NSTextField(labelWithString: "")
+            lbl.font = NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .semibold)
+            lbl.textColor = .white
+            lbl.alignment = .center
+            lbl.frame = NSRect(x: 6, y: 10, width: 124, height: 15)
+            root.addSubview(lbl)
+            let bg = CALayer()
+            bg.backgroundColor = NSColor.white.withAlphaComponent(0.18).cgColor
+            bg.cornerRadius = 2
+            bg.frame = CGRect(x: 10, y: 5, width: 116, height: 4)
+            root.layer?.addSublayer(bg)
+            let fill = CALayer()
+            fill.backgroundColor = NSColor(calibratedRed: 0.40, green: 0.85, blue: 0.92, alpha: 1.0).cgColor
+            fill.cornerRadius = 2
+            fill.frame = CGRect(x: 10, y: 5, width: 0, height: 4)
+            root.layer?.addSublayer(fill)
+            p.contentView = root
+            focusPanel = p; focusLabel = lbl; focusBarBg = bg; focusBarFill = fill
+        }
+        let sec = max(0, Int(ceil(focusRemaining)))
+        let mm = sec / 60, ss = sec % 60
+        let tag = focusPaused ? (bridgeZh ? "暂停" : "PAUSE")
+                              : (focusPhase == "break" ? (bridgeZh ? "休息" : "BREAK") : (bridgeZh ? "专注" : "FOCUS"))
+        focusLabel?.stringValue = String(format: "%@  %02d:%02d", tag, mm, ss)
+        let ratio = focusTotalSec > 0 ? max(0, min(1, 1.0 - focusRemaining / Double(focusTotalSec))) : 0
+        CATransaction.begin(); CATransaction.setDisableActions(true)
+        focusBarFill?.backgroundColor = (focusPhase == "break"
+            ? NSColor(calibratedRed: 0.40, green: 0.85, blue: 0.70, alpha: 1.0)
+            : NSColor(calibratedRed: 0.40, green: 0.85, blue: 0.92, alpha: 1.0)).cgColor
+        focusBarFill?.frame = CGRect(x: 10, y: 5, width: max(4, 116 * ratio), height: 4)
+        CATransaction.commit()
+        updateFocusPillPosition()
+        if focusPanel?.isVisible != true { focusPanel?.orderFrontRegardless() }
+    }
+
+    private func updateFocusPillPosition() {
+        guard let focusPanel, focusPhase != "idle", !displayHidden, let panel else { return }
+        let screen = screenFrame()
+        let x = max(screen.minX + 6, min(screen.maxX - focusPanel.frame.width - 6,
+                                         panel.frame.midX - focusPanel.frame.width / 2))
+        let y = max(screen.minY + 4, panel.frame.minY - 22)
+        focusPanel.setFrameOrigin(NSPoint(x: x, y: y))
+    }
+
+    private func openManagementPanel(tab: String = "home") {
+        if panelController == nil {
+            let cbs = CompanionPanelController.Callbacks(
+                isZh: { [weak self] in self?.bridgeZh ?? true },
+                getManager: { [weak self] in self!.companion },
+                getLiveEmotion: { [weak self] in self?.liveEmotionName() ?? "calm" },
+                getFocusStatus: { [weak self] in
+                    guard let self else { return ("idle", 0, 0, false) }
+                    return (self.focusPhase, self.focusRemaining, self.focusTotalSec, self.focusPaused)
+                },
+                getBridgeInfo: { [weak self] in
+                    guard let self else { return (true, nil, [:]) }
+                    var statuses: [String: String] = [:]
+                    for s in ["dsh", "zcode", "codex", "claude-code", "cursor", "opencode", "terminal"] {
+                        statuses[s] = self.menuText(self.bridge.sourceStatus(s))
+                    }
+                    return (self.bridgeEnabled, self.bridge.selectedSource, statuses)
+                },
+                getPrefsInfo: { [weak self] in
+                    guard let self else { return (false, true, false, "system", "auto", true) }
+                    return (self.displayHidden, self.autoplay, self.pinned, self.uiLanguage,
+                            PetConfig.notifyMode(self.config), PetConfig.updateCheckEnabled(self.config))
+                },
+                moves: { [weak self] in
+                    (self?.clips.keys.filter { !["GRAB","SLEEP","IDLE"].contains($0) && !$0.contains("_r") && !$0.contains("_l") }.sorted()) ?? []
+                },
+                frameFor: { [weak self] key, ms in
+                    guard let self, let clip = self.clips[key], let cg = self.images[clip.frame(at: ms)] else { return nil }
+                    return NSImage(cgImage: cg, size: NSSize(width: 200, height: 200))
+                },
+                playMove: { [weak self] in self?.perform($0) },
+                getPreviewImages: { [weak self] in
+                    guard let self else { return [] }
+                    let names = self.clips["IDLE"]?.frames ?? []
+                    return names.compactMap { name in
+                        guard let cg = self.images[name] else { return nil }
+                        return NSImage(cgImage: cg, size: NSSize(width: 96, height: 96))
+                    }
+                },
+                onStartFocus: { [weak self] w, b in self?.startFocus(workMin: w, breakMin: b) },
+                onTogglePauseFocus: { [weak self] in self?.togglePauseFocus() },
+                onStopFocus: { [weak self] in self?.stopFocus() },
+                onSetDisplay: { [weak self] d in self?.perform("DISPLAY:" + d) },
+                onToggleAutoplay: { [weak self] in self?.perform("AUTOPLAY") },
+                onTogglePinned: { [weak self] in self?.perform("PIN") },
+                onToggleBridge: { [weak self] in self?.perform("TOGGLE_BRIDGE") },
+                onSetLanguage: { [weak self] l in self?.perform("LANG:" + l) },
+                onSetNotify: { [weak self] m in self?.perform("NOTIFY:" + m) },
+                onToggleUpdateCheck: { [weak self] in self?.perform("TOGGLE_UPDATE_CHECK") }
+            )
+            panelController = CompanionPanelController(callbacks: cbs)
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        panelController?.show(tab: tab)
+    }
+
+    func perform(_ action: String, interactionKind: String? = "play_action") {
         pressed = false
+        if action.hasPrefix("OPEN_PANEL:") {
+            openManagementPanel(tab: String(action.dropFirst(11)))
+            return
+        }
+        if action.hasPrefix("FOCUS:") {
+            let parts = action.dropFirst(6).split(separator: ":")
+            let wm = parts.count >= 1 ? (Int(parts[0]) ?? 25) : 25
+            let bm = parts.count >= 2 ? (Int(parts[1]) ?? 5) : 5
+            startFocus(workMin: wm, breakMin: bm)
+            return
+        }
+        if action == "FOCUS_CUSTOM" { startCustomFocusDialog(); return }
+        if action == "FOCUS_PAUSE" { togglePauseFocus(); return }
+        if action == "FOCUS_STOP" { stopFocus(); return }
         if action.hasPrefix("DISPLAY:") {
             let selected = String(action.dropFirst(8))
             if ["desktop","embedded"].contains(selected) { requestDisplay(selected) }
@@ -1479,12 +1901,14 @@ final class PetController: NSObject, NSApplicationDelegate {
             speed = 90
             manualUntil = ProcessInfo.processInfo.systemUptime + 7
             play(direction > 0 ? "RUN_r" : "RUN_l",mode:"WALK",seconds:6)
+            if let k = interactionKind { recordPetInteraction(k, actionName: action) }
         } else if action == "SLEEP" { play("SLEEP",mode:"SLEEP",seconds:0) }
         else if action == "IDLE" { play("IDLE",mode:"IDLE",seconds:6) }
         else if let clip = clips[action] {
             let seconds = behaviors.seconds(action,clip:clip)
             manualUntil = ProcessInfo.processInfo.systemUptime + seconds/playbackSpeed + 1.0
             play(action,mode:"ACTION",seconds:seconds)
+            if let k = interactionKind { recordPetInteraction(k, actionName: action) }
         }
     }
     @objc private func menuAction(_ item: NSMenuItem) { perform(item.representedObject as! String) }
@@ -1649,6 +2073,32 @@ final class PetController: NSObject, NSApplicationDelegate {
         return about
     }
 
+    private func focusSubmenu() -> NSMenu {
+        let m = NSMenu()
+        let f25 = NSMenuItem(title: menuText("开始 25 分钟专注"), action: #selector(menuAction), keyEquivalent: "")
+        f25.target = self; f25.representedObject = "FOCUS:25:5"; m.addItem(f25)
+        let f50 = NSMenuItem(title: menuText("开始 50 分钟专注"), action: #selector(menuAction), keyEquivalent: "")
+        f50.target = self; f50.representedObject = "FOCUS:50:10"; m.addItem(f50)
+        let fc = NSMenuItem(title: menuText("自定义时长…"), action: #selector(menuAction), keyEquivalent: "")
+        fc.target = self; fc.representedObject = "FOCUS_CUSTOM"; m.addItem(fc)
+        if focusPhase != "idle" {
+            m.addItem(.separator())
+            let fp = NSMenuItem(title: menuText(focusPaused ? "继续专注" : "暂停专注"), action: #selector(menuAction), keyEquivalent: "")
+            fp.target = self; fp.representedObject = "FOCUS_PAUSE"; m.addItem(fp)
+            let fs = NSMenuItem(title: menuText("结束专注"), action: #selector(menuAction), keyEquivalent: "")
+            fs.target = self; fs.representedObject = "FOCUS_STOP"; m.addItem(fs)
+        }
+        m.addItem(.separator())
+        let mins = companion.state.daily.focus_seconds / 60
+        let rounds = companion.state.daily.pomodoros
+        let todayTitle = bridgeZh ? "今日专注：\(mins) 分钟 · \(rounds) 轮" : "Today: \(mins)m · \(rounds) rounds"
+        let info = NSMenuItem(title: todayTitle, action: nil, keyEquivalent: "")
+        info.isEnabled = false; m.addItem(info)
+        let openFocus = NSMenuItem(title: menuText("打开专注与健康面板…"), action: #selector(menuAction), keyEquivalent: "")
+        openFocus.target = self; openFocus.representedObject = "OPEN_PANEL:focus"; m.addItem(openFocus)
+        return m
+    }
+
     func contextMenu() -> NSMenu {
         let menu = NSMenu()
         let heading = NSMenuItem(title:menuText("Comi Pet · 独立桌宠"),action:nil,keyEquivalent:"")
@@ -1660,6 +2110,12 @@ final class PetController: NSObject, NSApplicationDelegate {
             chat.target = self
             menu.addItem(chat)
         }
+        let panelItem = NSMenuItem(title: menuText("我的可米 · 管理面板…"), action: #selector(menuAction), keyEquivalent: "")
+        panelItem.target = self; panelItem.representedObject = "OPEN_PANEL:home"
+        menu.addItem(panelItem)
+        let focusItem = NSMenuItem(title: menuText("专注陪伴"), action: nil, keyEquivalent: "")
+        focusItem.submenu = focusSubmenu()
+        menu.addItem(focusItem)
         let actionsItem = NSMenuItem(title: menuText("动作"), action: nil, keyEquivalent: "")
         actionsItem.submenu = actionsSubmenu()
         menu.addItem(actionsItem)
@@ -1685,6 +2141,8 @@ final class PetController: NSObject, NSApplicationDelegate {
     }
 }
 
+@main enum ComiPetMain {
+    static func main() {
 if CommandLine.arguments.contains("--self-test") {
     let homeFixture = URL(fileURLWithPath: "/tmp/comi-home-" + UUID().uuidString)
     precondition(ComiHome.root(environment: ["HOME":homeFixture.path, "IVEN_HOME":homeFixture.appendingPathComponent("old").path]).lastPathComponent == "old")
@@ -1878,7 +2336,29 @@ if CommandLine.arguments.contains("--self-test") {
     precondition(PetConfig.updateCheckEnabled([:]))
     precondition(PetConfig.updateCheckEnabled(["update_check":"auto"]))
     precondition(!PetConfig.updateCheckEnabled(["update_check":"off"]))
-    print("PASS: upward/downward screen-coordinate drag, timed frame boundaries/wrap, host-bridge reduction")
+    // 成长养成、记忆、情绪衰减、免打扰与 20 项成就（独立临时文件，不写真实 ~/.comi-pet）
+    do {
+        let cmpTmp = FileManager.default.temporaryDirectory.appendingPathComponent("comi-cmp-selftest-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: cmpTmp) }
+        let mgr = CompanionManager(fileURL: cmpTmp, now: 1796260000)
+        precondition(mgr.levelInfo(0).level == 1 && mgr.levelInfo(100).level == 2 && mgr.levelInfo(6000).level == 7)
+        let l1 = mgr.recordLaunch(now: 1796260000)
+        precondition(l1.newAchievements.contains(where: { $0.id == "first_meet" }))
+        let c1 = mgr.recordInteraction("click", now: 1796260005)
+        let c2 = mgr.recordInteraction("click", now: 1796260010)
+        precondition(c1.pointsAdded > 0 && c2.pointsAdded == 0, "click cooldown blocks spam")
+        _ = mgr.recordInteraction("fling", now: 1796260040)
+        _ = mgr.recordPomodoroComplete(focusSeconds: 1500, now: 1796260050)
+        mgr.save()
+        let reloaded = CompanionManager(fileURL: cmpTmp, now: 1796260060)
+        precondition(reloaded.state.memory.pomodoros_completed == 1 && reloaded.state.achievements["focus_rookie"] != nil)
+        precondition(reloaded.state.achievements["old_friend"] == nil, "must not forge unearned achievements")
+        var prefs = reloaded.state.preferences
+        prefs.dnd_enabled = true; prefs.dnd_start = "23:00"; prefs.dnd_end = "08:00"
+        precondition(CompanionManager.isDndActive(prefs, localHM: (23, 30)))
+        precondition(!CompanionManager.isDndActive(prefs, localHM: (14, 0)))
+    }
+    print("PASS: upward/downward screen-coordinate drag, timed frame boundaries/wrap, host-bridge reduction, companion state")
     exit(0)
 }
 
@@ -1905,4 +2385,6 @@ do {
 } catch {
     fputs("Comi Pet: \(error.localizedDescription)\n",stderr)
     exit(1)
+}
+    }
 }

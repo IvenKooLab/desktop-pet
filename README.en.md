@@ -25,6 +25,15 @@ Direct downloads above are for [v2.3.0](docs/releases/v2.3.0.md) · [Checksums](
 
 Click to hop, double-click for a happy reaction, or flick and release to send her flying. Right-click → **Actions → Holidays** to pick a performance, or let her choose.
 
+## My Comi · Source preview
+
+Right-click and open **My Comi · Companion panel**. Preview moves, save favorites, play them on the desktop or copy a link for moves available in the playground. Progress and favorites stay in your local `companion.json`.
+
+- Choose a 25-minute, 50-minute or custom session under Focus & Health. Pause or stop it, set breaks and choose quiet hours.
+- Track 20 achievements. Interactions, time together and completed focus sessions earn affection. All existing moves remain available.
+
+Run the latest source to try these features. The v2.3.0 downloads do not include them yet.
+
 ## Let Comi watch a task
 
 If DSH and ZCode are both busy, Comi prioritizes approval requests, then the most recent active session. Choose **Companion → Track Harness** to follow just one source. [Install an adapter](adapters/README.md)

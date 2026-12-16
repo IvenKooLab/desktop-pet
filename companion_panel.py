@@ -3,7 +3,7 @@
 设计原则：
 - 淡紫 / 青蓝 / 暖白品牌配色，支持浅色 / 深色 / 跟随系统；
 - 圆角风格卡片、克制留白、无重量级运行时依赖；
-- 五大分区：我的可米 / 专注陪伴 / 成就收藏 / 工作联动 / 个性设置；
+- 六大分区：我的可米 / 动作图鉴 / 专注陪伴 / 成就收藏 / 工作联动 / 个性设置；
 - 独立于 DSH 运行，中英文实时同步。
 """
 import os
@@ -87,6 +87,7 @@ class CompanionPanel:
 
     NAV_TABS = (
         ("home", "我的可米", "My Comi"),
+        ("gallery", "动作图鉴", "Moves"),
         ("focus", "专注陪伴", "Focus & Health"),
         ("achievements", "成就收藏", "Achievements"),
         ("work", "工作联动", "Work Bridge"),
@@ -98,6 +99,8 @@ class CompanionPanel:
         self.cb = callbacks
         self.win = None
         self.active_tab = "home"
+        self.chosen = None
+        self.favorites_only = False
         self._nav_buttons = {}
         self._body = None
         self._preview_idx = 0
@@ -263,6 +266,8 @@ class CompanionPanel:
 
         if self.active_tab == "home":
             self._render_home(p)
+        elif self.active_tab == "gallery":
+            self._render_gallery(p)
         elif self.active_tab == "focus":
             self._render_focus(p)
         elif self.active_tab == "achievements":
@@ -273,6 +278,57 @@ class CompanionPanel:
             self._render_settings(p)
 
     # ---------- 1. 我的可米 ----------
+    def _render_gallery(self, p):
+        import time
+        saved = self.cb["get_state"]()["preferences"].get("favorites", [])
+        moves = [k for k in self.cb["moves"]() if not self.favorites_only or k in saved]
+        if self.chosen not in moves:
+            self.chosen = moves[0] if moves else None
+        box = self._card(self._body, p)
+        box.pack(expand=True, fill="both")
+        row = tk.Frame(box, bg=p["card"])
+        row.pack(pady=15)
+        def select(event):
+            self.chosen = moves[combo.current()]
+            self._render_tab()
+        def toggle_filter():
+            self.favorites_only = not self.favorites_only
+            self._render_tab()
+        labels = {'CHEER': '打板', 'SPIN': '观察四周', 'RUN': '小跳快走', 'SHY': '害羞', 'BOUNCE': '弹跳', 'HAPPY': '开心', 'GREET': '挥手打招呼', 'THINKING': '苦思冥想', 'WORK': '工作', 'REVIEW': '检查', 'WAITING': '等待', 'IMPATIENT': '等待不耐烦', 'TOKEN_LOW': '额度不足（表演）', 'RELIEVED': '松口气', 'FAILED': '失落', 'STRETCH': '伸懒腰', 'DOZE': '打瞌睡', 'RUBIK': '玩魔方', 'YAWN': '困倦眨眼', 'STOMP': '委屈表情', 'CELEBRATE': '挥手庆祝', 'SEARCH': '左右观察', 'TRICK_OR_TREAT': '不给糖就捣蛋', 'GHOST_SHEET': '白布幽灵', 'VAMPIRE_CAPE': '吸血鬼披风亮相', 'WITCH_SPELL': '小女巫施法', 'BLACK_CAT': '黑猫', 'GIFT_BOX': '拆圣诞礼物', 'SANTA_HAT': '戴圣诞帽', 'MINI_TREE': '点亮圣诞树', 'SNOWMAN': '堆小雪人'}
+        combo = ttk.Combobox(row, state="readonly", values=[self._t(labels.get(k, k), k.replace("_", " ").title()) for k in moves])
+        combo.pack(side="left", padx=8)
+        combo.bind("<<ComboboxSelected>>", select)
+        ttk.Button(row, text=self._t("全部动作", "All moves") if self.favorites_only else self._t("只看收藏", "Favorites only"), command=toggle_filter).pack(side="left")
+        if not moves:
+            tk.Label(box, text=self._t("还没有收藏", "No favorites yet"), bg=p["card"], fg=p["text"]).pack()
+            return
+        key = self.chosen
+        combo.current(moves.index(key))
+        preview = tk.Label(box, bg=p["card"])
+        preview.pack(pady=8)
+        start = time.monotonic()
+        def animate():
+            preview.configure(image=self.cb["move_frame"](key, (time.monotonic()-start)*1000))
+            preview.after(40, animate)
+        animate()
+        def favorite():
+            updated = [k for k in saved if k != key] if key in saved else saved + [key]
+            self.cb["update_prefs"]({"favorites": updated})
+            self._render_tab()
+        def copy():
+            self.win.clipboard_clear()
+            self.win.clipboard_append("https://ivenkoolab.github.io/desktop-pet/?lang=" + self._t("zh", "en") + "#" + key)
+            share.configure(text=self._t("已复制", "Copied"))
+        buttons = tk.Frame(box, bg=p["card"])
+        buttons.pack(pady=8)
+        ttk.Button(buttons, text=self._t("★ 已收藏", "★ Saved") if key in saved else self._t("☆ 收藏", "☆ Save"), command=favorite).pack(side="left", padx=4)
+        ttk.Button(buttons, text=self._t("桌面播放", "Play on desktop"), command=lambda: self.cb["play_move"](key)).pack(side="left", padx=4)
+        if key in ("GIFT_BOX", "SANTA_HAT", "MINI_TREE", "SNOWMAN", "BLACK_CAT", "TRICK_OR_TREAT",
+                   "GREET", "BOUNCE", "RUBIK", "STRETCH", "YAWN", "SEARCH", "WORK", "THINKING",
+                   "WAITING", "FAILED", "RELIEVED", "CELEBRATE"):
+            share = ttk.Button(buttons, text=self._t("复制试玩链接", "Copy link"), command=copy)
+            share.pack(side="left", padx=4)
+
     def _render_home(self, p):
         st = self.cb["get_state"]()
         tuning = self.cb["get_tuning"]()

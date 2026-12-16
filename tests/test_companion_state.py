@@ -142,7 +142,22 @@ class CompanionStateTests(unittest.TestCase):
 
     def test_companion_panel_module_imports(self):
         import companion_panel
-        self.assertEqual(len(companion_panel.CompanionPanel.NAV_TABS), 5)
+        self.assertEqual([tab[0] for tab in companion_panel.CompanionPanel.NAV_TABS],
+                         ["home", "gallery", "focus", "achievements", "work", "settings"])
+
+    def test_old_save_and_favorites(self):
+        st = companion_state.default_state()
+        st["preferences"].pop("favorites")
+        st["affection"] = 345
+        state = companion_state.normalize_state(st)
+        self.assertEqual(state["preferences"]["favorites"], [])
+        state["preferences"]["favorites"] = ["BLACK_CAT"]
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "companion.json"
+            companion_state.save_state(state, file)
+            restored = companion_state.load_state(file)
+            self.assertEqual(restored["affection"], 345)
+            self.assertEqual(restored["preferences"]["favorites"], ["BLACK_CAT"])
 
 
 if __name__ == "__main__":
