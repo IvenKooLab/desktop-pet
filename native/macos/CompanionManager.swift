@@ -828,6 +828,10 @@ final class CompanionPanelController: NSWindowController {
         var prevAnchor = sub.bottomAnchor
         for (idx, item) in Self.tabs.enumerated() {
             let btn = NSButton(title: t(item.zh, item.en), target: self, action: #selector(selectNav(_:)))
+            let symbols = ["house", "film", "timer", "rosette", "terminal", "slider.horizontal.3"]
+            btn.image = NSImage(systemSymbolName: symbols[idx], accessibilityDescription: nil)
+            btn.imagePosition = .imageLeading
+            btn.title = "  " + btn.title
             btn.identifier = NSUserInterfaceItemIdentifier(item.key)
             btn.isBordered = false
             btn.wantsLayer = true
@@ -948,7 +952,34 @@ final class CompanionPanelController: NSWindowController {
         share.isHidden = !Self.sharedMoves.contains(chosen)
         for button in [favorite, play, share] { button.isEnabled = !chosen.isEmpty }
         if chosen.isEmpty { list.addItem(withTitle: t("还没有收藏","No favorites yet")); list.isEnabled = false }
-        let stack = NSStackView(views: [NSStackView(views: [list, filter]), image, NSStackView(views: [favorite, play, share])])
+        let stage = makeCard()
+        stage.addSubview(image)
+        image.translatesAutoresizingMaskIntoConstraints = false
+        stage.widthAnchor.constraint(equalToConstant: 448).isActive = true
+        stage.heightAnchor.constraint(equalToConstant: 220).isActive = true
+        image.centerXAnchor.constraint(equalTo: stage.centerXAnchor).isActive = true
+        image.centerYAnchor.constraint(equalTo: stage.centerYAnchor, constant: -14).isActive = true
+        for step in [-1, 1] {
+            let arrow = NSButton(image: NSImage(systemSymbolName: step < 0 ? "chevron.left.circle.fill" : "chevron.right.circle.fill", accessibilityDescription: step < 0 ? t("上一个","Previous") : t("下一个","Next"))!, target: self, action: #selector(stepMove(_:)))
+            arrow.tag = step
+            arrow.isBordered = false
+            arrow.contentTintColor = accentColor
+            arrow.symbolConfiguration = NSImage.SymbolConfiguration(pointSize: 24, weight: .regular)
+            arrow.isEnabled = moves.count > 1
+            arrow.translatesAutoresizingMaskIntoConstraints = false
+            stage.addSubview(arrow)
+            arrow.centerXAnchor.constraint(equalTo: stage.centerXAnchor, constant: CGFloat(step * 180)).isActive = true
+            arrow.centerYAnchor.constraint(equalTo: stage.centerYAnchor).isActive = true
+        }
+        let count = NSTextField(labelWithString: String(format: "%02d  /  %02d", list.indexOfSelectedItem + (moves.isEmpty ? 0 : 1), moves.count))
+        count.font = .monospacedDigitSystemFont(ofSize: 12, weight: .medium)
+        count.textColor = .secondaryLabelColor
+        count.translatesAutoresizingMaskIntoConstraints = false
+        stage.addSubview(count)
+        count.centerXAnchor.constraint(equalTo: stage.centerXAnchor).isActive = true
+        count.bottomAnchor.constraint(equalTo: stage.bottomAnchor, constant: -10).isActive = true
+        play.bezelColor = accentColor
+        let stack = NSStackView(views: [NSStackView(views: [list, filter]), stage, NSStackView(views: [favorite, play, share])])
         stack.orientation = .vertical
         stack.spacing = 20
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -963,6 +994,13 @@ final class CompanionPanelController: NSWindowController {
         let moves = cb.moves().filter { !favoritesOnly || favorites.contains($0) }
         guard moves.indices.contains(sender.indexOfSelectedItem) else { return }
         chosen = moves[sender.indexOfSelectedItem]
+        renderTab()
+    }
+    @objc private func stepMove(_ sender: NSButton) {
+        let favorites = cb.getManager().state.preferences.favorites ?? []
+        let moves = cb.moves().filter { !favoritesOnly || favorites.contains($0) }
+        guard let index = moves.firstIndex(of: chosen) else { return }
+        chosen = moves[(index + sender.tag + moves.count) % moves.count]
         renderTab()
     }
     @objc private func filterMoves() { favoritesOnly.toggle(); renderTab() }
@@ -1030,12 +1068,24 @@ final class CompanionPanelController: NSWindowController {
         affLabel.translatesAutoresizingMaskIntoConstraints = false
         hero.addSubview(affLabel)
 
-        let bar = NSProgressIndicator()
-        bar.isIndeterminate = false
-        bar.minValue = 0
-        bar.maxValue = 1
+        let bar = NSView()
+        bar.wantsLayer = true
+        bar.layer?.cornerRadius = 4
+        bar.layer?.backgroundColor = sidebarBg.cgColor
+        let fill = NSView()
+        fill.wantsLayer = true
+        fill.layer?.cornerRadius = 4
+        fill.layer?.backgroundColor = accentColor.cgColor
+        fill.translatesAutoresizingMaskIntoConstraints = false
+        bar.addSubview(fill)
         let ratio: Double = info.next.map { Double(st.affection - info.floor) / Double(max(1, $0 - info.floor)) } ?? 1.0
-        bar.doubleValue = max(0, min(1, ratio))
+        NSLayoutConstraint.activate([
+            bar.heightAnchor.constraint(equalToConstant: 8),
+            fill.leadingAnchor.constraint(equalTo: bar.leadingAnchor),
+            fill.topAnchor.constraint(equalTo: bar.topAnchor),
+            fill.heightAnchor.constraint(equalTo: bar.heightAnchor),
+            fill.widthAnchor.constraint(equalTo: bar.widthAnchor, multiplier: max(0, min(1, ratio)))
+        ])
         bar.translatesAutoresizingMaskIntoConstraints = false
         hero.addSubview(bar)
 
@@ -1098,6 +1148,14 @@ final class CompanionPanelController: NSWindowController {
                 val.leadingAnchor.constraint(equalTo: lbl.leadingAnchor),
                 val.topAnchor.constraint(equalTo: lbl.bottomAnchor, constant: 6),
             ])
+            let icons = ["calendar", "flame.fill", "sun.max.fill", "clock.fill", "checkmark.circle.fill", "timer"]
+            let icon = NSImageView()
+            icon.image = NSImage(systemSymbolName: icons[idx], accessibilityDescription: nil)
+            icon.contentTintColor = [accentColor, .systemOrange, .systemTeal][c]
+            icon.translatesAutoresizingMaskIntoConstraints = false
+            cell.addSubview(icon)
+            icon.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -12).isActive = true
+            icon.centerYAnchor.constraint(equalTo: lbl.centerYAnchor).isActive = true
             grid.cell(atColumnIndex: c, rowIndex: r).contentView = cell
             cell.widthAnchor.constraint(equalTo: contentArea.widthAnchor, multiplier: 1.0 / 3, constant: -20.0 / 3).isActive = true
         }

@@ -304,8 +304,18 @@ class CompanionPanel:
             return
         key = self.chosen
         combo.current(moves.index(key))
-        preview = tk.Label(box, bg=p["card"])
-        preview.pack(pady=8)
+        stage = tk.Frame(box, bg=p["card_alt"])
+        stage.pack(fill="x")
+        def step(offset):
+            self.chosen = moves[(moves.index(key) + offset) % len(moves)]
+            self._render_tab()
+        for side, arrow, offset in (("left", "‹", -1), ("right", "›", 1)):
+            tk.Button(stage, text=arrow, font=("Segoe UI", 20), relief="flat", bg=p["card_alt"],
+                      fg=p["accent"], command=lambda n=offset: step(n)).pack(side=side, padx=16)
+        preview = tk.Label(stage, bg=p["card_alt"])
+        preview.pack()
+        tk.Label(stage, text=f"{moves.index(key)+1:02d}  /  {len(moves):02d}",
+                 bg=p["card_alt"], fg=p["muted"]).pack(pady=(0, 6))
         start = time.monotonic()
         def animate():
             preview.configure(image=self.cb["move_frame"](key, (time.monotonic()-start)*1000))
@@ -374,7 +384,8 @@ class CompanionPanel:
         bar = tk.Canvas(right, height=10, bg=p["bar_bg"], highlightthickness=0)
         bar.pack(fill="x", pady=(0, 10))
         ratio = 1.0 if next_aff is None else max(0.0, min(1.0, (st["affection"] - floor_aff) / max(1, next_aff - floor_aff)))
-        bar.create_rectangle(0, 0, max(6, int(320 * ratio)), 10, fill=p["accent"], outline="")
+        fill = bar.create_rectangle(0, 0, 0, 10, fill=p["accent"], outline="")
+        bar.bind("<Configure>", lambda event: bar.coords(fill, 0, 0, event.width * ratio, 10))
 
         quote = companion_state.contextual_line(st, lang="zh" if zh else "en", emotion_name=emo_name)
         tk.Label(right, text=f"“{quote}”", font=("Segoe UI", 9), fg=p["muted"],
