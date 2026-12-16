@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "levels": [
+    {"level": 1, "min_affection": 0, "zh": "初次见面", "en": "First Meeting"},
+    {"level": 2, "min_affection": 100, "zh": "有点熟悉", "en": "Getting Acquainted"},
+    {"level": 3, "min_affection": 300, "zh": "摸鱼搭子", "en": "Break Buddy"},
+    {"level": 4, "min_affection": 800, "zh": "工作伙伴", "en": "Work Partner"},
+    {"level": 5, "min_affection": 1600, "zh": "最佳拍档", "en": "Best Partner"},
+    {"level": 6, "min_affection": 3000, "zh": "形影不离", "en": "Inseparable"},
+    {"level": 7, "min_affection": 6000, "zh": "灵魂搭档", "en": "Soulmate"}
+  ],
+  "affection": {
+    "daily_first_launch": {"points": 20, "cooldown_sec": 0, "daily_cap": 20},
+    "click_pet": {"points": 2, "cooldown_sec": 30, "daily_cap": 20},
+    "double_click_pet": {"points": 4, "cooldown_sec": 45, "daily_cap": 24},
+    "action_play": {"points": 3, "cooldown_sec": 60, "daily_cap": 24},
+    "holiday_interaction": {"points": 8, "cooldown_sec": 120, "daily_cap": 32},
+    "pomodoro_complete": {"points": 25, "cooldown_sec": 0, "daily_cap": 150},
+    "task_completed": {"points": 15, "cooldown_sec": 10, "daily_cap": 150},
+    "companion_time": {"points": 5, "cooldown_sec": 600, "daily_cap": 60},
+    "achievement_unlock": {"points": 30, "cooldown_sec": 0, "daily_cap": 600}
+  },
+  "emotions": {
+    "decay_sec": {
+      "happy": 420,
+      "focused": 300,
+      "sleepy": 600,
+      "bored": 480,
+      "impatient": 360,
+      "sad": 480,
+      "relaxed": 420,
+      "surprised": 360
+    },
+    "bored_after_idle_sec": 480,
+    "sleepy_after_session_sec": 10800,
+    "sleepy_start_hour": 23,
+    "sleepy_end_hour": 5
+  },
+  "focus": {
+    "default_focus_min": 25,
+    "default_break_min": 5,
+    "presets": [
+      {"focus_min": 25, "break_min": 5},
+      {"focus_min": 50, "break_min": 10}
+    ]
+  },
+  "health_defaults": {
+    "water_min": 45,
+    "sedentary_min": 60,
+    "eye_rest_min": 30,
+    "late_night_hour": 23,
+    "dnd_start": "23:00",
+    "dnd_end": "08:00"
+  }
+}
