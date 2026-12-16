@@ -38,6 +38,8 @@ import system_notify
 import throw_physics
 import control_api
 import update_check
+import companion_state
+from companion_panel import CompanionPanel
 
 try:                    # Windows：枚举窗口顶边当平台
     import ctypes
@@ -469,6 +471,31 @@ class Pet:
         self._update_checked = False
         self._update_pending = []        # [(result, manual), ...]
 
+        # 成长记忆 / 好感度 / 情绪 / 番茄专注 / 管理面板
+        self._tuning = companion_state.load_tuning(os.path.join(BASE, "companion_tuning.json"))
+        self._companion = companion_state.load_state()
+        launch_res = companion_state.record_launch(self._companion, tuning=self._tuning)
+        self._returning_days = launch_res.get("returning_days", 0)
+        self._pending_awards = [launch_res] if (launch_res["leveled_up"] or launch_res["new_achievements"]) else []
+        companion_state.save_state(self._companion)
+        self._session_start_mono = time.monotonic()
+        self._last_interaction_mono = time.monotonic()
+        self._companion_acc_mono = time.monotonic()
+        self._companion_save_mono = time.monotonic()
+        self._health_check_mono = time.monotonic()
+        self._health_last_sent = {k: time.time() for k in ("water", "sedentary", "eye_rest")}
+        self._focus_phase = "idle"
+        self._focus_total_sec = 0
+        self._focus_remaining_sec = 0.0
+        self._focus_paused = False
+        self._focus_focus_min = int(self._companion["preferences"].get("focus_minutes", 25))
+        self._focus_break_min = int(self._companion["preferences"].get("break_minutes", 5))
+        self._focus_last_mono = time.monotonic()
+        self._focus_pill = None
+        self._focus_canvas = None
+        self._focus_pill_key = None
+        self._panel = None
+
         self.root.geometry(f"+{int(self.x)}+{int(self.y)}")
         self._bind()
         self.root.protocol("WM_DELETE_WINDOW", self._quit)
@@ -560,6 +587,8 @@ class Pet:
         self._hide_bubble()
         self._follow_key = None
         self._bind()
+        if getattr(self, "_panel", None) is not None:
+            self._panel.refresh_if_open()
 
     @staticmethod
     def _menu_text(chinese, english):
@@ -578,7 +607,9 @@ class Pet:
         self._context_menu = menu
         menu.add_command(label=self._menu_text("Comi Pet · 独立桌宠", "Comi Pet · Desktop companion"), state="disabled")
         menu.add_separator()
-        menu.add_command(label=_T["menu_speak"], command=lambda: self.say(random.choice(LINES)))
+        menu.add_command(label=self._menu_text("我的可米 · 管理面板…", "My Comi · Companion Panel…"),
+                         command=lambda: self._open_panel("home"))
+        menu.add_command(label=_T["menu_speak"], command=lambda: self.say(self._pick_chatter_line()))
         if "THINKING" in self.clips:
             menu.add_command(label=_T["menu_chat"], command=self._chat_input)
 
@@ -652,6 +683,27 @@ class Pet:
         if holiday_count:
             actions.add_cascade(label=self._menu_text("节日", "Holidays"), menu=holidays)
         menu.add_cascade(label=self._menu_text("动作", "Actions"), menu=actions)
+
+        # ---------- 专注陪伴（番茄钟快捷入口，详细设置进管理面板） ----------
+        focus = tk.Menu(menu, tearoff=0)
+        focus_start = tk.Menu(focus, tearoff=0)
+        focus_start.add_command(label=self._menu_text("25 分钟（+5 分钟休息）", "25 min (+5m break)"),
+                                command=lambda: self._start_focus(25, 5))
+        focus_start.add_command(label=self._menu_text("50 分钟（+10 分钟休息）", "50 min (+10m break)"),
+                                command=lambda: self._start_focus(50, 10))
+        focus_start.add_command(label=self._menu_text("自定义时长…", "Custom…"),
+                                command=self._prompt_custom_focus)
+        focus.add_cascade(label=self._menu_text("开始专注", "Start Focus"), menu=focus_start)
+        focus.add_command(label=self._menu_text("暂停 / 继续", "Pause / Resume"),
+                          command=self._toggle_pause_focus)
+        focus.add_command(label=self._menu_text("提前结束", "End Round"),
+                          command=self._stop_focus)
+        focus.add_separator()
+        focus.add_command(label=self._menu_text("今日专注", "Today's Focus"),
+                          command=self._show_today_focus)
+        focus.add_command(label=self._menu_text("专注设置…", "Focus Settings…"),
+                          command=lambda: self._open_panel("focus"))
+        menu.add_cascade(label=self._menu_text("专注陪伴", "Focus"), menu=focus)
 
         # ---------- 陪伴（显示/跟踪/桥接/轮播/通知） ----------
         companion = tk.Menu(menu, tearoff=0)
@@ -764,6 +816,7 @@ class Pet:
 
     def _touch(self):
         self.last_input = self.tick_n
+        self._last_interaction_mono = time.monotonic()
 
     def _press(self, e):
         self._touch()
@@ -775,6 +828,9 @@ class Pet:
         self._touch()
         if self._support() is None:
             return
+        if hasattr(self, "_companion"):
+            res = companion_state.record_interaction(self._companion, "double_click", tuning=self._tuning)
+            self._handle_companion_awards(res)
         if "happy_0" in self.frames:                  # 双击：开心反应（MVP 缺帧时跳过）
             self._manual(60)
             self._set_state("HAPPY", 26)
@@ -822,7 +878,10 @@ class Pet:
                     # 无弹跳帧的素材（MVP）：点了也要离开 GRAB，防卡死
                     self._set_state("IDLE", random.randint(60, 120)) if grounded \
                         else self._to_fall()
-                self.say(random.choice(LINES))
+                if hasattr(self, "_companion"):
+                    res = companion_state.record_interaction(self._companion, "click", tuning=self._tuning)
+                    self._handle_companion_awards(res)
+                self.say(self._pick_chatter_line())
         elif self.state == "GRAB":
             # 松手：甩得动就抛物线飞出去，温柔放下则重力接管
             v = throw_physics.estimate_velocity(self._drag_samples, time.monotonic())
@@ -864,25 +923,62 @@ class Pet:
         low, high = self.behaviors["actions"].get(state, (1, 1))
         return random.randint(low, high)
 
+    def _current_emotion(self):
+        if not hasattr(self, "_companion"):
+            return "calm"
+        now_t = time.time()
+        now_m = time.monotonic()
+        idle_sec = max(0.0, now_m - getattr(self, "_last_interaction_mono", now_m))
+        sess_sec = max(0.0, now_m - getattr(self, "_session_start_mono", now_m))
+        b_mode = self.host.mode if (getattr(self, "host", None) and getattr(self, "_bridge_on", False)) else None
+        w_since = getattr(self, "_waiting_since", None)
+        w_sec = (now_m - w_since) if (b_mode == "waiting" and w_since is not None) else 0.0
+        name, _ = companion_state.resolved_emotion(
+            self._companion, now=now_t, idle_sec=idle_sec, session_sec=sess_sec,
+            bridge_mode=b_mode, waiting_sec=w_sec, tuning=getattr(self, "_tuning", None),
+        )
+        return name
+
+    def _pick_chatter_line(self):
+        if hasattr(self, "_companion") and random.random() < 0.35:
+            return companion_state.contextual_line(
+                self._companion, lang=LANG, emotion_name=self._current_emotion())
+        return random.choice(LINES)
+
     def _next_auto_action(self):
         if not self.autoplay:
             self._idle()
             return
+        focus_active = getattr(self, "_focus_phase", "idle") == "focus"
         if not self._action_deck:
             self._action_deck = [s for s in self.behaviors["actions"] if s in self.clips]
             self._action_deck += ["WALK"]
             random.shuffle(self._action_deck)
             if len(self._action_deck) > 1 and self._action_deck[-1] == self._last_auto_action:
                 self._action_deck[0], self._action_deck[-1] = self._action_deck[-1], self._action_deck[0]
+        # 情绪偏置：优先从卡组中按情绪权重挑出靠后的合适候选，同时保证不破坏一轮全覆盖
+        emo_name = self._current_emotion()
+        if hasattr(self, "_companion") and len(self._action_deck) > 1:
+            pool = [a for a in self._action_deck if not (focus_active and a == "WALK")]
+            if pool:
+                picked = companion_state.pick_weighted_action(pool, emo_name)
+                if picked and picked != self._action_deck[-1]:
+                    idx = self._action_deck.index(picked)
+                    self._action_deck[idx], self._action_deck[-1] = self._action_deck[-1], self._action_deck[idx]
+        if focus_active and self._action_deck[-1] == "WALK" and len(self._action_deck) > 1:
+            self._action_deck[0], self._action_deck[-1] = self._action_deck[-1], self._action_deck[0]
         # Several menu names intentionally reuse one clip. Avoid showing the same
         # artwork twice in succession when a different performance is available.
         previous = self.clips.get(self._last_auto_action)
         if previous and len(self._action_deck) > 1 and self.clips.get(self._action_deck[-1]) == previous:
             for index, candidate in enumerate(self._action_deck[:-1]):
-                if self.clips.get(candidate) != previous:
+                if self.clips.get(candidate) != previous and not (focus_active and candidate == "WALK"):
                     self._action_deck[index], self._action_deck[-1] = self._action_deck[-1], candidate
                     break
         state = self._action_deck.pop()
+        if focus_active and state == "WALK":
+            self._idle()
+            return
         self._last_auto_action = state
         if state == "WALK":
             self.dir = random.choice((-1, 1))
@@ -894,6 +990,10 @@ class Pet:
 
     def _menu_clip(self, state):
         self._touch()
+        if hasattr(self, "_companion"):
+            res = companion_state.record_interaction(
+                self._companion, "play_action", action_name=state, tuning=self._tuning)
+            self._handle_companion_awards(res)
         if self._support() is not None:
             self._start_clip(state, self._performance_cycles(state))
             self._manual(self.state_left + 30)
@@ -947,6 +1047,9 @@ class Pet:
         self._throw_bounces = 0
         self._set_state("THROW")
         self._show("fall_0")
+        if hasattr(self, "_companion"):
+            res = companion_state.record_interaction(self._companion, "fling", tuning=self._tuning)
+            self._handle_companion_awards(res)
 
     def _save_position(self):
         self.config["position"] = {"x": int(self.x), "y": int(self.y),
@@ -955,6 +1058,19 @@ class Pet:
 
     def _quit(self):
         self._save_position()
+        if hasattr(self, "_companion"):
+            now_m = time.monotonic()
+            elapsed = max(0.0, now_m - getattr(self, "_companion_acc_mono", now_m))
+            if elapsed >= 1.0:
+                companion_state.tick_companion_time(self._companion, elapsed, tuning=self._tuning)
+            companion_state.save_state(self._companion)
+        if getattr(self, "_panel", None) is not None:
+            self._panel.close()
+        if getattr(self, "_focus_pill", None) is not None:
+            try:
+                self._focus_pill.destroy()
+            except Exception:
+                pass
         self.root.destroy()
 
     def _to_sleep(self):
@@ -996,15 +1112,274 @@ class Pet:
                 or self.tick_n - self.last_input < 30
                 or self._host_hold > self.tick_n)
 
+    # ---------- 成长联动、番茄专注、健康提醒与管理面板 ----------
+    def _handle_companion_awards(self, res):
+        if not res or not hasattr(self, "_companion"):
+            return
+        if res.get("leveled_up"):
+            lvl, t_zh, t_en, _, _ = companion_state.level_info(self._companion["affection"], self._tuning)
+            title = t_zh if LANG.startswith("zh") else t_en
+            if (self._support() is not None
+                    and self.state not in ("SLEEP", "GRAB", "FALL", "THROW", "LAND")):
+                pick = next((s for s in ("CELEBRATE", "HAPPY", "CHEER") if s in self.clips), None)
+                if pick:
+                    self._start_clip(pick, 1)
+                    self._manual(self.state_left + 30)
+            self.say(self._menu_text(
+                f"升级啦！Lv.{lvl} · {title}，以后也请多多指教！",
+                f"Level up! Lv.{lvl} · {title} — thanks for being with me!"),
+                4800, title=self._menu_text("羁绊升级", "Bond Level Up"), tone="done")
+        for ach in res.get("new_achievements", ()):
+            name = ach["zh"] if LANG.startswith("zh") else ach["en"]
+            self.say(self._menu_text(
+                f"{ach['icon']} 解锁成就「{name}」！（+30 好感）",
+                f"{ach['icon']} Achievement unlocked: {name}! (+30)"),
+                4500, title=self._menu_text("成就解锁", "Achievement"), tone="done")
+        if getattr(self, "_panel", None) is not None:
+            self._panel.refresh_if_open()
+
+    def _open_panel(self, tab="home"):
+        if not hasattr(self, "_companion"):
+            return
+        if self._panel is None:
+            def _preview_frames():
+                return [self.frames[n] for n in ("idle_0", "idle_1", "idle_2", "idle_3", "idle_4", "idle_5")
+                        if n in self.frames] or [self.frames[self._fallback]]
+
+            def _snapshot():
+                srcs = {s: self.host.source_status(s) for s in SOURCES} if self.host else {}
+                return {
+                    "emotion": self._current_emotion(),
+                    "following": self.host.source if (self.host and self._bridge_on) else None,
+                    "source_statuses": srcs,
+                    "ui_language": getattr(self, "_ui_language", load_language()),
+                    "autoplay": self.autoplay,
+                    "bridge_on": self._bridge_on,
+                }
+
+            def _update_prefs(patch):
+                for k, v in patch.items():
+                    if isinstance(v, dict) and isinstance(self._companion["preferences"].get(k), dict):
+                        self._companion["preferences"][k].update(v)
+                    else:
+                        self._companion["preferences"][k] = v
+                companion_state.save_state(self._companion)
+
+            self._panel = CompanionPanel(self.root, {
+                "is_zh": lambda: LANG.startswith("zh"),
+                "get_state": lambda: self._companion,
+                "get_tuning": lambda: self._tuning,
+                "get_live_snapshot": _snapshot,
+                "get_focus_status": lambda: {
+                    "phase": self._focus_phase,
+                    "remaining_sec": self._focus_remaining_sec,
+                    "total_sec": self._focus_total_sec,
+                    "paused": self._focus_paused,
+                },
+                "preview_frames": _preview_frames,
+                "start_focus": self._start_focus,
+                "toggle_pause_focus": self._toggle_pause_focus,
+                "stop_focus": self._stop_focus,
+                "update_prefs": _update_prefs,
+                "set_language": self._set_language,
+                "set_autoplay": lambda v: setattr(self, "autoplay", bool(v)),
+                "set_bridge": lambda v: setattr(self, "_bridge_on", bool(v)),
+            })
+        self._panel.open(tab=tab)
+
+    def _start_focus(self, focus_min=25, break_min=5):
+        focus_min = max(1, min(180, int(focus_min)))
+        break_min = max(1, min(60, int(break_min)))
+        self._focus_focus_min = focus_min
+        self._focus_break_min = break_min
+        self._focus_phase = "focus"
+        self._focus_total_sec = focus_min * 60
+        self._focus_remaining_sec = float(self._focus_total_sec)
+        self._focus_paused = False
+        self._focus_last_mono = time.monotonic()
+        if hasattr(self, "_companion"):
+            self._companion["preferences"]["focus_minutes"] = focus_min
+            self._companion["preferences"]["break_minutes"] = break_min
+            companion_state.trigger_emotion(self._companion, "focused", 0.85)
+            companion_state.save_state(self._companion)
+        if self.state == "WALK":
+            self._idle()
+        self.say(self._menu_text(
+            f"开机！开始 {focus_min} 分钟专注，我陪你一起～",
+            f"Action! Starting a {focus_min}-minute focus take with you~"),
+            3600, title=self._menu_text("专注陪伴", "Focus"), tone="info")
+        self._update_focus_pill()
+
+    def _prompt_custom_focus(self):
+        mins = simpledialog.askinteger(
+            "Comi Pet",
+            self._menu_text("输入专注分钟数（1–180）：", "Focus duration in minutes (1–180):"),
+            initialvalue=self._focus_focus_min, minvalue=1, maxvalue=180, parent=self.root,
+        )
+        if mins is not None:
+            self._start_focus(mins, max(1, round(mins / 5)))
+
+    def _toggle_pause_focus(self):
+        if self._focus_phase == "idle":
+            return
+        self._focus_paused = not self._focus_paused
+        self._focus_last_mono = time.monotonic()
+        self._update_focus_pill()
+
+    def _stop_focus(self):
+        if self._focus_phase == "idle":
+            return
+        self._focus_phase = "idle"
+        self._focus_remaining_sec = 0.0
+        self._focus_paused = False
+        self._hide_focus_pill()
+
+    def _show_today_focus(self):
+        d = self._companion["daily"]
+        self.say(self._menu_text(
+            f"今天已完成 {d['pomodoros']} 轮专注，共 {d['focus_seconds'] // 60} 分钟。",
+            f"Completed {d['pomodoros']} focus rounds today ({d['focus_seconds'] // 60} min total)."),
+            4200, title=self._menu_text("今日专注统计", "Today's Focus"))
+
+    def _focus_tick(self, now_m):
+        if getattr(self, "_focus_phase", "idle") == "idle":
+            self._focus_last_mono = now_m
+            return
+        dt = max(0.0, now_m - self._focus_last_mono)
+        self._focus_last_mono = now_m
+        if self._focus_paused:
+            return
+        self._focus_remaining_sec -= dt
+        if self._focus_remaining_sec > 0:
+            self._update_focus_pill()
+            return
+        if self._focus_phase == "focus":
+            res = companion_state.record_pomodoro_complete(
+                self._companion, self._focus_total_sec, tuning=self._tuning)
+            companion_state.save_state(self._companion)
+            if self._support() is not None and self.state not in ("SLEEP", "GRAB", "FALL", "THROW", "LAND"):
+                if "CHEER" in self.clips:
+                    self._start_clip("CHEER", 1)
+                    self._manual(self.state_left + 30)
+            msg = self._menu_text(
+                "打板！这一轮拍摄结束啦，起来活动一下吧！",
+                "Action! Cut—that's a wrap on this focus take. Time to stretch!")
+            self.say(msg, 6000, title=self._menu_text("专注完成", "Focus Complete"), tone="done")
+            if self._embedded_display and not companion_state.is_dnd_active(self._companion["preferences"]):
+                system_notify.send("Comi · " + self._menu_text("专注完成", "Focus Complete"), msg, hwnd=self.hwnd)
+            self._handle_companion_awards(res)
+            self._focus_phase = "break"
+            self._focus_total_sec = self._focus_break_min * 60
+            self._focus_remaining_sec = float(self._focus_total_sec)
+            self._update_focus_pill()
+        elif self._focus_phase == "break":
+            res = companion_state.record_break_complete(self._companion, tuning=self._tuning)
+            companion_state.save_state(self._companion)
+            self._handle_companion_awards(res)
+            if self._companion["preferences"].get("auto_next_round", False):
+                self._start_focus(self._focus_focus_min, self._focus_break_min)
+            else:
+                self._focus_phase = "idle"
+                self._focus_remaining_sec = 0.0
+                self._hide_focus_pill()
+                self.say(self._menu_text(
+                    "休息好啦，随时可以开始下一场拍摄～",
+                    "Break's over! Ready whenever you want the next round~"),
+                    4000, title=self._menu_text("休息结束", "Break Over"))
+
+    def _hide_focus_pill(self):
+        if getattr(self, "_focus_pill", None) is not None:
+            try:
+                self._focus_pill.destroy()
+            except Exception:
+                pass
+            self._focus_pill = None
+            self._focus_canvas = None
+            self._focus_pill_key = None
+
+    def _update_focus_pill(self):
+        if getattr(self, "_embedded_display", False) or getattr(self, "_focus_phase", "idle") == "idle":
+            self._hide_focus_pill()
+            return
+        rem = max(0, int(round(self._focus_remaining_sec)))
+        mm, ss = divmod(rem, 60)
+        ratio = 1.0 - max(0.0, min(1.0, self._focus_remaining_sec / max(1, self._focus_total_sec)))
+        icon = "⏸" if self._focus_paused else ("🍅" if self._focus_phase == "focus" else "☕")
+        key = (icon, mm, ss, round(ratio * 60))
+        if self._focus_pill is None:
+            pill = tk.Toplevel(self.root)
+            pill.overrideredirect(True)
+            pill.attributes("-topmost", True)
+            c = tk.Canvas(pill, width=148, height=24, bg="#fcfbfe", bd=0, highlightthickness=1, highlightbackground="#d5cfe0")
+            c.pack()
+            self._focus_pill = pill
+            self._focus_canvas = c
+        if self._focus_pill_key != key:
+            self._focus_pill_key = key
+            c = self._focus_canvas
+            c.delete("all")
+            c.create_text(10, 9, text=f"{icon} {mm:02d}:{ss:02d}", anchor="w",
+                          font=("Segoe UI", 9, "bold"), fill="#483b63")
+            c.create_rectangle(8, 18, 140, 21, fill="#e6def3", outline="")
+            fill_col = "#7c60b8" if self._focus_phase == "focus" else "#2596b8"
+            c.create_rectangle(8, 18, 8 + max(4, int(132 * ratio)), 21, fill=fill_col, outline="")
+        px = max(8, min(self.sw - 156, int(self.x + SIZE / 2 - 74)))
+        py = max(8, min(self.sh - 30, int(self.y + SIZE - 12)))
+        self._focus_pill.geometry(f"+{px}+{py}")
+
+    def _companion_periodic_tick(self, now_m):
+        if not hasattr(self, "_companion"):
+            return
+        if now_m - self._companion_acc_mono >= 30.0:
+            elapsed = now_m - self._companion_acc_mono
+            self._companion_acc_mono = now_m
+            if self.state != "SLEEP":
+                res = companion_state.tick_companion_time(self._companion, elapsed, tuning=self._tuning)
+                self._handle_companion_awards(res)
+        if now_m - self._health_check_mono >= 30.0:
+            self._health_check_mono = now_m
+            if (self.state not in ("SLEEP", "GRAB", "FALL", "THROW", "LAND")
+                    and not (self.host and self._bridge_on and self.host.mode == "waiting")):
+                due = companion_state.due_health_reminder(
+                    self._companion["preferences"], self._health_last_sent, tuning=self._tuning)
+                if due is not None:
+                    kind, t_zh, b_zh, t_en, b_en = due
+                    self._health_last_sent[kind] = time.time()
+                    title = t_zh if LANG.startswith("zh") else t_en
+                    body = b_zh if LANG.startswith("zh") else b_en
+                    if self._embedded_display:
+                        system_notify.send("Comi · " + title, body, hwnd=self.hwnd)
+                    else:
+                        if kind in ("sedentary", "eye_rest") and "STRETCH" in self.clips and self._support() is not None and not self._host_busy():
+                            self._start_clip("STRETCH", 1)
+                            self._manual(self.state_left + 20)
+                        self.say(body, 5500, title=title, tone="info")
+        if now_m - self._companion_save_mono >= 60.0:
+            self._companion_save_mono = now_m
+            companion_state.save_state(self._companion)
+
     def _host_poll(self):
         if self.host is None or not self._bridge_on:
             return
         try:
-            for notice in self.host.poll():
+            prev_mode = getattr(self.host, "mode", None)
+            notices = self.host.poll()
+            for notice in notices:
                 if os.environ.get("COMI_BRIDGE_DEBUG"):
                     print(f"[bridge] notice={notice.kind} label={notice.label} "
-                          f"mode={self.host.mode}", flush=True)
+                          f"mode={getattr(self.host, 'mode', None)}", flush=True)
+                if hasattr(self, "_companion"):
+                    res = companion_state.record_task_event(
+                        self._companion, notice.kind, source=notice.source,
+                        active_sources=getattr(self.host, "active_sources", ()), tuning=self._tuning)
+                    self._handle_companion_awards(res)
                 self._host_notice(notice)
+            if (hasattr(self, "_companion") and not notices
+                    and prev_mode != "working" and getattr(self.host, "mode", None) == "working"):
+                res = companion_state.record_task_event(
+                    self._companion, "turn.started", source=getattr(self.host, "source", None),
+                    active_sources=getattr(self.host, "active_sources", ()), tuning=self._tuning)
+                self._handle_companion_awards(res)
         except Exception:
             pass                                  # 桥接异常不影响桌宠本体
 
@@ -1169,10 +1544,12 @@ class Pet:
             self._hide_bubble()
             if self._follow_badge:
                 self._follow_badge.withdraw()
+            self._hide_focus_pill()
         else:
             self.root.deiconify()
             if self._follow_badge:
                 self._follow_badge.deiconify()
+            self._update_focus_pill()
 
     def _set_display_mode(self, mode):
         events = self.host.dir if self.host is not None else default_dir()
@@ -1399,6 +1776,9 @@ class Pet:
             self._state_cd = 20
             control_api.write_state(control_api.state_path(), self._api_snapshot())
         self._update_poll()
+        now_m = time.monotonic()
+        self._focus_tick(now_m)
+        self._companion_periodic_tick(now_m)
 
         # 站立类状态：吸附/跟随脚下的平台；平台消失 → 掉落（THROW 例外：抛物线自主飞行）
         if self.state not in ("FALL", "GRAB", "THROW"):
@@ -1462,8 +1842,8 @@ class Pet:
                 self.x = nx
                 if self.state_left <= 0:
                     self._idle()
-                if random.random() < 0.004:
-                    self.say(random.choice(LINES))
+                if getattr(self, "_focus_phase", "idle") != "focus" and random.random() < 0.004:
+                    self.say(self._pick_chatter_line())
 
         elif self.state == "GRAB":
             self._play_clip("GRAB", ["grab_0", "grab_1"], 200)
@@ -1516,10 +1896,15 @@ class Pet:
                     self.first_land = False
                     if "greet_0" in self.frames:
                         self._set_state("GREET", 30)
-                        self.say(_T["greet"], 1800)
+                        greet_msg = (_T["greet"] if getattr(self, "_returning_days", 0) < 3
+                                     else companion_state.contextual_line(self._companion, LANG, returning_days=self._returning_days))
+                        self.say(greet_msg, 2400)
                     else:
                         self._set_state("IDLE", random.randint(60, 120))
                         self.say(_T["greet"], 1800)
+                    for pending_res in getattr(self, "_pending_awards", []):
+                        self._handle_companion_awards(pending_res)
+                    self._pending_awards = []
                 else:
                     self._set_state("IDLE", random.randint(60, 120))
                     if random.random() < 0.5:

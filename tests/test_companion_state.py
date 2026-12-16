@@ -129,6 +129,21 @@ class CompanionStateTests(unittest.TestCase):
         self.assertTrue(companion_state.is_dnd_active(prefs, local_hm=(2, 15)))
         self.assertFalse(companion_state.is_dnd_active(prefs, local_hm=(14, 0)))
 
+    def test_contextual_line_reflects_days_and_weekly_tasks(self):
+        t0 = 1_800_000_000.0
+        st = companion_state.default_state(now=t0)
+        st["memory"]["first_met_date"] = companion_state._today_str(t0 - 29 * 86400)
+        st["memory"]["weekly_tasks"] = {companion_state._today_str(t0): 28}
+        line = companion_state.contextual_line(st, lang="zh", now=t0, returning_days=3)
+        self.assertIn("好久不见", line)
+        companion_state.trigger_emotion(st, "happy", 0.9, now=t0)
+        line_en = companion_state.contextual_line(st, lang="en", now=t0, returning_days=0)
+        self.assertTrue(any(tok in line_en for tok in ("day 30", "28 tasks", "happy")))
+
+    def test_companion_panel_module_imports(self):
+        import companion_panel
+        self.assertEqual(len(companion_panel.CompanionPanel.NAV_TABS), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
