@@ -7,7 +7,7 @@
 [![Play with Comi as she unwraps a gift, wears a Santa hat, lights a tree and builds a snowman](docs/previews/christmas.gif)](https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX)
 
 <p align="center">
-  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX">Try in your browser</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-macos-universal.zip">Download for macOS</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-windows-x64.zip">Download for Windows</a></strong>
+  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=en#GIFT_BOX">Try in your browser</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-macos-universal.zip">Download for macOS</a> · <a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-windows-x64.zip">Download for Windows</a></strong>
 </p>
 
 Toss Comi into the stars, [meet her black cat](https://ivenkoolab.github.io/desktop-pet/?lang=en#BLACK_CAT), [try a puzzle](https://ivenkoolab.github.io/desktop-pet/?lang=en#RUBIK) or [preview an approval request](https://ivenkoolab.github.io/desktop-pet/?lang=en#WAITING). Tap **Share** to send a link that plays the same move. The playground simulates task events. Real alerts require the desktop app.
@@ -21,7 +21,7 @@ Unzip and launch. The standalone app needs no account, Python installation or mo
 | macOS 13+, Apple Silicon or Intel | Open `ComiPet.app`. The app is ad-hoc signed and not notarized. If macOS blocks it, verify the source and check System Settings → Privacy & Security for opening options. |
 | Windows x64 | Double-click `ComiPet.exe`. Drop Comi above a window and watch her land on its top edge. |
 
-Direct downloads above are for [v2.4.0](docs/releases/v2.4.0.md) · [Checksums](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/SHA256SUMS.txt) · [Latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest)
+Direct downloads above are for [v2.4.1](docs/releases/v2.4.1.md) · [Checksums](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/SHA256SUMS.txt) · [Latest release](https://github.com/IvenKooLab/desktop-pet/releases/latest)
 
 Click to hop, double-click for a happy reaction, or flick and release to send her flying. Right-click → **Actions → Holidays** to pick a performance, or let her choose.
 
@@ -32,7 +32,7 @@ Right-click and open **My Comi · Companion panel**. Preview moves, save favorit
 - Choose a 25-minute, 50-minute or custom session under Focus & Health. Pause or stop it, set breaks and choose quiet hours.
 - Track 20 achievements. Interactions, time together and completed focus sessions earn affection. All existing moves remain available.
 
-These features are included in the v2.4.0 downloads. Update to try them.
+These features are included in the v2.4.1 downloads. Update to try them.
 
 ## Let Comi watch a task
 
@@ -48,7 +48,7 @@ python3 tools/comi_run.py --label "First hello" -- python3 -c "import time; time
 
 Replace everything after `--` with your build or test command. Comi works alongside you, sighs with relief on success and flags failures. Output stays in the terminal. Only status and your optional label go to Comi. [Usage notes](docs/TERMINAL.md)
 
-> The script ships with the source. The v2.4.0 downloads also let you select Terminal directly under Track Harness; the fix for concurrent notification labels is included in this release.
+> The script ships with the source. The v2.4.1 downloads also let you select Terminal directly under Track Harness; the fix for concurrent notification labels is included in this release.
 
 ### Coding agents
 
@@ -118,10 +118,9 @@ A stretch, a sleepy nod, then a few turns of a Rubik's cube. All three join auto
 
 ### Chinese festivals with Comi
 
-Pick a festival to see six animated shorts. These GIFs are previews only and are not yet in the desktop menu.
+[Download all 18 transparent GIFs](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-festival-gifs.zip). These standalone clips are not yet in the desktop menu.
 
-<details open>
-<summary><strong>Spring Festival</strong></summary>
+#### Spring Festival
 
 | Lion dance | Lucky red envelope | Making dumplings |
 | :---: | :---: | :---: |
@@ -131,10 +130,7 @@ Pick a festival to see six animated shorts. These GIFs are previews only and are
 | :---: | :---: | :---: |
 | ![Unrolling a blessing](docs/previews/spring-scroll.gif) | ![Sparklers](docs/previews/spring-sparkler.gif) | ![New Year gong](docs/previews/spring-gong.gif) |
 
-</details>
-
-<details>
-<summary><strong>Dragon Boat Festival</strong></summary>
+#### Dragon Boat Festival
 
 | Dragon boat drums | Paddling hard | Unwrapping zongzi |
 | :---: | :---: | :---: |
@@ -144,10 +140,7 @@ Pick a festival to see six animated shorts. These GIFs are previews only and are
 | :---: | :---: | :---: |
 | ![Fragrant sachet](docs/previews/boat-pouch.gif) | ![Balancing an egg](docs/previews/boat-egg.gif) | ![Five-color bracelet](docs/previews/boat-thread.gif) |
 
-</details>
-
-<details>
-<summary><strong>Mid-Autumn Festival</strong></summary>
+#### Mid-Autumn Festival
 
 | Sharing a mooncake | Rabbit lantern | Pounding sticky rice |
 | :---: | :---: | :---: |
@@ -156,8 +149,6 @@ Pick a festival to see six animated shorts. These GIFs are previews only and are
 | Moon watching | Mooncake press | Moonlit nap |
 | :---: | :---: | :---: |
 | ![Moon watching](docs/previews/moon-telescope.gif) | ![Mooncake press](docs/previews/moon-bake.gif) | ![Moonlit nap](docs/previews/moon-cloud.gif) |
-
-</details>
 
 ### Halloween
 

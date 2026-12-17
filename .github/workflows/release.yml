@@ -99,6 +99,7 @@ jobs:
         with:
           path: release-assets
           merge-multiple: true
+      - run: python3 tools/package_festivals.py
       - name: Create checksums
         shell: python
         run: |
@@ -106,7 +107,10 @@ jobs:
           from pathlib import Path
           root = Path('release-assets')
           archives = sorted(root.glob('ComiPet-*.zip'))
-          assert len(archives) == 2, 'Both platform archives are required'
+          tag = Path('VERSION').read_text().strip()
+          expected = {f'ComiPet-v{tag}-{kind}.zip' for kind in
+                      ('macos-universal', 'windows-x64', 'festival-gifs')}
+          assert {p.name for p in archives} == expected, 'Incomplete release'
           (root / 'SHA256SUMS.txt').write_text(''.join(
               hashlib.sha256(path.read_bytes()).hexdigest() + '  ' + path.name + '\n'
               for path in archives), encoding='utf-8')

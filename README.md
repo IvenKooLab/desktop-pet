@@ -7,7 +7,7 @@
 [![点击试玩。可米拆礼物、戴圣诞帽、点亮小树、堆雪人](docs/previews/christmas.gif)](https://ivenkoolab.github.io/desktop-pet/?lang=zh#GIFT_BOX)
 
 <p align="center">
-  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=zh#GIFT_BOX">免安装试玩</a>　·　<a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-macos-universal.zip">下载 macOS 版</a>　·　<a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/ComiPet-v2.4.0-windows-x64.zip">下载 Windows 版</a></strong>
+  <strong><a href="https://ivenkoolab.github.io/desktop-pet/?lang=zh#GIFT_BOX">免安装试玩</a>　·　<a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-macos-universal.zip">下载 macOS 版</a>　·　<a href="https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-windows-x64.zip">下载 Windows 版</a></strong>
 </p>
 
 试着把可米甩向星空，或者点播[逗黑猫](https://ivenkoolab.github.io/desktop-pet/?lang=zh#BLACK_CAT)、[玩魔方](https://ivenkoolab.github.io/desktop-pet/?lang=zh#RUBIK)、[等你确认](https://ivenkoolab.github.io/desktop-pet/?lang=zh#WAITING)。喜欢哪一段就点「分享动作」，朋友打开链接就能看到。网页只演示动作和模拟状态，接收真实任务需要桌面版。
@@ -21,7 +21,7 @@
 | macOS 13+，Apple Silicon 或 Intel | 打开 `ComiPet.app`。应用为临时签名，未经公证。若遇到系统拦截，请核对来源，再到「系统设置 → 隐私与安全性」查看打开选项。 |
 | Windows x64 | 双击 `ComiPet.exe`。试着把她拖到一个窗口上方，她会落在窗口顶边。 |
 
-上方直链是 [v2.4.0](docs/releases/v2.4.0.md) · [校验值](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.0/SHA256SUMS.txt) · [查看最新发布](https://github.com/IvenKooLab/desktop-pet/releases/latest)
+上方直链是 [v2.4.1](docs/releases/v2.4.1.md) · [校验值](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/SHA256SUMS.txt) · [查看最新发布](https://github.com/IvenKooLab/desktop-pet/releases/latest)
 
 单击跳一下，双击逗她开心，拖动后快速松手可以甩出去。**右键 → 动作 → 节日** 可以拆礼物、堆雪人，也可以让她自己轮播。
 
@@ -32,7 +32,7 @@
 - 在「专注陪伴」选择 25 分钟、50 分钟或自定义时长，可暂停、结束、设置休息和免打扰时间。
 - 在「成就收藏」查看 20 项成就的进度。互动、陪伴和完成专注可以增加好感度，已有动作无需解锁。
 
-这些功能已包含在 v2.4.0 下载包中，更新后即可使用。
+这些功能已包含在 v2.4.1 下载包中，更新后即可使用。
 
 ## 让她帮你看任务
 
@@ -48,7 +48,7 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 
 把 `--` 后面的示例换成自己的测试或构建命令。可米会在运行时显示工作状态，成功时松口气，失败时提醒你。命令输出仍在终端，只把状态和你选填的标签交给桌宠。[使用细节](docs/TERMINAL.md)
 
-> 终端脚本随源码提供；v2.4.0 下载版也可在「跟踪 Harness」中单独选择 Terminal。并发提醒来源的修正已包含在本版。
+> 终端脚本随源码提供；v2.4.1 下载版也可在「跟踪 Harness」中单独选择 Terminal。并发提醒来源的修正已包含在本版。
 
 ### 编码助手联动
 
@@ -116,10 +116,9 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 
 ### 和可米一起过节
 
-展开每个节日，看看可米的六段小表演。以下 GIF 仅供预览，暂未加入桌宠动作菜单。
+[打包下载 18 个透明 GIF](https://github.com/IvenKooLab/desktop-pet/releases/download/v2.4.1/ComiPet-v2.4.1-festival-gifs.zip)。这些节日短片可单独使用，暂未加入桌宠动作菜单。
 
-<details open>
-<summary><strong>春节</strong></summary>
+#### 春节
 
 | 醒狮拜年 | 送红包 | 包饺子 |
 | :---: | :---: | :---: |
@@ -129,10 +128,7 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 | :---: | :---: | :---: |
 | ![送福到家](docs/previews/spring-scroll.gif) | ![仙女棒](docs/previews/spring-sparkler.gif) | ![敲锣迎春](docs/previews/spring-gong.gif) |
 
-</details>
-
-<details>
-<summary><strong>端午</strong></summary>
+#### 端午
 
 | 龙舟擂鼓 | 奋力划桨 | 拆粽子 |
 | :---: | :---: | :---: |
@@ -142,10 +138,7 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 | :---: | :---: | :---: |
 | ![闻香囊](docs/previews/boat-pouch.gif) | ![立蛋挑战](docs/previews/boat-egg.gif) | ![系五彩绳](docs/previews/boat-thread.gif) |
 
-</details>
-
-<details>
-<summary><strong>中秋</strong></summary>
+#### 中秋
 
 | 和玉兔分月饼 | 提兔灯 | 玉兔捣糍粑 |
 | :---: | :---: | :---: |
@@ -154,8 +147,6 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 | 望远镜赏月 | 压月饼 | 抱月入眠 |
 | :---: | :---: | :---: |
 | ![望远镜赏月](docs/previews/moon-telescope.gif) | ![压月饼](docs/previews/moon-bake.gif) | ![抱月入眠](docs/previews/moon-cloud.gif) |
-
-</details>
 
 ### 万圣节
 
