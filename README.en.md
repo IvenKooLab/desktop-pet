@@ -116,6 +116,49 @@ A stretch, a sleepy nod, then a few turns of a Rubik's cube. All three join auto
 
 ![Stretching, dozing and playing with a Rubik's cube](docs/previews/little-breaks.gif)
 
+### Chinese festivals with Comi
+
+Pick a festival to see six animated shorts. These GIFs are previews only and are not yet in the desktop menu.
+
+<details open>
+<summary><strong>Spring Festival</strong></summary>
+
+| Lion dance | Lucky red envelope | Making dumplings |
+| :---: | :---: | :---: |
+| ![Lion dance](docs/previews/spring-festival.gif) | ![Lucky red envelope](docs/previews/spring-envelope.gif) | ![Making dumplings](docs/previews/spring-dumpling.gif) |
+
+| Unrolling a blessing | Sparklers | New Year gong |
+| :---: | :---: | :---: |
+| ![Unrolling a blessing](docs/previews/spring-scroll.gif) | ![Sparklers](docs/previews/spring-sparkler.gif) | ![New Year gong](docs/previews/spring-gong.gif) |
+
+</details>
+
+<details>
+<summary><strong>Dragon Boat Festival</strong></summary>
+
+| Dragon boat drums | Paddling hard | Unwrapping zongzi |
+| :---: | :---: | :---: |
+| ![Dragon boat drums](docs/previews/dragon-boat.gif) | ![Paddling hard](docs/previews/boat-paddle.gif) | ![Unwrapping zongzi](docs/previews/boat-zongzi.gif) |
+
+| Fragrant sachet | Balancing an egg | Five-color bracelet |
+| :---: | :---: | :---: |
+| ![Fragrant sachet](docs/previews/boat-pouch.gif) | ![Balancing an egg](docs/previews/boat-egg.gif) | ![Five-color bracelet](docs/previews/boat-thread.gif) |
+
+</details>
+
+<details>
+<summary><strong>Mid-Autumn Festival</strong></summary>
+
+| Sharing a mooncake | Rabbit lantern | Pounding sticky rice |
+| :---: | :---: | :---: |
+| ![Sharing a mooncake](docs/previews/mid-autumn.gif) | ![Rabbit lantern](docs/previews/moon-lantern.gif) | ![Pounding sticky rice](docs/previews/moon-pestle.gif) |
+
+| Moon watching | Mooncake press | Moonlit nap |
+| :---: | :---: | :---: |
+| ![Moon watching](docs/previews/moon-telescope.gif) | ![Mooncake press](docs/previews/moon-bake.gif) | ![Moonlit nap](docs/previews/moon-cloud.gif) |
+
+</details>
+
 ### Halloween
 
 Collect candy in a pumpkin bucket, peek out from a ghost sheet, bow in a vampire cape, sweep with a witch hat, and play with a black cat and yarn. Five plush sprite performances, about 8–9 seconds each at the shared 75% playback speed.

@@ -114,6 +114,49 @@ python3 tools/comi_run.py --label "第一次见面" -- python3 -c "import time; 
 
 ![伸懒腰、打瞌睡和玩魔方](docs/previews/little-breaks.gif)
 
+### 和可米一起过节
+
+展开每个节日，看看可米的六段小表演。以下 GIF 仅供预览，暂未加入桌宠动作菜单。
+
+<details open>
+<summary><strong>春节</strong></summary>
+
+| 醒狮拜年 | 送红包 | 包饺子 |
+| :---: | :---: | :---: |
+| ![醒狮拜年](docs/previews/spring-festival.gif) | ![送红包](docs/previews/spring-envelope.gif) | ![包饺子](docs/previews/spring-dumpling.gif) |
+
+| 送福到家 | 仙女棒 | 敲锣迎春 |
+| :---: | :---: | :---: |
+| ![送福到家](docs/previews/spring-scroll.gif) | ![仙女棒](docs/previews/spring-sparkler.gif) | ![敲锣迎春](docs/previews/spring-gong.gif) |
+
+</details>
+
+<details>
+<summary><strong>端午</strong></summary>
+
+| 龙舟擂鼓 | 奋力划桨 | 拆粽子 |
+| :---: | :---: | :---: |
+| ![龙舟擂鼓](docs/previews/dragon-boat.gif) | ![奋力划桨](docs/previews/boat-paddle.gif) | ![拆粽子](docs/previews/boat-zongzi.gif) |
+
+| 闻香囊 | 立蛋挑战 | 系五彩绳 |
+| :---: | :---: | :---: |
+| ![闻香囊](docs/previews/boat-pouch.gif) | ![立蛋挑战](docs/previews/boat-egg.gif) | ![系五彩绳](docs/previews/boat-thread.gif) |
+
+</details>
+
+<details>
+<summary><strong>中秋</strong></summary>
+
+| 和玉兔分月饼 | 提兔灯 | 玉兔捣糍粑 |
+| :---: | :---: | :---: |
+| ![和玉兔分月饼](docs/previews/mid-autumn.gif) | ![提兔灯](docs/previews/moon-lantern.gif) | ![玉兔捣糍粑](docs/previews/moon-pestle.gif) |
+
+| 望远镜赏月 | 压月饼 | 抱月入眠 |
+| :---: | :---: | :---: |
+| ![望远镜赏月](docs/previews/moon-telescope.gif) | ![压月饼](docs/previews/moon-bake.gif) | ![抱月入眠](docs/previews/moon-cloud.gif) |
+
+</details>
+
 ### 万圣节
 
 拿南瓜桶收糖、盖上幽灵布探头、披风鞠躬、戴帽挥扫帚、逗黑猫玩毛线。五组绒质动作各约 8–9 秒，保留 75% 播放速度。
