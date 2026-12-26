@@ -11,6 +11,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from host_bridge import (HostBridge, Notice, write_event, EVENT_MAX_AGE,
@@ -292,6 +293,38 @@ class BridgeCase(unittest.TestCase):
         self.notices()
         self.assertEqual(list(self.dir.glob("*.json")), [])
         self.assertIsNone(self.bridge.mode)
+
+    def test_same_clock_tick_preserves_write_order(self):
+        """同一进程连续发布的事件不能因时钟分辨率低而按来源名重排。"""
+        with patch("host_bridge.time.time_ns", return_value=1_700_000_000_000_000_000):
+            for source in ("zcode", "dsh"):
+                write_event(self.dir, source, "turn.started", timestamp=iso(self.clock()))
+        self.bridge.poll()
+        self.assertEqual(self.bridge.source, "dsh")
+
+    def test_bad_events_do_not_interrupt_batch(self):
+        """异常事件只丢弃自身，前后的任务和审批提醒都要生效。"""
+        self.emit("turn.started", label="部署").rename(self.dir / "01.json")
+        self.emit([]).rename(self.dir / "02.json")
+        self.emit({}).rename(self.dir / "03.json")
+        self.emit("turn.ended", timestamp="0001-01-01T00:00:00").rename(self.dir / "04.json")
+        self.emit("permission.required").rename(self.dir / "05.json")
+
+        notices = self.bridge.poll()
+        self.assertEqual([n.kind for n in notices], ["session.started", "permission.required"])
+        self.assertEqual(notices[-1].label, "部署")
+        self.assertEqual(self.bridge.mode, "waiting")
+        self.assertEqual(list(self.dir.glob("*.json")), [])
+        self.emit("turn.ended")
+        self.assertEqual(self.notices(), ["turn.ended"])
+        self.assertIsNone(self.bridge.mode)
+
+    def test_deeply_nested_json_discarded(self):
+        depth = 10_000
+        (self.dir / "00.json").write_text("[" * depth + "]" * depth, "utf-8")
+        self.emit("turn.started")
+        self.assertEqual(self.notices(), ["session.started"])
+        self.assertEqual(list(self.dir.glob("*.json")), [])
 
     def test_backlog_cap(self):
         """收件箱积压超限：最旧被丢弃，不无限消费。"""

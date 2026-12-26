@@ -25,6 +25,7 @@
 import json
 import os
 import re
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -46,6 +47,9 @@ STALE_AFTER = 1200.0         # 无新事件多久判离线（无心跳时的保�
 SESSION_QUIET = 900.0        # 长任务保持状态，不再 45 秒误判空闲
                             # （宿主 Stop 未触发/回合未结束时不把桌宠钉死）
 
+_publish_lock = threading.Lock()
+_last_event_ns = 0
+
 
 def default_dir():
     return Path(comi_home.env("COMI_BRIDGE_DIR") or comi_home.subdir("events"))
@@ -55,6 +59,7 @@ def write_event(directory, source, kind, session_id="unknown", turn_id=None,
                 task_label=None, summary=None, tool_name=None, severity="info",
                 timestamp=None, tool_call_id=None):
     """适配器侧：统一事件原子写入收件箱。失败静默（宿主 Hook 绝不因此报错）。"""
+    global _last_event_ns
     try:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
@@ -76,9 +81,12 @@ def write_event(directory, source, kind, session_id="unknown", turn_id=None,
             else "info",
         }
         tmp = directory / f"tmp-{os.getpid()}-{os.urandom(4).hex()}.tmp"
-        final = directory / f"{time.time_ns():019d}-{event['event_id']}.json"
         tmp.write_text(json.dumps(event, ensure_ascii=False), encoding="utf-8")
-        os.replace(tmp, final)
+        # Windows 上相邻两次 time_ns() 可能相同。让同进程文件名按发布顺序递增。
+        with _publish_lock:
+            _last_event_ns = max(time.time_ns(), _last_event_ns + 1)
+            final = directory / f"{_last_event_ns:019d}-{event['event_id']}.json"
+            os.replace(tmp, final)
         return final
     except OSError:
         return None
@@ -92,7 +100,7 @@ def _parse_ts(value):
         text = value.replace("Z", "+00:00")
         ts = datetime.fromisoformat(text).timestamp()
         return ts if ts < time.time() + 300 else None   # 拒绝未来事件
-    except ValueError:
+    except (ValueError, OverflowError, OSError):
         return None
 
 
@@ -185,7 +193,7 @@ class HostBridge:
         for name in names[:MAX_EVENTS_PER_POLL]:
             try:
                 raw = json.loads((self.dir / name).read_text(encoding="utf-8"))
-            except (OSError, ValueError):
+            except (OSError, ValueError, RecursionError):
                 self._discard(name)
                 continue
             if not isinstance(raw, dict):
@@ -193,9 +201,10 @@ class HostBridge:
                 continue
             ts = _parse_ts(raw.get("timestamp"))
             eid = raw.get("event_id")
-            if (not isinstance(raw, dict) or raw.get("version") != PROTOCOL_VERSION
-                    or raw.get("kind") not in KINDS or ts is None
-                    or not isinstance(eid, str) or now - ts > EVENT_MAX_AGE):
+            kind = raw.get("kind")
+            if (raw.get("version") != PROTOCOL_VERSION
+                    or not isinstance(kind, str) or kind not in KINDS
+                    or not isinstance(eid, str) or ts is None or now - ts > EVENT_MAX_AGE):
                 self._discard(name)
                 continue
             if eid in self._seen:                       # 去重（适配器可能重发）
